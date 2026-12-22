@@ -1,0 +1,68 @@
+[
+  {
+    "id": "lib6-1",
+    "name": "is_url",
+    "prompt": "Determine whether text starts with an HTTP, HTTPS or file URL scheme and its delimiter. Treat scheme names case-insensitively.",
+    "deps": "none",
+    "buggy": "def is_url(text: str) -> bool:\n    return text.partition(\"://\")[0] in {\"file\", \"http\", \"https\"}",
+    "visible_code": "self.assertEqual(is_url('HTTP://www.example.org'), True)",
+    "test": "def test_one(self):\n    self.assertEqual(is_url('HTTP://www.example.org'), True)",
+    "repo": "scrapy/w3lib",
+    "delay": []
+  },
+  {
+    "id": "lib6-2",
+    "name": "cut_suffix",
+    "prompt": "Remove a matching suffix from the end of a string. Leave the input intact when no characters are to be removed.",
+    "deps": "none",
+    "buggy": "def cut_suffix(s, suffix):\n    \"\"\"Cuts suffix from given string if it's present.\"\"\"\n    return s[:-len(suffix)] if s.endswith(suffix) else s",
+    "visible_code": "self.assertEqual(cut_suffix('alpha', ''), 'alpha')",
+    "test": "def test_one(self):\n    self.assertEqual(cut_suffix('alpha', ''), 'alpha')",
+    "repo": "Suor/funcy",
+    "delay": []
+  },
+  {
+    "id": "list6-1",
+    "name": "split_before",
+    "prompt": "Split the iterable into nonempty groups before elements satisfying pred. Respect maxsplit and return no groups for an empty iterable.",
+    "deps": "none",
+    "buggy": "def split_before(iterable, pred, maxsplit=-1):\n    if maxsplit == 0:\n        yield list(iterable)\n        return\n\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf",
+    "visible_code": "self.assertEqual(list(split_before([], bool, 0)), [])",
+    "test": "def test_one(self):\n    self.assertEqual(list(split_before([], bool, 0)), [])",
+    "repo": "more-itertools/more-itertools",
+    "delay": []
+  },
+  {
+    "id": "num6-1",
+    "name": "dumps",
+    "prompt": "Convert a signed integer into a lower-case base-36 string, using a minus sign for negatives. Reject non-integers with TypeError.",
+    "deps": "none",
+    "buggy": "def dumps(number):\n    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n\n    if number < 0:\n        return '-' + dumps(-number)\n\n    value = ''\n\n    while number != 0:\n        number, index = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n\n    return value",
+    "visible_code": "self.assertEqual(dumps(0), '0')",
+    "test": "def test_one(self):\n    self.assertEqual(dumps(0), '0')",
+    "repo": "tonyseek/python-base36",
+    "delay": []
+  },
+  {
+    "id": "text6-1",
+    "name": "camelcase",
+    "prompt": "Convert underscore-separated symbols to PascalCase by default, or lower camelCase when pascalcase is false. Ignore empty components and normalize each word. In lowercase-first mode assume there is at least one nonempty word.",
+    "deps": "none",
+    "buggy": "def camelcase(symbol, pascalcase=True):\n    camelized = \"\".join(\n        [part[0].upper() + part[1:].lower() for part in symbol.split(\"_\")]\n    )\n    if pascalcase:\n        return camelized\n\n    return camelized[0].lower() + camelized[1:]",
+    "visible_code": "self.assertEqual(camelcase('_enum'), 'Enum')",
+    "test": "def test_one(self):\n    self.assertEqual(camelcase('_enum'), 'Enum')",
+    "repo": "safl/yace",
+    "delay": []
+  },
+  {
+    "id": "text6-2",
+    "name": "get_group",
+    "prompt": "Extract the first group label in square brackets from a title. A title without a group label, including an empty title, yields empty text.",
+    "deps": "re",
+    "buggy": "def get_group(name: str) -> str:\n    return re.split(r\"[\\[\\]]\", name)[1]",
+    "visible_code": "self.assertEqual(get_group(''), '')",
+    "test": "def test_one(self):\n    self.assertEqual(get_group(''), '')",
+    "repo": "EstrellaXD/Auto_Bangumi",
+    "delay": []
+  }
+]

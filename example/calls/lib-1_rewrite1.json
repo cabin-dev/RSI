@@ -1,0 +1,13 @@
+{
+  "id": "lib-1",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Parse a Link header into a list of dictionaries with URL and parameters. A header with no content, including one containing only spaces or quotes, describes no links.\nAvailable globals: re\nOriginal Python code:\ndef parse_header_links(value):\n    links = []\n\n    replace_chars = ' \\'\"'\n\n    for val in re.split(', *<', value):\n        try:\n            url, params = val.split(';', 1)\n        except ValueError:\n            url, params = val, ''\n\n        link = {'url': url.strip('<> \\'\"')}\n\n        for param in params.split(';'):\n            try:\n                key, value = param.split('=')\n            except ValueError:\n                break\n\n            link[key.strip(replace_chars)] = value.strip(replace_chars)\n\n        links.append(link)\n\n    return links\nRegression test: self.assertEqual(parse_header_links(''), [])\nActual failure on original: AssertionError: Lists differ: [{'url': ''}] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n{'url': ''}\n\n- [{'url': ''}]\n+ []\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef parse_header_links(value):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    links = []\n\n    replace_chars = ' \\'\"'\n\n    for val in re.split(', *<', value):\n        try:\n            url, params = val.split(';', 1)\n        except ValueError:\n            url, params = val, ''\n\n        link = {'url': url.strip('<> \\'\"')}\n\n        for param in params.split(';'):\n            try:\n                key, value = param.split('=')\n            except ValueError:\n                break\n\n            link[key.strip(replace_chars)] = value.strip(replace_chars)\n\n        links.append(link)\n\n    return links\n```\n\n",
+  "limit": 340,
+  "seconds": 9.772,
+  "timing": [
+    "0.09.409.713 I common_perf_print: prompt eval time =    2139.26 ms /   293 tokens (    7.30 ms per token,   136.96 tokens per second)",
+    "0.09.409.715 I common_perf_print:        eval time =    5910.86 ms /   116 runs   (   50.96 ms per token,    19.62 tokens per second)"
+  ]
+}

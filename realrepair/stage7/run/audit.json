@@ -1,0 +1,397 @@
+{
+  "lock": "064981900e8f937edc07013ad7cb573dbc7f847aeb4057773f42f0f4b3387bfd",
+  "marks": {
+    "lib6-1": {
+      "rewrite": {
+        "base": 0,
+        "detail": [],
+        "strict": 0,
+        "hidden": [
+          "fail",
+          "AssertionError: True != False"
+        ],
+        "stress": [
+          "fail",
+          "AssertionError: True != False"
+        ]
+      }
+    },
+    "lib6-2": {
+      "insert": {
+        "base": 1,
+        "detail": [],
+        "strict": 1,
+        "hidden": [
+          "pass",
+          "all checks passed"
+        ],
+        "stress": [
+          "pass",
+          "all checks passed"
+        ]
+      }
+    },
+    "list6-1": {
+      "insert": {
+        "base": 1,
+        "detail": [],
+        "strict": 0,
+        "hidden": [
+          "pass",
+          "all checks passed"
+        ],
+        "stress": [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ]
+      },
+      "lib-1": {
+        "base": 1,
+        "detail": [],
+        "strict": 0,
+        "hidden": [
+          "pass",
+          "all checks passed"
+        ],
+        "stress": [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ]
+      }
+    },
+    "num6-1": {},
+    "text6-1": {},
+    "text6-2": {
+      "insert": {
+        "base": 0,
+        "detail": [],
+        "strict": 0,
+        "hidden": [
+          "fail",
+          "IndexError: list index out of range"
+        ],
+        "stress": [
+          "fail",
+          "IndexError: list index out of range"
+        ]
+      },
+      "rewrite": {
+        "base": 1,
+        "detail": [],
+        "strict": 1,
+        "hidden": [
+          "pass",
+          "all checks passed"
+        ],
+        "stress": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "util-2": {
+        "base": 0,
+        "detail": [],
+        "strict": 0,
+        "hidden": [
+          "fail",
+          "IndexError: list index out of range"
+        ],
+        "stress": [
+          "fail",
+          "IndexError: list index out of range"
+        ]
+      },
+      "probe-1": {
+        "base": 0,
+        "detail": [],
+        "strict": 0,
+        "hidden": [
+          "fail",
+          "IndexError: list index out of range"
+        ],
+        "stress": [
+          "fail",
+          "IndexError: list index out of range"
+        ]
+      },
+      "probe-2": {
+        "base": 0,
+        "detail": [],
+        "strict": 0,
+        "hidden": [
+          "fail",
+          "IndexError: list index out of range"
+        ],
+        "stress": [
+          "fail",
+          "IndexError: list index out of range"
+        ]
+      }
+    },
+    "beets7": {
+      "insert": {
+        "base": 1,
+        "detail": [
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ]
+        ],
+        "strict": 1,
+        "hidden": [
+          "pass",
+          "all checks passed"
+        ],
+        "stress": null
+      },
+      "lib-1": {
+        "base": 1,
+        "detail": [
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ]
+        ],
+        "strict": 1,
+        "hidden": [
+          "pass",
+          "all checks passed"
+        ],
+        "stress": null
+      }
+    },
+    "nanobot7": {
+      "insert": {
+        "base": 0,
+        "detail": [
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "fail",
+            "AssertionError: Lists differ: ['', 'abc', 'd'] != [' ab', 'cd']\n\nFirst differing element 0:\n''\n' ab'\n\nFirst list contains 1 additional elements.\nFirst extra"
+          ],
+          [
+            "fail",
+            "AssertionError: Lists differ: ['', 'AB', 'C'] != ['\\nA', 'BC']\n\nFirst differing element 0:\n''\n'\\nA'\n\nFirst list contains 1 additional elements.\nFirst extra "
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ]
+        ],
+        "strict": 0,
+        "hidden": [
+          "fail",
+          "AssertionError: Lists differ: ['', 'abc', 'd'] != [' ab', 'cd']\n\nFirst differing element 0:\n''\n' ab'\n\nFirst list contains 1 additional elements.\nFirst extra"
+        ],
+        "stress": null
+      },
+      "lib-1": {
+        "base": 0,
+        "detail": [
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "fail",
+            "AssertionError: Lists differ: ['', 'abc', 'd'] != [' ab', 'cd']\n\nFirst differing element 0:\n''\n' ab'\n\nFirst list contains 1 additional elements.\nFirst extra"
+          ],
+          [
+            "fail",
+            "AssertionError: Lists differ: ['', 'AB', 'C'] != ['\\nA', 'BC']\n\nFirst differing element 0:\n''\n'\\nA'\n\nFirst list contains 1 additional elements.\nFirst extra "
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ]
+        ],
+        "strict": 0,
+        "hidden": [
+          "fail",
+          "AssertionError: Lists differ: ['', 'abc', 'd'] != [' ab', 'cd']\n\nFirst differing element 0:\n''\n' ab'\n\nFirst list contains 1 additional elements.\nFirst extra"
+        ],
+        "stress": null
+      }
+    },
+    "pygments7": {
+      "insert": {
+        "base": 1,
+        "detail": [
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ]
+        ],
+        "strict": 1,
+        "hidden": [
+          "pass",
+          "all checks passed"
+        ],
+        "stress": null
+      },
+      "rewrite": {
+        "base": 0,
+        "detail": [
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "fail",
+            "AssertionError: False != None"
+          ],
+          [
+            "fail",
+            "AssertionError: False != None"
+          ],
+          [
+            "pass",
+            "all checks passed"
+          ],
+          [
+            "fail",
+            "AssertionError: False != None"
+          ]
+        ],
+        "strict": 0,
+        "hidden": [
+          "fail",
+          "AssertionError: False != None"
+        ],
+        "stress": null
+      }
+    },
+    "boltons7": {}
+  }
+}

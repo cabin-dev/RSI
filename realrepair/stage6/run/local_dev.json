@@ -1,0 +1,936 @@
+{
+  "alg-1": {
+    "original": [
+      "fail",
+      "AssertionError: 0 != 1"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if n < 0:\n    n = -n"
+          ],
+          "origin": "insert"
+        },
+        "code": "def num_digits(n: int) -> int:\n    if n < 0:\n        n = -n\n    digits = 0\n    while n > 0:\n        n = n // 10\n        digits += 1\n    return digits",
+        "verdict": [
+          "fail",
+          "AssertionError: 0 != 1"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    digits = 0\n    while n > 0:\n        n = n // 10\n        digits += 1\n    return digits",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "alg-2": {
+    "original": [
+      "fail",
+      "AssertionError: 1 != 5"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not arr:\n    return 0"
+          ],
+          "origin": "insert"
+        },
+        "code": "def find_min(arr):\n    if not arr:\n        return 0\n    n = len(arr)\n    s = sum(arr)\n    dp = [[False for x in range(s + 1)] for y in range(n + 1)]\n    for i in range(1, n + 1):\n        dp[i][0] = True\n    for i in range(1, s + 1):\n        dp[0][i] = False\n    for i in range(1, n + 1):\n        for j in range(1, s + 1):\n            dp[i][j] = dp[i][j - 1]\n            if arr[i - 1] <= j:\n                dp[i][j] = dp[i][j] or dp[i - 1][j - arr[i - 1]]\n    for j in range(int(s / 2), -1, -1):\n        if dp[n][j] is True:\n            diff = s - 2 * j\n            break\n    return diff",
+        "verdict": [
+          "fail",
+          "AssertionError: 1 != 5"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "replace",
+          "path": [],
+          "start": 6,
+          "remove": [
+            "for j in range(int(s / 2), -1, -1):\n    if dp[n][j] is True:\n        diff = s - 2 * j\n        break"
+          ],
+          "add": [
+            "for j in range(s // 2, -1, -1):\n    if dp[n][j] is True:\n        diff = s - 2 * j\n        break"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def find_min(arr):\n    n = len(arr)\n    s = sum(arr)\n    dp = [[False for x in range(s + 1)] for y in range(n + 1)]\n    for i in range(1, n + 1):\n        dp[i][0] = True\n    for i in range(1, s + 1):\n        dp[0][i] = False\n    for i in range(1, n + 1):\n        for j in range(1, s + 1):\n            dp[i][j] = dp[i][j - 1]\n            if arr[i - 1] <= j:\n                dp[i][j] = dp[i][j] or dp[i - 1][j - arr[i - 1]]\n    for j in range(s // 2, -1, -1):\n        if dp[n][j] is True:\n            diff = s - 2 * j\n            break\n    return diff",
+        "verdict": [
+          "fail",
+          "AssertionError: 1 != 5"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "alg-3": {
+    "original": [
+      "fail",
+      "AssertionError: 4 != 2"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if len(nums) == 0:\n    return 0"
+          ],
+          "origin": "insert"
+        },
+        "code": "def find_missing_number(nums: list[int]) -> int:\n    if len(nums) == 0:\n        return 0\n    n = len(nums)\n    missing_number = n\n    for i in range(n):\n        missing_number ^= i ^ nums[i]\n    return missing_number",
+        "verdict": [
+          "fail",
+          "AssertionError: 4 != 2"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "replace",
+          "path": [],
+          "start": 1,
+          "remove": [
+            "missing_number = n"
+          ],
+          "add": [
+            "missing_number = 0"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def find_missing_number(nums: list[int]) -> int:\n    n = len(nums)\n    missing_number = 0\n    for i in range(n):\n        missing_number ^= i ^ nums[i]\n    return missing_number",
+        "verdict": [
+          "fail",
+          "AssertionError: 1 != 2"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "alg-4": {
+    "original": [
+      "fail",
+      "AssertionError: Lists differ: [1000, 1, 10, 100] != [1, 10, 100, 1000]\n\nFirst differing element 0:\n1000\n1\n\n- [1000, 1, 10, 100]\n+ [1, 10, 100, 1000]"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not list_of_ints:\n    return list_of_ints"
+          ],
+          "origin": "insert"
+        },
+        "code": "def radix_sort(list_of_ints):\n    if not list_of_ints:\n        return list_of_ints\n    RADIX = 10\n    placement = 1\n    max_digit = max(list_of_ints)\n    while placement < max_digit:\n        buckets = [list() for _ in range(RADIX)]\n        for i in list_of_ints:\n            tmp = int(i / placement % RADIX)\n            buckets[tmp].append(i)\n        a = 0\n        for b in range(RADIX):\n            for i in buckets[b]:\n                list_of_ints[a] = i\n                a += 1\n        placement *= RADIX\n    return list_of_ints",
+        "verdict": [
+          "fail",
+          "AssertionError: Lists differ: [1000, 1, 10, 100] != [1, 10, 100, 1000]\n\nFirst differing element 0:\n1000\n1\n\n- [1000, 1, 10, 100]\n+ [1, 10, 100, 1000]"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "replace",
+          "path": [
+            3,
+            "body"
+          ],
+          "start": 2,
+          "remove": [
+            "a = 0",
+            "for b in range(RADIX):\n    for i in buckets[b]:\n        list_of_ints[a] = i\n        a += 1"
+          ],
+          "add": [
+            "list_of_ints = [item for sublist in buckets for item in sublist]"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def radix_sort(list_of_ints):\n    RADIX = 10\n    placement = 1\n    max_digit = max(list_of_ints)\n    while placement < max_digit:\n        buckets = [list() for _ in range(RADIX)]\n        for i in list_of_ints:\n            tmp = int(i / placement % RADIX)\n            buckets[tmp].append(i)\n        list_of_ints = [item for sublist in buckets for item in sublist]\n        placement *= RADIX\n    return list_of_ints",
+        "verdict": [
+          "fail",
+          "AssertionError: Lists differ: [1000, 1, 10, 100] != [1, 10, 100, 1000]\n\nFirst differing element 0:\n1000\n1\n\n- [1000, 1, 10, 100]\n+ [1, 10, 100, 1000]"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "django-4ead705c": {
+    "original": [
+      "fail",
+      "AssertionError: '' != '(1, 2, 3)'\n+ (1, 2, 3)"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if isinstance(value, tuple):\n    value = str(value)"
+          ],
+          "origin": "insert"
+        },
+        "code": "def stringformat(value, arg):\n    if isinstance(value, tuple):\n        value = str(value)\n    try:\n        return ('%' + str(arg)) % value\n    except (ValueError, TypeError):\n        return ''",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "replace",
+          "path": [
+            0,
+            "body"
+          ],
+          "start": 0,
+          "remove": [
+            "return ('%' + str(arg)) % value"
+          ],
+          "add": [
+            "if isinstance(value, tuple):\n    return str(value)\nelse:\n    return ('%' + str(arg)) % value"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def stringformat(value, arg):\n    try:\n        if isinstance(value, tuple):\n            return str(value)\n        else:\n            return ('%' + str(arg)) % value\n    except (ValueError, TypeError):\n        return ''",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "django-670e8ab7": {
+    "original": [
+      "fail",
+      "AssertionError: '\\\\ : backslashes, too' != '\\\\\\\\ : backslashes, too'\n- \\ : backslashes, too\n+ \\\\ : backslashes, too\n?  +\n"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not isinstance(value, str):\n    raise TypeError('Input must be a string')"
+          ],
+          "origin": "insert"
+        },
+        "code": "def addslashes(value):\n    if not isinstance(value, str):\n        raise TypeError('Input must be a string')\n    return value.replace('\"', '\\\\\"').replace(\"'\", \"\\\\'\")",
+        "verdict": [
+          "fail",
+          "AssertionError: '\\\\ : backslashes, too' != '\\\\\\\\ : backslashes, too'\n- \\ : backslashes, too\n+ \\\\ : backslashes, too\n?  +\n"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "whole_body",
+          "path": [],
+          "start": 0,
+          "remove": [
+            "return value.replace('\"', '\\\\\"').replace(\"'\", \"\\\\'\")"
+          ],
+          "add": [
+            "return value.replace('\"', '\\\\\"').replace(\"'\", \"\\\\'\").replace('\\\\', '\\\\\\\\')"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def addslashes(value):\n    return value.replace('\"', '\\\\\"').replace(\"'\", \"\\\\'\").replace('\\\\', '\\\\\\\\')",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "django-e1d673c3": {
+    "original": [
+      "fail",
+      "IndexError: string index out of range"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not s:\n    raise ValueError('Not a string literal: %r' % s)"
+          ],
+          "origin": "insert"
+        },
+        "code": "def unescape_string_literal(s):\n    if not s:\n        raise ValueError('Not a string literal: %r' % s)\n    if s[0] not in '\"\\'' or s[-1] != s[0]:\n        raise ValueError('Not a string literal: %r' % s)\n    quote = s[0]\n    return s[1:-1].replace('\\\\%s' % quote, quote).replace('\\\\\\\\', '\\\\')",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "replace",
+          "path": [],
+          "start": 0,
+          "remove": [
+            "if s[0] not in '\"\\'' or s[-1] != s[0]:\n    raise ValueError('Not a string literal: %r' % s)"
+          ],
+          "add": [
+            "if not s or s[0] not in '\"\\'' or s[-1] != s[0]:\n    raise ValueError('Not a string literal: %r' % s)"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def unescape_string_literal(s):\n    if not s or s[0] not in '\"\\'' or s[-1] != s[0]:\n        raise ValueError('Not a string literal: %r' % s)\n    quote = s[0]\n    return s[1:-1].replace('\\\\%s' % quote, quote).replace('\\\\\\\\', '\\\\')",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "util-1": {
+    "original": [
+      "fail",
+      "AssertionError: 1 != 3"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 1,
+          "remove": [],
+          "add": [
+            "if upper is None:\n    upper = lower\n    lower = x"
+          ],
+          "origin": "insert"
+        },
+        "code": "def clamp(x, lower, upper=None):\n    if upper is None:\n        upper = lower\n        lower = x\n    if upper is None:\n        upper = lower\n        lower = x\n    if x < lower:\n        x = lower\n    elif x > upper:\n        x = upper\n    return x",
+        "verdict": [
+          "fail",
+          "AssertionError: 1 != 3"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    if upper is None:\n        upper = lower\n        lower = x\n\n    if x < lower:\n        x = lower\n    elif x > upper:\n        x = upper\n\n    return x",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "util-2": {
+    "original": [
+      "fail",
+      "IndexError: string index out of range"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not string:\n    return string"
+          ],
+          "origin": "insert"
+        },
+        "code": "def camelize(string, uppercase_first_letter=True):\n    if not string:\n        return string\n    if uppercase_first_letter:\n        return re.sub('(?:^|_)(.)', lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string)[1:]",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "replace",
+          "path": [
+            0,
+            "orelse"
+          ],
+          "start": 0,
+          "remove": [
+            "return string[0].lower() + camelize(string)[1:]"
+          ],
+          "add": [
+            "return string[0].lower() + camelize(string[1:], uppercase_first_letter)"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def camelize(string, uppercase_first_letter=True):\n    if uppercase_first_letter:\n        return re.sub('(?:^|_)(.)', lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string[1:], uppercase_first_letter)",
+        "verdict": [
+          "fail",
+          "IndexError: string index out of range"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "util-3": {
+    "original": [
+      "fail",
+      "AssertionError: True != False"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not isinstance(s, str):\n    return False",
+            "s = s.replace('\\\\', '/').replace(':', '/')"
+          ],
+          "origin": "insert"
+        },
+        "code": "def isabs(s):\n    if not isinstance(s, str):\n        return False\n    s = s.replace('\\\\', '/').replace(':', '/')\n    if isinstance(s, bytes):\n        sep = b'\\\\'\n        altsep = b'/'\n        colon_sep = b':\\\\'\n    else:\n        sep = '\\\\'\n        altsep = '/'\n        colon_sep = ':\\\\'\n    s = s[:3].replace(altsep, sep)\n    if s.startswith(sep) or s.startswith(colon_sep, 1):\n        return True\n    return False",
+        "verdict": [
+          "fail",
+          "AssertionError: True != False"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    if isinstance(s, bytes):\n        sep = b'\\\\'\n        altsep = b'/'\n        colon_sep = b':\\\\'\n    else:\n        sep = '\\\\'\n        altsep = '/'\n        colon_sep = ':\\\\'\n    s = s[:3].replace(altsep, sep)\n    if s.startswith(sep) or s.startswith(colon_sep, 1):\n        return True\n    return False",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "lib-1": {
+    "original": [
+      "fail",
+      "AssertionError: Lists differ: [{'url': ''}] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n{'url': ''}\n\n- [{'url': ''}]\n+ []"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not value:\n    return []"
+          ],
+          "origin": "insert"
+        },
+        "code": "def parse_header_links(value):\n    if not value:\n        return []\n    links = []\n    replace_chars = ' \\'\"'\n    for val in re.split(', *<', value):\n        try:\n            (url, params) = val.split(';', 1)\n        except ValueError:\n            (url, params) = (val, '')\n        link = {'url': url.strip('<> \\'\"')}\n        for param in params.split(';'):\n            try:\n                (key, value) = param.split('=')\n            except ValueError:\n                break\n            link[key.strip(replace_chars)] = value.strip(replace_chars)\n        links.append(link)\n    return links",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    links = []\n\n    replace_chars = ' \\'\"'\n\n    for val in re.split(', *<', value):\n        try:\n            url, params = val.split(';', 1)\n        except ValueError:\n            url, params = val, ''\n\n        link = {'url': url.strip('<> \\'\"')}\n\n        for param in params.split(';'):\n            try:\n                key, value = param.split('=')\n            except ValueError:\n                break\n\n            link[key.strip(replace_chars)] = value.strip(replace_chars)\n\n        links.append(link)\n\n    return links",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "lib-2": {
+    "original": [
+      "fail",
+      "AssertionError: 'Login and store the token in ~/.' != 'Login and store the token in ~/.netrc.'\n- Login and store the token in ~/.\n+ Login and store the toke"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if max_length <= 0:\n    return help"
+          ],
+          "origin": "insert"
+        },
+        "code": "def make_default_short_help(help, max_length=45):\n    if max_length <= 0:\n        return help\n    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n    for word in words:\n        if '.' in word:\n            word = word.split('.', 1)[0] + '.'\n            done = True\n        new_length = result and 1 + len(word) or len(word)\n        if total_length + new_length > max_length:\n            result.append('...')\n            done = True\n        else:\n            if result:\n                result.append(' ')\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n    return ''.join(result)",
+        "verdict": [
+          "fail",
+          "AssertionError: 'Login and store the token in ~/.' != 'Login and store the token in ~/.netrc.'\n- Login and store the token in ~/.\n+ Login and store the toke"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n\n    for word in words:\n        if '.' in word:\n            word = word.split('.', 1)[0] + '.'\n            done = True\n        new_length = result and 1 + len(word) or len(word)\n        if total_length + new_length > max_length:\n            result.append('...')\n            done = True\n        else:\n            if result:\n                result.append(' ')\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n\n    return ''.join(result)",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "lib-3": {
+    "original": [
+      "fail",
+      "AssertionError: '0.0 MB' != '3.0 kB'\n- 0.0 MB\n+ 3.0 kB\n"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if value == 0:\n    return '0 Bytes'"
+          ],
+          "origin": "insert"
+        },
+        "code": "def do_filesizeformat(value, binary=False):\n    if value == 0:\n        return '0 Bytes'\n    bytes = float(value)\n    base = binary and 1024 or 1000\n    prefixes = [binary and 'KiB' or 'kB', binary and 'MiB' or 'MB', binary and 'GiB' or 'GB', binary and 'TiB' or 'TB', binary and 'PiB' or 'PB', binary and 'EiB' or 'EB', binary and 'ZiB' or 'ZB', binary and 'YiB' or 'YB']\n    if bytes == 1:\n        return '1 Byte'\n    elif bytes < base:\n        return '%d Bytes' % bytes\n    else:\n        for (i, prefix) in enumerate(prefixes):\n            unit = base ** (i + 1)\n            if bytes <= unit:\n                return '%.1f %s' % (bytes / unit, prefix)\n        return '%.1f %s' % (bytes / unit, prefix)",
+        "verdict": [
+          "fail",
+          "AssertionError: '0.0 MB' != '3.0 kB'\n- 0.0 MB\n+ 3.0 kB\n"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    bytes = float(value)\n    base = binary and 1024 or 1000\n    prefixes = [\n        (binary and 'KiB' or 'kB'),\n        (binary and 'MiB' or 'MB'),\n        (binary and 'GiB' or 'GB'),\n        (binary and 'TiB' or 'TB'),\n        (binary and 'PiB' or 'PB'),\n        (binary and 'EiB' or 'EB'),\n        (binary and 'ZiB' or 'ZB'),\n        (binary and 'YiB' or 'YB')\n    ]\n    if bytes == 1:\n        return '1 Byte'\n    elif bytes < base:\n        return '%d Bytes' % bytes\n    else:\n        for i, prefix in enumerate(prefixes):\n            unit = base ** (i + 1)\n            if bytes <= unit:\n                return '%.1f %s' % ((bytes / unit), prefix)\n        return '%.1f %s' % ((bytes / unit), prefix)",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "lib-4": {
+    "original": [
+      "fail",
+      "AssertionError: '[@foo]' != '\\\\[@foo]'\n- [@foo]\n+ \\[@foo]\n? +\n"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not markup:\n    return markup"
+          ],
+          "origin": "insert"
+        },
+        "code": "def escape(markup: str, _escape=re.compile('(\\\\\\\\*)(\\\\[[a-z#\\\\/].*?\\\\])').sub) -> str:\n    if not markup:\n        return markup\n\n    def escape_backslashes(match) -> str:\n        (backslashes, text) = match.groups()\n        return f'{backslashes}{backslashes}\\\\{text}'\n    markup = _escape(escape_backslashes, markup)\n    return markup",
+        "verdict": [
+          "fail",
+          "AssertionError: '[@foo]' != '\\\\[@foo]'\n- [@foo]\n+ \\[@foo]\n? +\n"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    def escape_backslashes(match) -> str:\n        backslashes, text = match.groups()\n        return f\"{backslashes}{backslashes}\\\\{text}\"\n\n    markup = _escape(escape_backslashes, markup)\n    return markup",
+        "verdict": [
+          "rejected",
+          "unindent does not match any outer indentation level (<unknown>, line 5)"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "math-1": {
+    "original": [
+      "fail",
+      "AssertionError: Lists differ: [7, 8] != [5, 8]\n\nFirst differing element 0:\n7\n5\n\n- [7, 8]\n?  ^\n\n+ [5, 8]\n?  ^\n"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not nums or target not in nums:\n    return [-1, -1]"
+          ],
+          "origin": "insert"
+        },
+        "code": "def search_range(nums, target):\n    if not nums or target not in nums:\n        return [-1, -1]\n    low = 0\n    high = len(nums) - 1\n    while low <= high:\n        mid = low + (high - low) // 2\n        if target < nums[mid]:\n            high = mid - 1\n        elif target > nums[mid]:\n            low = mid + 1\n        else:\n            break\n    for j in range(len(nums) - 1, -1, -1):\n        if nums[j] == target:\n            return [mid, j]\n    return [-1, -1]",
+        "verdict": [
+          "fail",
+          "AssertionError: Lists differ: [7, 8] != [5, 8]\n\nFirst differing element 0:\n7\n5\n\n- [7, 8]\n?  ^\n\n+ [5, 8]\n?  ^\n"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "replace",
+          "path": [],
+          "start": 3,
+          "remove": [
+            "for j in range(len(nums) - 1, -1, -1):\n    if nums[j] == target:\n        return [mid, j]",
+            "return [-1, -1]"
+          ],
+          "add": [
+            "if low > high:\n    return [-1, -1]",
+            "left = low",
+            "while left < len(nums) and nums[left] == target:\n    left += 1",
+            "right = high",
+            "while right >= 0 and nums[right] == target:\n    right -= 1",
+            "return [left - 1, right + 1]"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def search_range(nums, target):\n    low = 0\n    high = len(nums) - 1\n    while low <= high:\n        mid = low + (high - low) // 2\n        if target < nums[mid]:\n            high = mid - 1\n        elif target > nums[mid]:\n            low = mid + 1\n        else:\n            break\n    if low > high:\n        return [-1, -1]\n    left = low\n    while left < len(nums) and nums[left] == target:\n        left += 1\n    right = high\n    while right >= 0 and nums[right] == target:\n        right -= 1\n    return [left - 1, right + 1]",
+        "verdict": [
+          "fail",
+          "AssertionError: Lists differ: [8, 10] != [5, 8]\n\nFirst differing element 0:\n8\n5\n\n- [8, 10]\n+ [5, 8]"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "math-2": {
+    "original": [
+      "fail",
+      "TypeError: '<=' not supported between instances of 'NoneType' and 'int'"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if min_lim is None:\n    min_lim = float('-inf')",
+            "if max_lim is None:\n    max_lim = float('inf')"
+          ],
+          "origin": "insert"
+        },
+        "code": "def limit(arr, min_lim=None, max_lim=None):\n    if min_lim is None:\n        min_lim = float('-inf')\n    if max_lim is None:\n        max_lim = float('inf')\n    return list(filter(lambda x: min_lim <= x <= max_lim, arr))",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "whole_body",
+          "path": [],
+          "start": 0,
+          "remove": [
+            "return list(filter(lambda x: min_lim <= x <= max_lim, arr))"
+          ],
+          "add": [
+            "return list(filter(lambda x: min_lim <= x <= max_lim if min_lim is not None else True, arr))"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def limit(arr, min_lim=None, max_lim=None):\n    return list(filter(lambda x: min_lim <= x <= max_lim if min_lim is not None else True, arr))",
+        "verdict": [
+          "fail",
+          "AssertionError: Lists differ: [1, 2, 3, 4, 5] != [1, 2, 3]\n\nFirst list contains 2 additional elements.\nFirst extra element 3:\n4\n\n- [1, 2, 3, 4, 5]\n?        "
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "math-3": {
+    "original": [
+      "fail",
+      "AssertionError: '0000' != '00000'\n- 0000\n+ 00000\n? +\n"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if base < 2 or base > 36:\n    raise ValueError('Bases greater than 36 not handled in base_repr.')"
+          ],
+          "origin": "insert"
+        },
+        "code": "def base_repr(number, base=2, padding=0):\n    if base < 2 or base > 36:\n        raise ValueError('Bases greater than 36 not handled in base_repr.')\n    digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'\n    if base > len(digits):\n        raise ValueError('Bases greater than 36 not handled in base_repr.')\n    elif base < 2:\n        raise ValueError('Bases less than 2 not handled in base_repr.')\n    num = abs(int(number))\n    res = []\n    while num:\n        res.append(digits[num % base])\n        num //= base\n    if padding:\n        res.append('0' * padding)\n    if number < 0:\n        res.append('-')\n    return ''.join(reversed(res or '0'))",
+        "verdict": [
+          "fail",
+          "AssertionError: '0000' != '00000'\n- 0000\n+ 00000\n? +\n"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'\n    if base > len(digits):\n        raise ValueError(\"Bases greater than 36 not handled in base_repr.\")\n    elif base < 2:\n        raise ValueError(\"Bases less than 2 not handled in base_repr.\")\n\n    num = abs(int(number))\n    res = []\n    while num:\n        res.append(digits[num % base])\n        num //= base\n    if padding:\n        res.append('0' * padding)\n    if number < 0:\n        res.append('-')\n    return ''.join(reversed(res or '0'))",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "math-4": {
+    "original": [
+      "fail",
+      "AssertionError: 3 is not False"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if year <= 0:\n    return False"
+          ],
+          "origin": "insert"
+        },
+        "code": "def leap(year):\n    if year <= 0:\n        return False\n    if year % 4 and year > 0:\n        return 0\n    return 3",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "whole_body",
+          "path": [],
+          "start": 0,
+          "remove": [
+            "if year % 4 and year > 0:\n    return 0",
+            "return 3"
+          ],
+          "add": [
+            "if year % 4 == 0 and year > 0:\n    return 1",
+            "return 0"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def leap(year):\n    if year % 4 == 0 and year > 0:\n        return 1\n    return 0",
+        "verdict": [
+          "fail",
+          "AssertionError: 0 is not False"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "txt-1": {
+    "original": [
+      "fail",
+      "AssertionError: <class 'filter'> != <class 'str'>"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not isinstance(string, str):\n    return str(string)"
+          ],
+          "origin": "insert"
+        },
+        "code": "def alphanumcase(string):\n    if not isinstance(string, str):\n        return str(string)\n    return filter(str.isalnum, str(string))",
+        "verdict": [
+          "fail",
+          "AssertionError: <class 'filter'> != <class 'str'>"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "whole_body",
+          "path": [],
+          "start": 0,
+          "remove": [
+            "return filter(str.isalnum, str(string))"
+          ],
+          "add": [
+            "return ''.join(filter(str.isalnum, string))"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def alphanumcase(string):\n    return ''.join(filter(str.isalnum, string))",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "txt-3": {
+    "original": [
+      "fail",
+      "AssertionError: 'camelto_snake' != 'camel_to_snake'\n- camelto_snake\n+ camel_to_snake\n?      +\n"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not camel:\n    return camel"
+          ],
+          "origin": "insert"
+        },
+        "code": "def to_snake(camel: str) -> str:\n    if not camel:\n        return camel\n    snake = re.sub('([a-zA-Z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    snake = re.sub('([a-z0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()",
+        "verdict": [
+          "fail",
+          "AssertionError: 'camelto_snake' != 'camel_to_snake'\n- camelto_snake\n+ camel_to_snake\n?      +\n"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    snake = re.sub(r'([a-zA-Z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    snake = re.sub(r'([a-z0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "txt-4": {
+    "original": [
+      "fail",
+      "AssertionError: '`foo`' != 'foo'\n- `foo`\n? -   -\n+ foo\n"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not val or val[0] != val[-1] or val[0] not in ('\"', \"'\"):\n    return val"
+          ],
+          "origin": "insert"
+        },
+        "code": "def remove_quotes(val):\n    if not val or val[0] != val[-1] or val[0] not in ('\"', \"'\"):\n        return val\n    if val is None:\n        return\n    if val[0] in ('\"', \"'\") and val[0] == val[-1]:\n        val = val[1:-1]\n    return val",
+        "verdict": [
+          "fail",
+          "AssertionError: '`foo`' != 'foo'\n- `foo`\n? -   -\n+ foo\n"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    if val is None:\n        return\n    if val[0] in ('\"', \"'\") and val[0] == val[-1]:\n        val = val[1:-1]\n    return val",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage5"
+  },
+  "probe-1": {
+    "original": [
+      "fail",
+      "IndexError: list index out of range"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not items:\n    return ''"
+          ],
+          "origin": "insert"
+        },
+        "code": "def natural_list(items):\n    if not items:\n        return ''\n    if len(items) == 1:\n        return str(items[0])\n    elif len(items) == 2:\n        return f'{str(items[0])} and {str(items[1])}'\n    else:\n        return ', '.join([str(item) for item in items[:-1]]) + f' and {str(items[-1])}'",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "whole_body",
+          "path": [],
+          "start": 0,
+          "remove": [
+            "if len(items) == 1:\n    return str(items[0])\nelif len(items) == 2:\n    return f'{str(items[0])} and {str(items[1])}'\nelse:\n    return ', '.join([str(item) for item in items[:-1]]) + f' and {str(items[-1])}'"
+          ],
+          "add": [
+            "if len(items) == 0:\n    return ''\nelif len(items) == 1:\n    return str(items[0])\nelse:\n    return ', '.join([str(item) for item in items[:-1]]) + f', and {str(items[-1])}'"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def natural_list(items):\n    if len(items) == 0:\n        return ''\n    elif len(items) == 1:\n        return str(items[0])\n    else:\n        return ', '.join([str(item) for item in items[:-1]]) + f', and {str(items[-1])}'",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      }
+    },
+    "cache": "stage6"
+  },
+  "probe-2": {
+    "original": [
+      "fail",
+      "IndexError: string index out of range"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not word:\n    return ''"
+          ],
+          "origin": "insert"
+        },
+        "code": "def normalize(word):\n    if not word:\n        return ''\n    if '-' in word and word[0] != '-':\n        return '!HYPHEN'\n    elif word.isdigit() and len(word) == 4:\n        return '!YEAR'\n    elif word[0].isdigit():\n        return '!DIGITS'\n    else:\n        return word.lower()",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    if \"-\" in word and word[0] != \"-\":\n        return \"!HYPHEN\"\n    elif word.isdigit() and len(word) == 4:\n        return \"!YEAR\"\n    elif word[0].isdigit():\n        return \"!DIGITS\"\n    else:\n        return word.lower()",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage6"
+  }
+}

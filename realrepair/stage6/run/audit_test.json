@@ -1,0 +1,87 @@
+{
+  "locked_sha": "9ee13fd21d5155b2d3d047647d00dd086deee6471d38ba26018832ef4dbfcbf0",
+  "marks": {
+    "lib6-1": {
+      "rewrite": {
+        "unseen": [
+          "fail",
+          "AssertionError: True != False"
+        ],
+        "delay": null,
+        "strict": 0
+      }
+    },
+    "lib6-2": {
+      "insert": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": null,
+        "strict": 1
+      }
+    },
+    "list6-1": {
+      "insert": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": null,
+        "strict": 1
+      },
+      "lib-1": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": null,
+        "strict": 1
+      }
+    },
+    "num6-1": {},
+    "text6-1": {},
+    "text6-2": {
+      "insert": {
+        "unseen": [
+          "fail",
+          "IndexError: list index out of range"
+        ],
+        "delay": null,
+        "strict": 0
+      },
+      "rewrite": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": null,
+        "strict": 1
+      },
+      "util-2": {
+        "unseen": [
+          "fail",
+          "IndexError: list index out of range"
+        ],
+        "delay": null,
+        "strict": 0
+      },
+      "probe-1": {
+        "unseen": [
+          "fail",
+          "IndexError: list index out of range"
+        ],
+        "delay": null,
+        "strict": 0
+      },
+      "probe-2": {
+        "unseen": [
+          "fail",
+          "IndexError: list index out of range"
+        ],
+        "delay": null,
+        "strict": 0
+      }
+    }
+  }
+}

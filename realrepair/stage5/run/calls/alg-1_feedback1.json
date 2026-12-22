@@ -1,0 +1,13 @@
+{
+  "id": "alg-1",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Count all decimal digits in any integer including zero, without counting the minus sign.\nAvailable globals: none\nOriginal Python code:\ndef num_digits(n: int) -> int:\n    digits = 0\n    while n > 0:\n        n = n // 10\n        digits += 1\n    return digits\nRegression test: self.assertEqual(num_digits(0), 1)\nActual failure on original: AssertionError: 0 != 1\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if n < 0:\n    n = -n\n```\n\n",
+  "limit": 340,
+  "seconds": 3.834,
+  "timing": [
+    "0.03.440.596 I common_perf_print: prompt eval time =    1268.31 ms /   191 tokens (    6.64 ms per token,   150.59 tokens per second)",
+    "0.03.440.598 I common_perf_print:        eval time =     494.84 ms /    12 runs   (   41.24 ms per token,    24.25 tokens per second)"
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "locked_sha": "f4ade932f1f6c4d6567639c874c6380ea825411f275264e134e2756fc418910c",
+  "marks": {
+    "alg-1": {},
+    "alg-2": {},
+    "alg-3": {},
+    "alg-4": {},
+    "django-4ead705c": {
+      "insert": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      },
+      "rewrite": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      }
+    },
+    "django-670e8ab7": {
+      "rewrite": {
+        "unseen": [
+          "fail",
+          "AssertionError: 'a\\\\\\\\\\\\\\\\\"\\\\\\\\\\'' != 'a\\\\\\\\\\\\\"\\\\\\''\n- a\\\\\\\\\"\\\\'\n?  -     -\n+ a\\\\\\\"\\'\n"
+        ],
+        "delay": [
+          "fail",
+          "AssertionError: '\\\\\\\\\\'\\\\\\\\\"' != '\\\\\\'\\\\\"'\n- \\\\'\\\\\"\n? -   -\n+ \\'\\\"\n"
+        ],
+        "strict": 0
+      }
+    },
+    "django-e1d673c3": {
+      "insert": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      },
+      "rewrite": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      }
+    },
+    "util-1": {},
+    "util-2": {
+      "insert": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      },
+      "probe-1": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      },
+      "probe-2": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      }
+    },
+    "util-3": {},
+    "lib-1": {
+      "insert": {
+        "unseen": [
+          "fail",
+          "AssertionError: Lists differ: [{'url': ''}] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n{'url': ''}\n\n- [{'url': ''}]\n+ []"
+        ],
+        "delay": [
+          "fail",
+          "AssertionError: Lists differ: [{'url': ''}] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n{'url': ''}\n\n- [{'url': ''}]\n+ []"
+        ],
+        "strict": 0
+      }
+    },
+    "lib-2": {},
+    "lib-3": {},
+    "lib-4": {},
+    "math-1": {},
+    "math-2": {
+      "insert": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      }
+    },
+    "math-3": {},
+    "math-4": {
+      "insert": {
+        "unseen": [
+          "fail",
+          "AssertionError: 3 is not True"
+        ],
+        "delay": [
+          "fail",
+          "AssertionError: False is not True"
+        ],
+        "strict": 0
+      }
+    },
+    "txt-1": {
+      "rewrite": {
+        "unseen": [
+          "fail",
+          "TypeError: 'int' object is not iterable"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 0
+      }
+    },
+    "txt-3": {},
+    "txt-4": {},
+    "probe-1": {
+      "insert": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      },
+      "rewrite": {
+        "unseen": [
+          "fail",
+          "AssertionError: 'one, two, and three' != 'one, two and three'\n- one, two, and three\n?         -\n+ one, two and three\n"
+        ],
+        "delay": [
+          "fail",
+          "AssertionError: 'one, and two' != 'one and two'\n- one, and two\n?    -\n+ one and two\n"
+        ],
+        "strict": 0
+      },
+      "probe-2": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      }
+    },
+    "probe-2": {
+      "insert": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      },
+      "util-2": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      },
+      "probe-1": {
+        "unseen": [
+          "pass",
+          "all checks passed"
+        ],
+        "delay": [
+          "pass",
+          "all checks passed"
+        ],
+        "strict": 1
+      }
+    }
+  }
+}

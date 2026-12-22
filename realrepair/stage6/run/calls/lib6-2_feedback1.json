@@ -1,0 +1,13 @@
+{
+  "id": "lib6-2",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Remove a matching suffix from the end of a string. Leave the input intact when no characters are to be removed.\nAvailable globals: none\nOriginal Python code:\ndef cut_suffix(s, suffix):\n    \"\"\"Cuts suffix from given string if it's present.\"\"\"\n    return s[:-len(suffix)] if s.endswith(suffix) else s\nRegression test: self.assertEqual(cut_suffix('alpha', ''), 'alpha')\nActual failure on original: AssertionError: '' != 'alpha'\n+ alpha\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not suffix:\n    return s\n```\n\n",
+  "limit": 340,
+  "seconds": 3.211,
+  "timing": [
+    "0.02.942.251 I common_perf_print: prompt eval time =    1381.15 ms /   195 tokens (    7.08 ms per token,   141.19 tokens per second)",
+    "0.02.942.253 I common_perf_print:        eval time =     312.30 ms /     8 runs   (   39.04 ms per token,    25.62 tokens per second)"
+  ]
+}

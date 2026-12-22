@@ -1,0 +1,322 @@
+[
+  {
+    "id": "beets7",
+    "arm": "none",
+    "pick": "insert",
+    "strict": true,
+    "hidden": [
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ]
+    ]
+  },
+  {
+    "id": "beets7",
+    "arm": "keep",
+    "pick": "lib-1",
+    "strict": true,
+    "hidden": [
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ]
+    ]
+  },
+  {
+    "id": "beets7",
+    "arm": "global",
+    "pick": "insert",
+    "strict": true,
+    "hidden": [
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ]
+    ]
+  },
+  {
+    "id": "beets7",
+    "arm": "select",
+    "pick": "lib-1",
+    "strict": true,
+    "hidden": [
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ]
+    ]
+  },
+  {
+    "id": "nanobot7",
+    "arm": "none",
+    "pick": "insert",
+    "strict": false,
+    "hidden": [
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "fail",
+        "AssertionError: Lists differ: ['', 'abc', 'd'] != [' ab', 'cd']\n\nFirst differing element 0:\n''\n' ab'\n\nFirst list contains 1 additional elements.\nFirst extra"
+      ],
+      [
+        "fail",
+        "AssertionError: Lists differ: ['', 'AB', 'C'] != ['\\nA', 'BC']\n\nFirst differing element 0:\n''\n'\\nA'\n\nFirst list contains 1 additional elements.\nFirst extra "
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ]
+    ]
+  },
+  {
+    "id": "nanobot7",
+    "arm": "keep",
+    "pick": "lib-1",
+    "strict": false,
+    "hidden": [
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "fail",
+        "AssertionError: Lists differ: ['', 'abc', 'd'] != [' ab', 'cd']\n\nFirst differing element 0:\n''\n' ab'\n\nFirst list contains 1 additional elements.\nFirst extra"
+      ],
+      [
+        "fail",
+        "AssertionError: Lists differ: ['', 'AB', 'C'] != ['\\nA', 'BC']\n\nFirst differing element 0:\n''\n'\\nA'\n\nFirst list contains 1 additional elements.\nFirst extra "
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ]
+    ]
+  },
+  {
+    "id": "nanobot7",
+    "arm": "global",
+    "pick": "insert",
+    "strict": false,
+    "hidden": [
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "fail",
+        "AssertionError: Lists differ: ['', 'abc', 'd'] != [' ab', 'cd']\n\nFirst differing element 0:\n''\n' ab'\n\nFirst list contains 1 additional elements.\nFirst extra"
+      ],
+      [
+        "fail",
+        "AssertionError: Lists differ: ['', 'AB', 'C'] != ['\\nA', 'BC']\n\nFirst differing element 0:\n''\n'\\nA'\n\nFirst list contains 1 additional elements.\nFirst extra "
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ]
+    ]
+  },
+  {
+    "id": "nanobot7",
+    "arm": "select",
+    "pick": "lib-1",
+    "strict": false,
+    "hidden": [
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "fail",
+        "AssertionError: Lists differ: ['', 'abc', 'd'] != [' ab', 'cd']\n\nFirst differing element 0:\n''\n' ab'\n\nFirst list contains 1 additional elements.\nFirst extra"
+      ],
+      [
+        "fail",
+        "AssertionError: Lists differ: ['', 'AB', 'C'] != ['\\nA', 'BC']\n\nFirst differing element 0:\n''\n'\\nA'\n\nFirst list contains 1 additional elements.\nFirst extra "
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ],
+      [
+        "pass",
+        "all checks passed"
+      ]
+    ]
+  }
+]

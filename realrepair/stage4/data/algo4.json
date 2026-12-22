@@ -1,0 +1,431 @@
+[
+  {
+    "id": "alg-1",
+    "repo": "TheAlgorithms/Python",
+    "name": "num_digits",
+    "path": "maths/number_of_digits.py",
+    "buggy_commit": "aa46639cbc7a147527bbaafb4c9b2590cc29f40c",
+    "fixed_commit": "d687030d9e582534c850493ebc8a22fb4cf1ec81",
+    "buggy": "def num_digits(n: int) -> int:\n    digits = 0\n    while n > 0:\n        n = n // 10\n        digits += 1\n    return digits",
+    "fixed": "def num_digits(n: int) -> int:\n    digits = 0\n    n = abs(n)\n    while True:\n        n = n // 10\n        digits += 1\n        if n == 0:\n            break\n    return digits",
+    "prompt": "Count all decimal digits in any integer including zero, without counting the minus sign.",
+    "visible": [
+      [
+        0
+      ],
+      1
+    ],
+    "hidden": [
+      [
+        [
+          -1
+        ],
+        1
+      ],
+      [
+        [
+          -123456
+        ],
+        6
+      ],
+      [
+        [
+          12345
+        ],
+        5
+      ],
+      [
+        [
+          123
+        ],
+        3
+      ],
+      [
+        [
+          100
+        ],
+        3
+      ],
+      [
+        [
+          -1000
+        ],
+        4
+      ],
+      [
+        [
+          7
+        ],
+        1
+      ],
+      [
+        [
+          909090
+        ],
+        6
+      ]
+    ],
+    "test_source": "Fixed num_digits doctests: visible and first four hidden. Last four are independent boundary checks."
+  },
+  {
+    "id": "alg-2",
+    "repo": "TheAlgorithms/Python",
+    "name": "find_min",
+    "path": "dynamic_programming/minimum_partition.py",
+    "buggy_commit": "895dffb412d80f29c65a062bf6d91fd2a70d8818",
+    "fixed_commit": "fa077e6703758afcae4f19347a4388b9230d568f",
+    "buggy": "def find_min(arr):\n    n = len(arr)\n    s = sum(arr)\n\n    dp = [[False for x in range(s + 1)] for y in range(n + 1)]\n\n    for i in range(1, n + 1):\n        dp[i][0] = True\n\n    for i in range(1, s + 1):\n        dp[0][i] = False\n\n    for i in range(1, n + 1):\n        for j in range(1, s + 1):\n            dp[i][j] = dp[i][j - 1]\n\n            if arr[i - 1] <= j:\n                dp[i][j] = dp[i][j] or dp[i - 1][j - arr[i - 1]]\n\n    for j in range(int(s / 2), -1, -1):\n        if dp[n][j] is True:\n            diff = s - 2 * j\n            break\n\n    return diff",
+    "fixed": "def find_min(arr: list[int]) -> int:\n    n = len(arr)\n    s = sum(arr)\n\n    dp = [[False for x in range(s + 1)] for y in range(n + 1)]\n\n    for i in range(n + 1):\n        dp[i][0] = True\n\n    for i in range(1, s + 1):\n        dp[0][i] = False\n\n    for i in range(1, n + 1):\n        for j in range(1, s + 1):\n            dp[i][j] = dp[i - 1][j]\n\n            if arr[i - 1] <= j:\n                dp[i][j] = dp[i][j] or dp[i - 1][j - arr[i - 1]]\n\n    for j in range(int(s / 2), -1, -1):\n        if dp[n][j] is True:\n            diff = s - 2 * j\n            break\n\n    return diff",
+    "prompt": "Return the minimum absolute difference of subset sums when partitioning a list of nonnegative integers into two groups.",
+    "visible": [
+      [
+        [
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      5
+    ],
+    "hidden": [
+      [
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        0
+      ],
+      [
+        [
+          [
+            3
+          ]
+        ],
+        3
+      ],
+      [
+        [
+          []
+        ],
+        0
+      ],
+      [
+        [
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          [
+            2,
+            3,
+            7
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          [
+            0,
+            2,
+            8
+          ]
+        ],
+        6
+      ],
+      [
+        [
+          [
+            7,
+            4,
+            3
+          ]
+        ],
+        0
+      ]
+    ],
+    "test_source": "Fixed find_min doctests: visible and first four hidden. Last four are independent boundary checks."
+  },
+  {
+    "id": "alg-3",
+    "repo": "TheAlgorithms/Python",
+    "name": "find_missing_number",
+    "path": "bit_manipulation/missing_number.py",
+    "buggy_commit": "c9ba5e1b6f319e34815660542d8ca0c777c8008a",
+    "fixed_commit": "3ecad36f92d26676cc73276553cd99763b025b33",
+    "buggy": "def find_missing_number(nums: list[int]) -> int:\n    n = len(nums)\n    missing_number = n\n\n    for i in range(n):\n        missing_number ^= i ^ nums[i]\n\n    return missing_number",
+    "fixed": "def find_missing_number(nums: list[int]) -> int:\n    low = min(nums)\n    high = max(nums)\n    missing_number = high\n\n    for i in range(low, high):\n        missing_number ^= i ^ nums[i - low]\n\n    return missing_number",
+    "prompt": "Return the single missing interior integer in an unordered consecutive range whose starting value is not fixed.",
+    "visible": [
+      [
+        [
+          1,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      2
+    ],
+    "hidden": [
+      [
+        [
+          [
+            0,
+            1,
+            3,
+            4
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          [
+            6,
+            5,
+            4,
+            2,
+            1
+          ]
+        ],
+        3
+      ],
+      [
+        [
+          [
+            6,
+            1,
+            5,
+            3,
+            4
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          [
+            5,
+            7
+          ]
+        ],
+        6
+      ],
+      [
+        [
+          [
+            -3,
+            -1,
+            0,
+            1
+          ]
+        ],
+        -2
+      ],
+      [
+        [
+          [
+            42,
+            40,
+            39,
+            43
+          ]
+        ],
+        41
+      ],
+      [
+        [
+          [
+            2,
+            0,
+            -1
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            8,
+            5,
+            6,
+            9,
+            10
+          ]
+        ],
+        7
+      ]
+    ],
+    "test_source": "Fixed find_missing_number doctests: visible and first three hidden. Last five are independent boundary checks."
+  },
+  {
+    "id": "alg-4",
+    "repo": "TheAlgorithms/Python",
+    "name": "radix_sort",
+    "path": "sorts/radix_sort.py",
+    "buggy_commit": "472f63eaa52dee6e5ef0bdeb972664db5e1a8687",
+    "fixed_commit": "80daa5750a8e5ee6ffcbcad72b2b52540d0b502d",
+    "buggy": "def radix_sort(list_of_ints):\n    RADIX = 10\n    placement = 1\n    max_digit = max(list_of_ints)\n    while placement < max_digit:\n        buckets = [list() for _ in range(RADIX)]\n        for i in list_of_ints:\n            tmp = int((i / placement) % RADIX)\n            buckets[tmp].append(i)\n        a = 0\n        for b in range(RADIX):\n            for i in buckets[b]:\n                list_of_ints[a] = i\n                a += 1\n        placement *= RADIX\n    return list_of_ints",
+    "fixed": "def radix_sort(list_of_ints):\n    RADIX = 10\n    placement = 1\n    max_digit = max(list_of_ints)\n    while placement <= max_digit:\n        buckets = [list() for _ in range(RADIX)]\n        for i in list_of_ints:\n            tmp = int((i / placement) % RADIX)\n            buckets[tmp].append(i)\n        a = 0\n        for b in range(RADIX):\n            for i in buckets[b]:\n                list_of_ints[a] = i\n                a += 1\n        placement *= RADIX\n    return list_of_ints",
+    "prompt": "Sort a nonempty list of nonnegative integers into ascending order, including numbers at decimal boundaries.",
+    "visible": [
+      [
+        [
+          1,
+          100,
+          10,
+          1000
+        ]
+      ],
+      [
+        1,
+        10,
+        100,
+        1000
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            10,
+            1,
+            2
+          ]
+        ],
+        [
+          1,
+          2,
+          10
+        ]
+      ],
+      [
+        [
+          [
+            5,
+            1,
+            0,
+            5
+          ]
+        ],
+        [
+          0,
+          1,
+          5,
+          5
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          [
+            100,
+            5,
+            65,
+            21
+          ]
+        ],
+        [
+          5,
+          21,
+          65,
+          100
+        ]
+      ],
+      [
+        [
+          [
+            0
+          ]
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          [
+            19,
+            1,
+            7,
+            9
+          ]
+        ],
+        [
+          1,
+          7,
+          9,
+          19
+        ]
+      ],
+      [
+        [
+          [
+            5,
+            10,
+            5,
+            10
+          ]
+        ],
+        [
+          5,
+          5,
+          10,
+          10
+        ]
+      ]
+    ],
+    "test_source": "Fixed radix_sort docstring example added in commit 80daa57 is the visible regression; all eight hidden are new sorted-list checks. Removed typing.List annotations."
+  }
+]

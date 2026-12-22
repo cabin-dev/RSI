@@ -1,0 +1,13 @@
+{
+  "id": "alg-2",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Return the minimum absolute difference of subset sums when partitioning a list of nonnegative integers into two groups.\nAvailable globals: none\nOriginal Python code:\ndef find_min(arr):\n    n = len(arr)\n    s = sum(arr)\n\n    dp = [[False for x in range(s + 1)] for y in range(n + 1)]\n\n    for i in range(1, n + 1):\n        dp[i][0] = True\n\n    for i in range(1, s + 1):\n        dp[0][i] = False\n\n    for i in range(1, n + 1):\n        for j in range(1, s + 1):\n            dp[i][j] = dp[i][j - 1]\n\n            if arr[i - 1] <= j:\n                dp[i][j] = dp[i][j] or dp[i - 1][j - arr[i - 1]]\n\n    for j in range(int(s / 2), -1, -1):\n        if dp[n][j] is True:\n            diff = s - 2 * j\n            break\n\n    return diff\nRegression test: self.assertEqual(find_min([5, 5, 5, 5, 5]), 5)\nActual failure on original: AssertionError: 1 != 5\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef find_min(arr):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    n = len(arr)\n    s = sum(arr)\n\n    dp = [[False for x in range(s + 1)] for y in range(n + 1)]\n\n    for i in range(1, n + 1):\n        dp[i][0] = True\n\n    for i in range(1, s + 1):\n        dp[0][i] = False\n\n    for i in range(1, n + 1):\n        for j in range(1, s + 1):\n            dp[i][j] = dp[i][j - 1]\n\n            if arr[i - 1] <= j:\n                dp[i][j] = dp[i][j] or dp[i - 1][j - arr[i - 1]]\n\n    for j in range(s // 2, -1, -1):\n        if dp[n][j] is True:\n            diff = s - 2 * j\n            break\n\n    return diff\n```\n\n",
+  "limit": 340,
+  "seconds": 14.559,
+  "timing": [
+    "0.14.211.114 I common_perf_print: prompt eval time =    3379.38 ms /   350 tokens (    9.66 ms per token,   103.57 tokens per second)",
+    "0.14.211.117 I common_perf_print:        eval time =    8826.74 ms /   202 runs   (   43.70 ms per token,    22.89 tokens per second)"
+  ]
+}

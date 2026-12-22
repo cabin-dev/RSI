@@ -1,0 +1,13 @@
+{
+  "id": "list6-1",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Split the iterable into nonempty groups before elements satisfying pred. Respect maxsplit and return no groups for an empty iterable.\nAvailable globals: none\nOriginal Python code:\ndef split_before(iterable, pred, maxsplit=-1):\n    if maxsplit == 0:\n        yield list(iterable)\n        return\n\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf\nRegression test: self.assertEqual(list(split_before([], bool, 0)), [])\nActual failure on original: AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not iterable:\n    return []\n```\n\n",
+  "limit": 340,
+  "seconds": 3.392,
+  "timing": [
+    "0.03.112.408 I common_perf_print: prompt eval time =    1685.98 ms /   283 tokens (    5.96 ms per token,   167.85 tokens per second)",
+    "0.03.112.410 I common_perf_print:        eval time =     275.72 ms /     7 runs   (   39.39 ms per token,    25.39 tokens per second)"
+  ]
+}

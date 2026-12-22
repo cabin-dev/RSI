@@ -1,0 +1,13 @@
+{
+  "id": "txt-1",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Return a Python 3 string of the alphanumeric characters in the string representation of the input, preserving their order and case.\nAvailable globals: none\nOriginal Python code:\ndef alphanumcase(string):\n    return filter(str.isalnum, str(string))\nRegression test: self.assertEqual(type(alphanumcase(\"X-1\")), str)\nActual failure on original: AssertionError: <class 'filter'> != <class 'str'>\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not isinstance(string, str):\n    return str(string)\n```\n\n",
+  "limit": 340,
+  "seconds": 3.89,
+  "timing": [
+    "0.03.613.915 I common_perf_print: prompt eval time =    1656.73 ms /   183 tokens (    9.05 ms per token,   110.46 tokens per second)",
+    "0.03.613.918 I common_perf_print:        eval time =     418.14 ms /    12 runs   (   34.84 ms per token,    28.70 tokens per second)"
+  ]
+}

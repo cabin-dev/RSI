@@ -1,0 +1,13 @@
+{
+  "id": "text6-1",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Convert underscore-separated symbols to PascalCase by default, or lower camelCase when pascalcase is false. Ignore empty components and normalize each word. In lowercase-first mode assume there is at least one nonempty word.\nAvailable globals: none\nOriginal Python code:\ndef camelcase(symbol, pascalcase=True):\n    camelized = \"\".join(\n        [part[0].upper() + part[1:].lower() for part in symbol.split(\"_\")]\n    )\n    if pascalcase:\n        return camelized\n\n    return camelized[0].lower() + camelized[1:]\nRegression test: self.assertEqual(camelcase('_enum'), 'Enum')\nActual failure on original: IndexError: string index out of range\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not symbol:\n    return \"\"\n```\n\n",
+  "limit": 340,
+  "seconds": 3.019,
+  "timing": [
+    "0.02.771.662 I common_perf_print: prompt eval time =    1452.03 ms /   244 tokens (    5.95 ms per token,   168.04 tokens per second)",
+    "0.02.771.664 I common_perf_print:        eval time =     229.14 ms /     7 runs   (   32.73 ms per token,    30.55 tokens per second)"
+  ]
+}

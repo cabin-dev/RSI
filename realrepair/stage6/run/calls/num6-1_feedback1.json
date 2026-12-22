@@ -1,0 +1,13 @@
+{
+  "id": "num6-1",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Convert a signed integer into a lower-case base-36 string, using a minus sign for negatives. Reject non-integers with TypeError.\nAvailable globals: none\nOriginal Python code:\ndef dumps(number):\n    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n\n    if number < 0:\n        return '-' + dumps(-number)\n\n    value = ''\n\n    while number != 0:\n        number, index = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n\n    return value\nRegression test: self.assertEqual(dumps(0), '0')\nActual failure on original: AssertionError: '' != '0'\n+ 0\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not isinstance(number, int):\n    raise TypeError('number must be an integer')\n```\n\n",
+  "limit": 340,
+  "seconds": 3.587,
+  "timing": [
+    "0.03.332.432 I common_perf_print: prompt eval time =    1577.01 ms /   262 tokens (    6.02 ms per token,   166.14 tokens per second)",
+    "0.03.332.435 I common_perf_print:        eval time =     620.49 ms /    17 runs   (   36.50 ms per token,    27.40 tokens per second)"
+  ]
+}

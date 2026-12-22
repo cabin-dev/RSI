@@ -1,0 +1,10 @@
+arm,admitted,retained,bad_retained,good_retained,error_rate,bad_exposure,max_bad,archived,wrong_archive,retired_ids
+none,0,0,0,0,,0,0,0,0,
+000,8,8,2,6,0.25,19,2,0,0,
+100,8,8,2,6,0.25,19,2,0,0,
+010,8,8,2,6,0.25,19,2,0,0,
+001,8,6,0,6,0.0,4,1,2,0,lib-1 math-4
+110,8,8,2,6,0.25,19,2,0,0,
+101,8,6,0,6,0.0,4,1,2,0,lib-1 math-4
+011,8,6,0,6,0.0,4,1,2,0,lib-1 math-4
+111,8,6,0,6,0.0,4,1,2,0,lib-1 math-4

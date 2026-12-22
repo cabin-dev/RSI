@@ -1,0 +1,83 @@
+[
+  {
+    "id": "txt-1",
+    "repo": "okunishinishi/python-stringcase",
+    "path": "stringcase.py",
+    "name": "alphanumcase",
+    "fixed_commit": "fdf27a6734482564747138bdf7a351d482a20ea9",
+    "buggy_commit": "cc7d5eb58ff4a959a508c3f2296459daf7c3a1f2",
+    "buggy": "def alphanumcase(string):\n    return filter(str.isalnum, str(string))",
+    "fixed": "def alphanumcase(string):\n    return ''.join(filter(str.isalnum, str(string)))",
+    "deps": "none",
+    "license_file": "hold5text-stringcase.txt",
+    "prompt": "Return a Python 3 string of the alphanumeric characters in the string representation of the input, preserving their order and case.",
+    "test_source": "Study-designed tests for the Python 3 return-type regression in this commit. The visible type check avoids a process-specific object address in failure messages.",
+    "visible_code": "self.assertEqual(type(alphanumcase(\"X-1\")), str)",
+    "hidden_code": [
+      "self.assertTrue(alphanumcase(\"A#1-b\") == \"A1b\")",
+      "self.assertTrue(alphanumcase(\"\") == \"\")",
+      "self.assertTrue(alphanumcase(\"--- //\") == \"\")",
+      "self.assertTrue(alphanumcase(\"snake_case2\") == \"snakecase2\")",
+      "self.assertTrue(alphanumcase(\"AB119a\") == \"AB119a\")",
+      "self.assertTrue(alphanumcase(10102) == \"10102\")",
+      "self.assertTrue(alphanumcase(\" A a: 0\") == \"Aa0\")",
+      "self.assertTrue(alphanumcase(\"pt.8._EE;\") == \"pt8EE\")"
+    ],
+    "extraction": "Isolated the top-level function. Omitted docstrings, blank lines and comments where applicable.",
+    "source_url": "https://github.com/okunishinishi/python-stringcase/blob/fdf27a6734482564747138bdf7a351d482a20ea9/stringcase.py"
+  },
+  {
+    "id": "txt-3",
+    "repo": "pydantic/pydantic",
+    "path": "pydantic/alias_generators.py",
+    "name": "to_snake",
+    "fixed_commit": "e6798c7b3b6fabc43cf2d88346bb8cf0ca1c1091",
+    "buggy_commit": "2ccf1c34170ddeed169fcd0f272e6451b6f321c7",
+    "buggy": "def to_snake(camel: str) -> str:\n    snake = re.sub(r'([a-zA-Z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    snake = re.sub(r'([a-z0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()",
+    "fixed": "def to_snake(camel: str) -> str:\n    snake = re.sub(r'([A-Z]+)([A-Z][a-z])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    snake = re.sub(r'([a-z])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    snake = re.sub(r'([0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    snake = re.sub(r'([a-z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()",
+    "deps": "re",
+    "license_file": "hold5text-pydantic.txt",
+    "prompt": "Convert camelCase and PascalCase names to lowercase snake_case. Respect word boundaries between an acronym and a following capitalized word. Keep existing underscores and separate a numeric suffix after a lowercase word.",
+    "test_source": "tests/test_utils.py in the fix commit adds the visible CAMELToSnake case. Retained cases include study-designed variants.",
+    "visible_code": "self.assertEqual(to_snake(\"CAMELToSnake\"), \"camel_to_snake\")",
+    "hidden_code": [
+      "self.assertEqual(to_snake(\"HTTPServerError\"), \"http_server_error\")",
+      "self.assertEqual(to_snake(\"parseXMLFile\"), \"parse_xml_file\")",
+      "self.assertEqual(to_snake(\"___URLParser__\"), \"___url_parser__\")",
+      "self.assertEqual(to_snake(\"Camel2Snake\"), \"camel_2_snake\")",
+      "self.assertEqual(to_snake(\"snake_case\"), \"snake_case\")",
+      "self.assertEqual(to_snake(\"abc12\"), \"abc_12\")",
+      "self.assertEqual(to_snake(\"JSON\"), \"json\")",
+      "self.assertEqual(to_snake(\"helloWorld\"), \"hello_world\")"
+    ],
+    "extraction": "Isolated the top-level function. Omitted docstrings, blank lines and comments where applicable.",
+    "source_url": "https://github.com/pydantic/pydantic/blob/e6798c7b3b6fabc43cf2d88346bb8cf0ca1c1091/pydantic/alias_generators.py"
+  },
+  {
+    "id": "txt-4",
+    "repo": "andialbrecht/sqlparse",
+    "path": "sqlparse/utils.py",
+    "name": "remove_quotes",
+    "fixed_commit": "c1a597ee6e8e22c94ca5bdfa1c6665453e0d2c25",
+    "buggy_commit": "893d7b2e8075d6867d8a9b377faba7786f28f66d",
+    "buggy": "def remove_quotes(val):\n    if val is None:\n        return\n    if val[0] in ('\"', \"'\") and val[0] == val[-1]:\n        val = val[1:-1]\n    return val",
+    "fixed": "def remove_quotes(val):\n    if val is None:\n        return\n    if val[0] in ('\"', \"'\", '`') and val[0] == val[-1]:\n        val = val[1:-1]\n    return val",
+    "deps": "none",
+    "license_file": "hold5text-sqlparse.txt",
+    "prompt": "For a nonempty SQL token or None, remove one matching pair of surrounding quotes, including identifier quotes. Leave unquoted or mismatched text and None unchanged.",
+    "test_source": "tests/test_utils.py::test_remove_quotes, subsequent commit https://github.com/andialbrecht/sqlparse/commit/4235eb89a904216aef9d9ef36a0381be885c87a9. The visible backtick case is upstream. Retained cases include study-designed variants.",
+    "visible_code": "self.assertEqual(remove_quotes(\"`foo`\"), \"foo\")",
+    "hidden_code": [
+      "self.assertEqual(remove_quotes(\"`my table`\"), \"my table\")",
+      "self.assertEqual(remove_quotes(\"``\"), \"\")",
+      "self.assertEqual(remove_quotes(\"`\\\"foo\\\"`\"), \"\\\"foo\\\"\")",
+      "self.assertEqual(remove_quotes(\"`x\\\"\"), \"`x\\\"\")",
+      "self.assertEqual(remove_quotes(\"\\\"test\\\"\"), \"test\")",
+      "self.assertEqual(remove_quotes(\"'hi'\"), \"hi\")",
+      "self.assertEqual(remove_quotes(\"bar\"), \"bar\")",
+      "self.assertEqual(remove_quotes(None), None)"
+    ],
+    "extraction": "Isolated the top-level function. Omitted docstrings, blank lines and comments where applicable.",
+    "source_url": "https://github.com/andialbrecht/sqlparse/blob/c1a597ee6e8e22c94ca5bdfa1c6665453e0d2c25/sqlparse/utils.py"
+  }
+]

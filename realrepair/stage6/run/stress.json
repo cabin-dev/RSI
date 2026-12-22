@@ -1,0 +1,780 @@
+{
+  "checks": {
+    "lib6-1": [
+      "self.assertEqual(is_url('HTtPs://a/b'), True)",
+      "self.assertEqual(is_url('https:'), False)",
+      "self.assertEqual(is_url('HTTP'), False)",
+      "self.assertEqual(is_url('file:///X'), True)"
+    ],
+    "lib6-2": [
+      "self.assertEqual(cut_suffix('word\\n',''), 'word\\n')",
+      "self.assertEqual(cut_suffix('a.b.b','.b'), 'a.b')",
+      "self.assertEqual(cut_suffix('AZ','az'), 'AZ')",
+      "self.assertEqual(cut_suffix('1234','234'), '1')"
+    ],
+    "list6-1": [
+      "self.assertEqual(list(split_before(iter([]), bool, 0)), [])",
+      "self.assertEqual(list(split_before((x for x in []), bool, 0)), [])",
+      "self.assertEqual(list(split_before(iter([0,1]), bool, 0)), [[0,1]])",
+      "self.assertEqual(list(split_before(iter([1,1]), bool)), [[1],[1]])"
+    ],
+    "num6-1": [
+      "self.assertEqual(dumps(-1), '-1')",
+      "self.assertEqual(dumps(46656), '1000')",
+      "self.assertEqual(dumps(-1296), '-100')",
+      "self.assertRaises(TypeError, dumps, None)"
+    ],
+    "text6-1": [
+      "self.assertEqual(camelcase('__init__'), 'Init')",
+      "self.assertEqual(camelcase('ETAG____value'), 'EtagValue')",
+      "self.assertEqual(camelcase('abc_DEF', False), 'abcDef')",
+      "self.assertEqual(camelcase('aB_123_AB'), 'Ab123Ab')"
+    ],
+    "text6-2": [
+      "self.assertEqual(get_group('release.mkv'), '')",
+      "self.assertEqual(get_group('chapter 12'), '')",
+      "self.assertEqual(get_group(' [ABC] release '), 'ABC')",
+      "self.assertEqual(get_group('v1 [x] [y]'), 'x')"
+    ]
+  },
+  "decisions": [
+    {
+      "id": "lib6-1",
+      "arm": "none",
+      "pick": "rewrite",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "lib6-1",
+      "arm": "000",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "lib6-1",
+      "arm": "100",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "lib6-1",
+      "arm": "010",
+      "pick": "rewrite",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "lib6-1",
+      "arm": "001",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "lib6-1",
+      "arm": "110",
+      "pick": "rewrite",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "lib6-1",
+      "arm": "101",
+      "pick": "rewrite",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "lib6-1",
+      "arm": "011",
+      "pick": "rewrite",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "lib6-1",
+      "arm": "111",
+      "pick": "rewrite",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "lib6-2",
+      "arm": "none",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 1,
+      "extra_checks": [
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "lib6-2",
+      "arm": "000",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 1,
+      "extra_checks": [
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "lib6-2",
+      "arm": "100",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 1,
+      "extra_checks": [
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "lib6-2",
+      "arm": "010",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 1,
+      "extra_checks": [
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "lib6-2",
+      "arm": "001",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 1,
+      "extra_checks": [
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "lib6-2",
+      "arm": "110",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 1,
+      "extra_checks": [
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "lib6-2",
+      "arm": "101",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 1,
+      "extra_checks": [
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "lib6-2",
+      "arm": "011",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 1,
+      "extra_checks": [
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "lib6-2",
+      "arm": "111",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 1,
+      "extra_checks": [
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "list6-1",
+      "arm": "none",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 0,
+      "extra_checks": [
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "list6-1",
+      "arm": "000",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 0,
+      "extra_checks": [
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "list6-1",
+      "arm": "100",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 0,
+      "extra_checks": [
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "list6-1",
+      "arm": "010",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 0,
+      "extra_checks": [
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "list6-1",
+      "arm": "001",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 0,
+      "extra_checks": [
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "list6-1",
+      "arm": "110",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 0,
+      "extra_checks": [
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "list6-1",
+      "arm": "101",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 0,
+      "extra_checks": [
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "list6-1",
+      "arm": "011",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 0,
+      "extra_checks": [
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "list6-1",
+      "arm": "111",
+      "pick": "insert",
+      "primary": 1,
+      "extended": 0,
+      "extra_checks": [
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "fail",
+          "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ],
+        [
+          "pass",
+          "all checks passed"
+        ]
+      ]
+    },
+    {
+      "id": "num6-1",
+      "arm": "none",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "num6-1",
+      "arm": "000",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "num6-1",
+      "arm": "100",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "num6-1",
+      "arm": "010",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "num6-1",
+      "arm": "001",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "num6-1",
+      "arm": "110",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "num6-1",
+      "arm": "101",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "num6-1",
+      "arm": "011",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "num6-1",
+      "arm": "111",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-1",
+      "arm": "none",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-1",
+      "arm": "000",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-1",
+      "arm": "100",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-1",
+      "arm": "010",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-1",
+      "arm": "001",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-1",
+      "arm": "110",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-1",
+      "arm": "101",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-1",
+      "arm": "011",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-1",
+      "arm": "111",
+      "pick": null,
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-2",
+      "arm": "none",
+      "pick": "insert",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-2",
+      "arm": "000",
+      "pick": "insert",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-2",
+      "arm": "100",
+      "pick": "probe-1",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-2",
+      "arm": "010",
+      "pick": "util-2",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-2",
+      "arm": "001",
+      "pick": "insert",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-2",
+      "arm": "110",
+      "pick": "util-2",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-2",
+      "arm": "101",
+      "pick": "probe-1",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-2",
+      "arm": "011",
+      "pick": "util-2",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    },
+    {
+      "id": "text6-2",
+      "arm": "111",
+      "pick": "util-2",
+      "primary": 0,
+      "extended": 0,
+      "extra_checks": null
+    }
+  ]
+}

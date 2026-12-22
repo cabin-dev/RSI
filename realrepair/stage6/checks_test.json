@@ -1,0 +1,86 @@
+[
+  {
+    "id": "lib6-1",
+    "repo": "scrapy/w3lib",
+    "old": [
+      "fail",
+      "AssertionError: False != True"
+    ],
+    "reference": [
+      "pass",
+      "all checks passed"
+    ],
+    "delay": 0,
+    "audit": 10
+  },
+  {
+    "id": "lib6-2",
+    "repo": "Suor/funcy",
+    "old": [
+      "fail",
+      "AssertionError: '' != 'alpha'\n+ alpha"
+    ],
+    "reference": [
+      "pass",
+      "all checks passed"
+    ],
+    "delay": 0,
+    "audit": 9
+  },
+  {
+    "id": "list6-1",
+    "repo": "more-itertools/more-itertools",
+    "old": [
+      "fail",
+      "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+    ],
+    "reference": [
+      "pass",
+      "all checks passed"
+    ],
+    "delay": 0,
+    "audit": 9
+  },
+  {
+    "id": "num6-1",
+    "repo": "tonyseek/python-base36",
+    "old": [
+      "fail",
+      "AssertionError: '' != '0'\n+ 0"
+    ],
+    "reference": [
+      "pass",
+      "all checks passed"
+    ],
+    "delay": 0,
+    "audit": 9
+  },
+  {
+    "id": "text6-1",
+    "repo": "safl/yace",
+    "old": [
+      "fail",
+      "IndexError: string index out of range"
+    ],
+    "reference": [
+      "pass",
+      "all checks passed"
+    ],
+    "delay": 0,
+    "audit": 8
+  },
+  {
+    "id": "text6-2",
+    "repo": "EstrellaXD/Auto_Bangumi",
+    "old": [
+      "fail",
+      "IndexError: list index out of range"
+    ],
+    "reference": [
+      "pass",
+      "all checks passed"
+    ],
+    "delay": 0,
+    "audit": 8
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "num6-1",
+    "repo": "tonyseek/python-base36",
+    "path": "base36.py",
+    "buggy_commit": "9196cd6738132da54a3f5a86f114eff9ba177753",
+    "fixed_commit": "58e2884886314b115d857f2f73e797f061b44259",
+    "source_url": "https://github.com/tonyseek/python-base36/commit/58e2884886314b115d857f2f73e797f061b44259",
+    "name": "dumps",
+    "buggy": "def dumps(number):\n    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n\n    if number < 0:\n        return '-' + dumps(-number)\n\n    value = ''\n\n    while number != 0:\n        number, index = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n\n    return value",
+    "fixed": "def dumps(number):\n    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n\n    if number < 0:\n        return '-' + dumps(-number)\n\n    value = ''\n\n    while number != 0:\n        number, index = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n\n    return value or '0'",
+    "deps": "none",
+    "license_file": "six_num-base36.txt",
+    "prompt": "Convert a signed integer into a lower-case base-36 string, using a minus sign for negatives. Reject non-integers with TypeError.",
+    "test_source": "Regression for zero from upstream test_base36.py test_dumps_and_loads_zero. Other assertions are additional signed and unsigned integer examples and type checks. These nonzero controls only cover preservation of existing behavior.",
+    "visible_code": "self.assertEqual(dumps(0), '0')",
+    "hidden_code": [
+      "self.assertEqual(dumps(1), '1')",
+      "self.assertEqual(dumps(35), 'z')",
+      "self.assertEqual(dumps(36), '10')",
+      "self.assertEqual(dumps(-36), '-10')",
+      "self.assertEqual(dumps(1296), '100')",
+      "self.assertEqual(dumps(-71), '-1z')",
+      "self.assertEqual(dumps(10), 'a')",
+      "self.assertRaises(TypeError, dumps, '0')",
+      "self.assertRaises(TypeError, dumps, 1.5)"
+    ],
+    "extraction": "Removed docstring. Localized the two unchanged module constants integer_types (Python 3 branch) and alphabet at the top of both functions to run without external definitions. Logic unchanged."
+  }
+]

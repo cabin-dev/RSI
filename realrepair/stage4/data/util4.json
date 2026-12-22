@@ -1,0 +1,218 @@
+[
+  {
+    "id": "util-1",
+    "repo": "dgilland/pydash",
+    "name": "clamp",
+    "path": "src/pydash/numerical.py",
+    "buggy_commit": "d39af6e34c3d424f39ae68a21fb0ea6a4ebd9400",
+    "fixed_commit": "c4e6e42ab94604ebc74e71801992662d1ebba936",
+    "buggy": "def clamp(x, lower, upper=None):\n    if upper is None:\n        upper = lower\n        lower = x\n\n    if x < lower:\n        x = lower\n    elif x > upper:\n        x = upper\n\n    return x",
+    "fixed": "def clamp(x, lower, upper=None):\n    if upper is None:\n        return lower if x > lower else x\n\n    return max(min(x, upper), lower)",
+    "prompt": "Clamp a number to the given interval, consistently preferring the lower bound for reversed intervals and retaining the two-argument upper-limit behavior.",
+    "visible": [
+      [
+        5,
+        3,
+        1
+      ],
+      3
+    ],
+    "hidden": [
+      [
+        [
+          3,
+          3,
+          1
+        ],
+        3
+      ],
+      [
+        [
+          2,
+          3,
+          1
+        ],
+        3
+      ],
+      [
+        [
+          0,
+          3,
+          1
+        ],
+        3
+      ],
+      [
+        [
+          10,
+          5
+        ],
+        5
+      ],
+      [
+        [
+          -10,
+          5
+        ],
+        -10
+      ],
+      [
+        [
+          0,
+          -1,
+          1
+        ],
+        0
+      ],
+      [
+        [
+          5,
+          -1,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          -5,
+          -1,
+          1
+        ],
+        -1
+      ]
+    ],
+    "test_source": "tests/test_numerical.py::test_clamp (fixed revision, subset of upstream parameterized inputs); annotations and comments stripped.",
+    "deps": "none"
+  },
+  {
+    "id": "util-2",
+    "repo": "jpvanhal/inflection",
+    "name": "camelize",
+    "path": "inflection/__init__.py",
+    "buggy_commit": "adf22ed832507f43c07aa53e0d92342f89dd7b49",
+    "fixed_commit": "f06593039c0675f8c44b7981ffe0d707062e29ae",
+    "buggy": "def camelize(string, uppercase_first_letter=True):\n    if uppercase_first_letter:\n        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string)[1:]",
+    "fixed": "def camelize(string, uppercase_first_letter=True):\n    if uppercase_first_letter:\n        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n    else:\n        return string[:1].lower() + camelize(string)[1:]",
+    "prompt": "Convert underscore-separated text to upper or lower CamelCase, allowing empty input in both modes.",
+    "visible": [
+      [
+        "",
+        false
+      ],
+      ""
+    ],
+    "hidden": [
+      [
+        [
+          "",
+          true
+        ],
+        ""
+      ],
+      [
+        [
+          "Capital",
+          false
+        ],
+        "capital"
+      ],
+      [
+        [
+          "Camel_Case"
+        ],
+        "CamelCase"
+      ],
+      [
+        [
+          "my_case",
+          false
+        ],
+        "myCase"
+      ],
+      [
+        [
+          "a_b_c"
+        ],
+        "ABC"
+      ],
+      [
+        [
+          "A",
+          false
+        ],
+        "a"
+      ]
+    ],
+    "test_source": "test_inflection.py::test_camelize_empty_string, test_camelize_with_lower_downcases_the_first_letter and test_camelize_with_underscores (visible plus first three hidden); final three hidden are supplemental. Type hints and docstring removed.",
+    "deps": "re"
+  },
+  {
+    "id": "util-3",
+    "repo": "python/cpython",
+    "name": "isabs",
+    "path": "Lib/ntpath.py",
+    "buggy_commit": "dac1da21218a406652b35919aa2118cc32d4c65a",
+    "fixed_commit": "e4ff131e01184b68d868cfd241a03f8b7d2e0ff9",
+    "buggy": "def isabs(s):\n    if isinstance(s, bytes):\n        sep = b'\\\\'\n        altsep = b'/'\n        colon_sep = b':\\\\'\n    else:\n        sep = '\\\\'\n        altsep = '/'\n        colon_sep = ':\\\\'\n    s = s[:3].replace(altsep, sep)\n    if s.startswith(sep) or s.startswith(colon_sep, 1):\n        return True\n    return False",
+    "fixed": "def isabs(s):\n    if isinstance(s, bytes):\n        sep = b'\\\\'\n        altsep = b'/'\n        colon_sep = b':\\\\'\n        double_sep = b'\\\\\\\\'\n    else:\n        sep = '\\\\'\n        altsep = '/'\n        colon_sep = ':\\\\'\n        double_sep = '\\\\\\\\'\n    s = s[:3].replace(altsep, sep)\n    return s.startswith(colon_sep, 1) or s.startswith(double_sep)",
+    "prompt": "Recognize fully absolute Windows paths, including UNC paths, and distinguish them from paths that have only a root or a drive.",
+    "visible": [
+      [
+        "/foo/bar"
+      ],
+      false
+    ],
+    "hidden": [
+      [
+        [
+          "\\foo\\bar"
+        ],
+        false
+      ],
+      [
+        [
+          "foo/bar"
+        ],
+        false
+      ],
+      [
+        [
+          "c:foo/bar"
+        ],
+        false
+      ],
+      [
+        [
+          "c:/foo/bar"
+        ],
+        true
+      ],
+      [
+        [
+          "c:\\foo\\bar"
+        ],
+        true
+      ],
+      [
+        [
+          "\\\\conky\\mountpoint"
+        ],
+        true
+      ],
+      [
+        [
+          "c:\\"
+        ],
+        true
+      ],
+      [
+        [
+          "c:foo\\bar"
+        ],
+        false
+      ]
+    ],
+    "test_source": "Lib/test/test_ntpath.py::test_isabs (upstream regression subset, expected 0/1 represented as booleans); extracted function restricted to string inputs, removing comments, docstring and os.fspath(s), which is the identity on those inputs.",
+    "deps": "none"
+  }
+]

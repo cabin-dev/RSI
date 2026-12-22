@@ -1,0 +1,13 @@
+{
+  "id": "probe-1",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Render any list as a natural English list with commas and a final conjunction, using empty text for no items.\nAvailable globals: none\nOriginal Python code:\ndef natural_list(items):\n    if len(items) == 1:\n        return str(items[0])\n    elif len(items) == 2:\n        return f\"{str(items[0])} and {str(items[1])}\"\n    else:\n        return \", \".join([str(item) for item in items[:-1]]) + f\" and {str(items[-1])}\"\nRegression test: self.assertEqual(natural_list([]), \"\")\nActual failure on original: IndexError: list index out of range\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not items:\n    return \"\"\n```\n\n",
+  "limit": 340,
+  "seconds": 4.927,
+  "timing": [
+    "0.04.196.240 I common_perf_print: prompt eval time =    1880.36 ms /   231 tokens (    8.14 ms per token,   122.85 tokens per second)",
+    "0.04.196.243 I common_perf_print:        eval time =     287.98 ms /     7 runs   (   41.14 ms per token,    24.31 tokens per second)"
+  ]
+}

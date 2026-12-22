@@ -1,0 +1,30 @@
+定向机制检查，独立于第五阶段主样本。
+
+选择标准
+旧版的首个实际业务参数为空列表或空字符串，在下标访问时抛 IndexError。官方修复版对该输入有可核对的结果。要求仅用 judge.py 已支持的依赖与方法，不改原有业务逻辑，不重复主实验项目。本组只考察相似触发条件下的行为，不应用于估计总体性能。候选由 GitHub 连接器检索，独立于模型输出与规则库，依据历史提交和运行条件筛选。
+
+检索记录
+优先用 "empty string" "IndexError" 和 "empty list" "IndexError" 检索常见工具库，初筛结果有限。全局含 fix 且限制日期的搜索出现了大量 CPython 及其他分叉和项目级改动。dimagi/commcare-hq 的 _get_date_range 依赖翻译函数 _，与 judge 可用变量不符。CPython 属于排除项目。全局检索作线索探索，没有按全网结果穷举。
+最终在 mahmoud/boltons, pygments/pygments, jaraco/inflect, nltk/nltk, python-humanize/humanize, more-itertools/more-itertools, pycqa/pycodestyle, PyCQA/pylint, python-babel/babel 的提交中用 "empty string" 检索，按该次默认相关度返回顺序保留前两个可独立预检的常规逻辑修复。
+1. NLTK Hungarian stemmer 使用实例状态等项目依赖，且不属于常规逻辑修复，排除。
+2. boltons 命名类型生成需要动态构造类、_iskeyword 等，排除。
+3. python-humanize/humanize 的 natural_list 通过，保留为 probe-1。
+4. NLTK langnames 的测试覆盖改动没有对应的目标修复，排除。
+5. NLTK 外部程序路径检查不是本任务，排除。
+6. nltk/nltk 的 PerceptronTagger.normalize 无实例状态，去掉未用的 self 后通过，保留为 probe-2。其他位置的修复不在范围中。
+同批查看的后续 Pygments 候选因名额已满未纳入，且其调用的 isspace 不在 judge 方法表。
+
+固定提交
+probe-1 natural_list
+旧版 https://github.com/python-humanize/humanize/blob/013969a1f7eef437f3c5e13dbd76b5466008fab8/src/humanize/lists.py
+修复 https://github.com/python-humanize/humanize/commit/0a06a3d4a12113cd5f3d0df0cfbb3e27d92499eb
+新版 https://github.com/python-humanize/humanize/blob/0a06a3d4a12113cd5f3d0df0cfbb3e27d92499eb/src/humanize/lists.py
+
+probe-2 normalize
+旧版 https://github.com/nltk/nltk/blob/5b07fc43eec7cc6d53120446ea280ddf6bb3db1c/nltk/tag/perceptron.py
+修复 https://github.com/nltk/nltk/commit/2f81487fe11e829d4b7d578af0ecf1c8a69a5c79
+新版 https://github.com/nltk/nltk/blob/2f81487fe11e829d4b7d578af0ecf1c8a69a5c79/nltk/tag/perceptron.py
+
+预检与限制
+两个修复提交的直接父版本由 GitHub 连接器的 <sha>^ 解析，完整源码分别通过父版本与修复版本读取。两道题各有一条触发异常的可见断言和八条保留断言。旧版分别触发 IndexError: list index out of range 和 IndexError: string index out of range，两个上游修复均通过九条检查。所有非空保留输入在旧版同样通过，因此保留断言仅为回归防线。空输入类型和预期返回类型并不必然一致。
+NLTK 上游测试只要求完整标注流程不崩溃。该题依据独立 normalize 函数的上游实现确定空字符串结果，不把它视作完整 POS 标注器的输出。NLTK 源文件头部明确指定 MIT，附该模块版权及许可。

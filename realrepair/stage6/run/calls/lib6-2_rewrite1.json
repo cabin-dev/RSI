@@ -1,0 +1,13 @@
+{
+  "id": "lib6-2",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Remove a matching suffix from the end of a string. Leave the input intact when no characters are to be removed.\nAvailable globals: none\nOriginal Python code:\ndef cut_suffix(s, suffix):\n    \"\"\"Cuts suffix from given string if it's present.\"\"\"\n    return s[:-len(suffix)] if s.endswith(suffix) else s\nRegression test: self.assertEqual(cut_suffix('alpha', ''), 'alpha')\nActual failure on original: AssertionError: '' != 'alpha'\n+ alpha\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef cut_suffix(s, suffix):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    \"\"\"Cuts suffix from given string if it's present.\"\"\"\n    return s[:-len(suffix)] if s.endswith(suffix) else s\n```\n\n",
+  "limit": 340,
+  "seconds": 4.073,
+  "timing": [
+    "0.03.768.163 I common_perf_print: prompt eval time =    1150.93 ms /   173 tokens (    6.65 ms per token,   150.31 tokens per second)",
+    "0.03.768.165 I common_perf_print:        eval time =    1305.82 ms /    28 runs   (   46.64 ms per token,    21.44 tokens per second)"
+  ]
+}

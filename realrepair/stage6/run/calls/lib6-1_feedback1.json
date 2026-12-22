@@ -1,0 +1,13 @@
+{
+  "id": "lib6-1",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Determine whether text starts with an HTTP, HTTPS or file URL scheme and its delimiter. Treat scheme names case-insensitively.\nAvailable globals: none\nOriginal Python code:\ndef is_url(text: str) -> bool:\n    return text.partition(\"://\")[0] in {\"file\", \"http\", \"https\"}\nRegression test: self.assertEqual(is_url('HTTP://www.example.org'), True)\nActual failure on original: AssertionError: False != True\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not text.startswith((\"http://\", \"https://\", \"file://\")):\n    return False\n```\n\n",
+  "limit": 340,
+  "seconds": 3.783,
+  "timing": [
+    "0.03.331.165 I common_perf_print: prompt eval time =    1166.87 ms /   189 tokens (    6.17 ms per token,   161.97 tokens per second)",
+    "0.03.331.167 I common_perf_print:        eval time =     793.71 ms /    21 runs   (   37.80 ms per token,    26.46 tokens per second)"
+  ]
+}

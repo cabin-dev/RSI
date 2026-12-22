@@ -1,0 +1,13 @@
+{
+  "id": "util-3",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Recognize fully absolute Windows paths, including UNC paths, and distinguish them from paths that have only a root or a drive.\nAvailable globals: none\nOriginal Python code:\ndef isabs(s):\n    if isinstance(s, bytes):\n        sep = b'\\\\'\n        altsep = b'/'\n        colon_sep = b':\\\\'\n    else:\n        sep = '\\\\'\n        altsep = '/'\n        colon_sep = ':\\\\'\n    s = s[:3].replace(altsep, sep)\n    if s.startswith(sep) or s.startswith(colon_sep, 1):\n        return True\n    return False\nRegression test: self.assertEqual(isabs('/foo/bar'), False)\nActual failure on original: AssertionError: True != False\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef isabs(s):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    if isinstance(s, bytes):\n        sep = b'\\\\'\n        altsep = b'/'\n        colon_sep = b':\\\\'\n    else:\n        sep = '\\\\'\n        altsep = '/'\n        colon_sep = ':\\\\'\n    s = s[:3].replace(altsep, sep)\n    if s.startswith(sep) or s.startswith(colon_sep, 1):\n        return True\n    return False\n```\n\n",
+  "limit": 340,
+  "seconds": 8.605,
+  "timing": [
+    "0.08.190.233 I common_perf_print: prompt eval time =    2079.48 ms /   225 tokens (    9.24 ms per token,   108.20 tokens per second)",
+    "0.08.190.236 I common_perf_print:        eval time =    4093.18 ms /    88 runs   (   46.51 ms per token,    21.50 tokens per second)"
+  ]
+}

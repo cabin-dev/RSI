@@ -1,0 +1,13 @@
+{
+  "id": "txt-1",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Return a Python 3 string of the alphanumeric characters in the string representation of the input, preserving their order and case.\nAvailable globals: none\nOriginal Python code:\ndef alphanumcase(string):\n    return filter(str.isalnum, str(string))\nRegression test: self.assertEqual(type(alphanumcase(\"X-1\")), str)\nActual failure on original: AssertionError: <class 'filter'> != <class 'str'>\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef alphanumcase(string):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    return ''.join(filter(str.isalnum, string))\n```\n\n",
+  "limit": 340,
+  "seconds": 4.443,
+  "timing": [
+    "0.03.000.586 I common_perf_print: prompt eval time =    1041.63 ms /   161 tokens (    6.47 ms per token,   154.57 tokens per second)",
+    "0.03.000.587 I common_perf_print:        eval time =     332.10 ms /    11 runs   (   30.19 ms per token,    33.12 tokens per second)"
+  ]
+}

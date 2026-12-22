@@ -1,0 +1,65 @@
+[
+  {
+    "id": "django-4ead705c",
+    "repo": "django/django",
+    "name": "stringformat",
+    "path": "django/template/defaultfilters.py",
+    "buggy_commit": "9229e005aaffc7d3a2015f7a23b1ba1de8d85b63",
+    "fixed_commit": "4ead705cb3cf04bb7551ac037d1e11f682b62bcf",
+    "buggy": "def stringformat(value, arg):\n    try:\n        return (\"%\" + str(arg)) % value\n    except (ValueError, TypeError):\n        return \"\"",
+    "fixed": "def stringformat(value, arg):\n    try:\n        if isinstance(value, tuple):\n            return ('%' + str(arg)) % str(value)\n        return (\"%\" + str(arg)) % value\n    except (ValueError, TypeError):\n        return \"\"",
+    "test_source": "tests/template_tests/filter_tests/test_stringformat.py (upstream visible regression; retained checks include new variants)",
+    "prompt": "Format tuples as a single value when using a string conversion; keep ordinary percent formatting and invalid format handling.",
+    "visible_code": "self.assertEqual(stringformat((1, 2, 3), 's'), '(1, 2, 3)')",
+    "hidden_code": [
+      "self.assertEqual(stringformat((1,), 's'), '(1,)')",
+      "self.assertEqual(stringformat(1, '03d'), '001')",
+      "self.assertEqual(stringformat([1, None], 's'), '[1, None]')",
+      "self.assertEqual(stringformat((), 's'), '()')",
+      "self.assertEqual(stringformat('x','d'), '')",
+      "self.assertEqual(stringformat(1.25, '.1f'), '1.2')"
+    ]
+  },
+  {
+    "id": "django-e1d673c3",
+    "repo": "django/django",
+    "name": "unescape_string_literal",
+    "path": "django/utils/text.py",
+    "buggy_commit": "5d9c512e5b42e1c686300c214453bf0b820d7326",
+    "fixed_commit": "e1d673c373a7d032060872b690a92fc95496612e",
+    "buggy": "def unescape_string_literal(s):\n    if s[0] not in \"\\\"'\" or s[-1] != s[0]:\n        raise ValueError(\"Not a string literal: %r\" % s)\n    quote = s[0]\n    return s[1:-1].replace(r'\\%s' % quote, quote).replace(r'\\\\', '\\\\')",
+    "fixed": "def unescape_string_literal(s):\n    if not s or s[0] not in \"\\\"'\" or s[-1] != s[0]:\n        raise ValueError(\"Not a string literal: %r\" % s)\n    quote = s[0]\n    return s[1:-1].replace(r'\\%s' % quote, quote).replace(r'\\\\', '\\\\')",
+    "test_source": "tests/utils_tests/test_text.py (upstream visible regression; retained checks include new variants)",
+    "prompt": "Unquote string literals and unescape backslashes and matching quotes. Reject invalid input including an empty string with ValueError.",
+    "visible_code": "self.assertRaises(ValueError, unescape_string_literal, '')",
+    "hidden_code": [
+      "self.assertRaises(ValueError, unescape_string_literal, 'abc')",
+      "self.assertRaises(ValueError, unescape_string_literal, \"'abc\\\"\")",
+      "self.assertEqual(unescape_string_literal(\"'abc'\"), 'abc')",
+      "self.assertEqual(unescape_string_literal('\"\"'), '')",
+      "self.assertEqual(unescape_string_literal(r\"'a\\\\b'\"), r'a\\b')",
+      "self.assertEqual(unescape_string_literal(r\"'I\\'m'\"), \"I'm\")"
+    ]
+  },
+  {
+    "id": "django-670e8ab7",
+    "repo": "django/django",
+    "name": "addslashes",
+    "path": "django/template/defaultfilters.py",
+    "buggy_commit": "93597d051d9ef8bcdf0ff6b9859406b73ab4f52c",
+    "fixed_commit": "670e8ab7040b3cb1f04d72a76b2c1fc9a4b3f457",
+    "buggy": "def addslashes(value):\n    return value.replace('\"', '\\\\\"').replace(\"'\", \"\\\\'\")",
+    "fixed": "def addslashes(value):\n    return value.replace('\\\\', '\\\\\\\\').replace('\"', '\\\\\"').replace(\"'\", \"\\\\'\")",
+    "test_source": "tests/regressiontests/defaultfilters/tests.py (upstream visible regression; retained checks include new variants)",
+    "prompt": "Escape backslashes as well as single and double quotes. Leave other characters unchanged.",
+    "visible_code": "self.assertEqual(addslashes(r'\\ : backslashes, too'), r'\\\\ : backslashes, too')",
+    "hidden_code": [
+      "self.assertEqual(addslashes(\"abc\"), \"abc\")",
+      "self.assertEqual(addslashes(\"'\\\"\"), \"\\\\'\\\\\\\"\")",
+      "self.assertEqual(addslashes(\"x\\\\y\"), \"x\\\\\\\\y\")",
+      "self.assertEqual(addslashes(\"\\n\"), \"\\n\")",
+      "self.assertEqual(addslashes(\"\\\\\\\\\"), \"\\\\\\\\\\\\\\\\\")",
+      "self.assertEqual(addslashes(\"a\\\\\\\"'\"), \"a\\\\\\\\\\\\\\\"\\\\'\")"
+    ]
+  }
+]

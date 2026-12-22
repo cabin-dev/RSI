@@ -1,0 +1,58 @@
+[
+  {
+    "id": "text6-1",
+    "repo": "safl/yace",
+    "path": "src/yace/emitters.py",
+    "fixed_commit": "215b6b26a3d92b3a44dfe94dc5cdde413fb7ae68",
+    "buggy_commit": "a54c28982a48dfeb6a8c8237a7b0a318c043f22d",
+    "source_url": "https://github.com/safl/yace/commit/215b6b26a3d92b3a44dfe94dc5cdde413fb7ae68",
+    "license_path": "LICENSE",
+    "name": "camelcase",
+    "buggy": "def camelcase(symbol, pascalcase=True):\n    camelized = \"\".join(\n        [part[0].upper() + part[1:].lower() for part in symbol.split(\"_\")]\n    )\n    if pascalcase:\n        return camelized\n\n    return camelized[0].lower() + camelized[1:]",
+    "fixed": "def camelcase(symbol, pascalcase=True):\n    camelized = \"\".join(\n        [part[0].upper() + part[1:].lower() for part in symbol.split(\"_\") if part]\n    )\n    if pascalcase:\n        return camelized\n\n    return camelized[0].lower() + camelized[1:]",
+    "deps": "none",
+    "license_file": "six_text-yace.txt",
+    "prompt": "Convert underscore-separated symbols to PascalCase by default, or lower camelCase when pascalcase is false. Ignore empty components and normalize each word. In lowercase-first mode assume there is at least one nonempty word.",
+    "test_source": "Visible example adapted from the upstream commit description (_enum). Other examples are additional tests of symbol casing, including empty parts and repeated separators. The lowercase-first mode is only assessed for symbols that contain a word.",
+    "visible_code": "self.assertEqual(camelcase('_enum'), 'Enum')",
+    "hidden_code": [
+      "self.assertEqual(camelcase('hi_there'), 'HiThere')",
+      "self.assertEqual(camelcase('HTTP_server', False), 'httpServer')",
+      "self.assertEqual(camelcase('hi__THERE'), 'HiThere')",
+      "self.assertEqual(camelcase('foo_'), 'Foo')",
+      "self.assertEqual(camelcase(''), '')",
+      "self.assertEqual(camelcase('_'), '')",
+      "self.assertEqual(camelcase('__FOO__bar_', False), 'fooBar')",
+      "self.assertEqual(camelcase('a__1_word'), 'A1Word')"
+    ],
+    "extraction": "Isolated function without docstrings, decorators, external type annotations or comments if present. Both versions have the same extraction."
+  },
+  {
+    "id": "text6-2",
+    "repo": "EstrellaXD/Auto_Bangumi",
+    "path": "backend/src/module/parser/analyser/raw_parser.py",
+    "fixed_commit": "07093dda8db3ed468322a47a8a55e806dd69f6eb",
+    "buggy_commit": "99c8764484059e4ceed0915fbd1c3b06b240afff",
+    "source_url": "https://github.com/EstrellaXD/Auto_Bangumi/commit/07093dda8db3ed468322a47a8a55e806dd69f6eb",
+    "license_path": "LICENSE",
+    "name": "get_group",
+    "buggy": "def get_group(name: str) -> str:\n    return re.split(r\"[\\[\\]]\", name)[1]",
+    "fixed": "def get_group(name: str) -> str:\n    parts = re.split(r\"[\\[\\]]\", name)\n    if len(parts) > 1:\n        return parts[1]\n    return \"\"",
+    "deps": "re",
+    "license_file": "six_text-Auto_Bangumi.txt",
+    "prompt": "Extract the first group label in square brackets from a title. A title without a group label, including an empty title, yields empty text.",
+    "test_source": "New direct assertions derived from the documented regression when a title contains no brackets. Extra tests include nonempty titles without annotations.",
+    "visible_code": "self.assertEqual(get_group(''), '')",
+    "hidden_code": [
+      "self.assertEqual(get_group('[foo]title'), 'foo')",
+      "self.assertEqual(get_group('title [xyz]'), 'xyz')",
+      "self.assertEqual(get_group('plain title'), '')",
+      "self.assertEqual(get_group(' '), '')",
+      "self.assertEqual(get_group('X'), '')",
+      "self.assertEqual(get_group('[]'), '')",
+      "self.assertEqual(get_group('[a][b]'), 'a')",
+      "self.assertEqual(get_group('[X-1] report'), 'X-1')"
+    ],
+    "extraction": "Isolated function without docstrings, decorators, external type annotations or comments if present. Both versions have the same extraction."
+  }
+]

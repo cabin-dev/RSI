@@ -1,0 +1,4 @@
+factor,dev_first,dev_strict,test_first,test_strict,test_retrieved,test_used,retained_errors,bad_exposure
+C,0.5,0,0.5,0,-1,-1,0,0
+S,2.5,0,1.5,0,-3,-2,0,0
+F,0,0,0.5,0,-1,-0.5,-2,-15

@@ -1,0 +1,13 @@
+{
+  "id": "util-2",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Convert underscore-separated text to upper or lower CamelCase, allowing empty input in both modes.\nAvailable globals: re\nOriginal Python code:\ndef camelize(string, uppercase_first_letter=True):\n    if uppercase_first_letter:\n        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string)[1:]\nRegression test: self.assertEqual(camelize('', False), '')\nActual failure on original: IndexError: string index out of range\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not string:\n    return string\n```\n\n",
+  "limit": 340,
+  "seconds": 4.123,
+  "timing": [
+    "0.03.715.855 I common_perf_print: prompt eval time =    1882.63 ms /   208 tokens (    9.05 ms per token,   110.48 tokens per second)",
+    "0.03.715.859 I common_perf_print:        eval time =     309.43 ms /     8 runs   (   38.68 ms per token,    25.85 tokens per second)"
+  ]
+}

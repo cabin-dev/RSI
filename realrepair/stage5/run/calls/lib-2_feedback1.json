@@ -1,0 +1,13 @@
+{
+  "id": "lib-2",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Summarize command help up to the first sentence end, preserving filenames and other words containing periods. Keep the existing length limit and ellipsis behavior.\nAvailable globals: none\nOriginal Python code:\ndef make_default_short_help(help, max_length=45):\n    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n\n    for word in words:\n        if '.' in word:\n            word = word.split('.', 1)[0] + '.'\n            done = True\n        new_length = result and 1 + len(word) or len(word)\n        if total_length + new_length > max_length:\n            result.append('...')\n            done = True\n        else:\n            if result:\n                result.append(' ')\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n\n    return ''.join(result)\nRegression test: self.assertEqual(make_default_short_help('Login and store the token in ~/.netrc.'), 'Login and store the token in ~/.netrc.')\nActual failure on original: AssertionError: 'Login and store the token in ~/.' != 'Login and store the token in ~/.netrc.'\n- Login and store the token in ~/.\n+ Login and store the toke\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if max_length <= 0:\n    return help\n```\n\n",
+  "limit": 340,
+  "seconds": 4.532,
+  "timing": [
+    "0.04.144.049 I common_perf_print: prompt eval time =    2248.01 ms /   354 tokens (    6.35 ms per token,   157.47 tokens per second)",
+    "0.04.144.052 I common_perf_print:        eval time =     405.26 ms /    11 runs   (   36.84 ms per token,    27.14 tokens per second)"
+  ]
+}

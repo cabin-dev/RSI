@@ -1,0 +1,7 @@
+/runs/
+__pycache__/
+*.pyc
+*.gguf
+*.exe
+*.dll
+*.zip

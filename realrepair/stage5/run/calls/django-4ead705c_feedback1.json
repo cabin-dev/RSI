@@ -1,0 +1,13 @@
+{
+  "id": "django-4ead705c",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Format tuples as a single value when using a string conversion; keep ordinary percent formatting and invalid format handling.\nAvailable globals: none\nOriginal Python code:\ndef stringformat(value, arg):\n    try:\n        return (\"%\" + str(arg)) % value\n    except (ValueError, TypeError):\n        return \"\"\nRegression test: self.assertEqual(stringformat((1, 2, 3), 's'), '(1, 2, 3)')\nActual failure on original: AssertionError: '' != '(1, 2, 3)'\n+ (1, 2, 3)\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if isinstance(value, tuple):\n    value = str(value)\n```\n\n",
+  "limit": 340,
+  "seconds": 5.205,
+  "timing": [
+    "0.04.647.116 I common_perf_print: prompt eval time =    2375.16 ms /   216 tokens (   11.00 ms per token,    90.94 tokens per second)",
+    "0.04.647.120 I common_perf_print:        eval time =     644.07 ms /    12 runs   (   53.67 ms per token,    18.63 tokens per second)"
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "probe-1",
+    "repo": "python-humanize/humanize",
+    "path": "src/humanize/lists.py",
+    "buggy_commit": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+    "fixed_commit": "0a06a3d4a12113cd5f3d0df0cfbb3e27d92499eb",
+    "name": "natural_list",
+    "buggy": "def natural_list(items):\n    if len(items) == 1:\n        return str(items[0])\n    elif len(items) == 2:\n        return f\"{str(items[0])} and {str(items[1])}\"\n    else:\n        return \", \".join([str(item) for item in items[:-1]]) + f\" and {str(items[-1])}\"",
+    "fixed": "def natural_list(items):\n    if not items:\n        return \"\"\n    if len(items) == 1:\n        return str(items[0])\n    elif len(items) == 2:\n        return f\"{str(items[0])} and {str(items[1])}\"\n    else:\n        return \", \".join([str(item) for item in items[:-1]]) + f\" and {str(items[-1])}\"",
+    "deps": "none",
+    "source_commit": "https://github.com/python-humanize/humanize/commit/0a06a3d4a12113cd5f3d0df0cfbb3e27d92499eb",
+    "prompt": "Render any list as a natural English list with commas and a final conjunction, using empty text for no items.",
+    "extraction": "Removed docstring and type annotations in both versions. No change to function body.",
+    "test_source": "tests/test_lists.py added ([], \"\") for natural_list. Other direct assertions include upstream examples and new variants.",
+    "visible_code": "self.assertEqual(natural_list([]), \"\")",
+    "hidden_code": [
+      "self.assertEqual(natural_list([\"one\"]), \"one\")",
+      "self.assertEqual(natural_list([\"one\", \"two\"]), \"one and two\")",
+      "self.assertEqual(natural_list([\"one\", \"two\", \"three\"]), \"one, two and three\")",
+      "self.assertEqual(natural_list([\"\"]), \"\")",
+      "self.assertEqual(natural_list([1, 2, 3]), \"1, 2 and 3\")",
+      "self.assertEqual(natural_list([1, \"two\"]), \"1 and two\")",
+      "self.assertEqual(natural_list([None]), \"None\")",
+      "self.assertEqual(natural_list([\"a\", \"a\", \"a\", \"a\"]), \"a, a, a and a\")"
+    ],
+    "license_file": "probe5-humanize.txt"
+  },
+  {
+    "id": "probe-2",
+    "repo": "nltk/nltk",
+    "path": "nltk/tag/perceptron.py",
+    "buggy_commit": "5b07fc43eec7cc6d53120446ea280ddf6bb3db1c",
+    "fixed_commit": "2f81487fe11e829d4b7d578af0ecf1c8a69a5c79",
+    "name": "normalize",
+    "buggy": "def normalize(word):\n    if \"-\" in word and word[0] != \"-\":\n        return \"!HYPHEN\"\n    elif word.isdigit() and len(word) == 4:\n        return \"!YEAR\"\n    elif word[0].isdigit():\n        return \"!DIGITS\"\n    else:\n        return word.lower()",
+    "fixed": "def normalize(word):\n    if \"-\" in word and word[0] != \"-\":\n        return \"!HYPHEN\"\n    if word.isdigit() and len(word) == 4:\n        return \"!YEAR\"\n    if word and word[0].isdigit():\n        return \"!DIGITS\"\n    return word.lower()",
+    "deps": "none",
+    "source_commit": "https://github.com/nltk/nltk/commit/2f81487fe11e829d4b7d578af0ecf1c8a69a5c79",
+    "prompt": "Normalize a token for part-of-speech tagging. Preserve hyphen and digit categories and use lowercase text for other tokens, including empty tokens.",
+    "extraction": "Extracted the stateless PerceptronTagger.normalize method as a standalone function. Removed unused self and docstring, dedented both versions. The separate _get_features fix and full POS pipeline are out of scope.",
+    "test_source": "nltk/test/tag.doctest issue #2483 tests the full tagger for absence of crashes only. Here we test normalize directly with its actual upstream output for empty input plus eight additional tokens.",
+    "visible_code": "self.assertEqual(normalize(\"\"), \"\")",
+    "hidden_code": [
+      "self.assertEqual(normalize(\"BOOK\"), \"book\")",
+      "self.assertEqual(normalize(\"YeAr\"), \"year\")",
+      "self.assertEqual(normalize(\"2025\"), \"!YEAR\")",
+      "self.assertEqual(normalize(\"22\"), \"!DIGITS\")",
+      "self.assertEqual(normalize(\"7X\"), \"!DIGITS\")",
+      "self.assertEqual(normalize(\"foo-Bar\"), \"!HYPHEN\")",
+      "self.assertEqual(normalize(\"-ABC\"), \"-abc\")",
+      "self.assertEqual(normalize(\"A-B-C\"), \"!HYPHEN\")"
+    ],
+    "license_file": "probe5-nltk.txt"
+  }
+]

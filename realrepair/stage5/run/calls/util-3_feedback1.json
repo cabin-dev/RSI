@@ -1,0 +1,13 @@
+{
+  "id": "util-3",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Recognize fully absolute Windows paths, including UNC paths, and distinguish them from paths that have only a root or a drive.\nAvailable globals: none\nOriginal Python code:\ndef isabs(s):\n    if isinstance(s, bytes):\n        sep = b'\\\\'\n        altsep = b'/'\n        colon_sep = b':\\\\'\n    else:\n        sep = '\\\\'\n        altsep = '/'\n        colon_sep = ':\\\\'\n    s = s[:3].replace(altsep, sep)\n    if s.startswith(sep) or s.startswith(colon_sep, 1):\n        return True\n    return False\nRegression test: self.assertEqual(isabs('/foo/bar'), False)\nActual failure on original: AssertionError: True != False\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not isinstance(s, str):\n    return False\ns = s.replace('\\\\', '/').replace(':', '/')\n```\n\n",
+  "limit": 340,
+  "seconds": 4.337,
+  "timing": [
+    "0.03.956.961 I common_perf_print: prompt eval time =    1848.28 ms /   249 tokens (    7.42 ms per token,   134.72 tokens per second)",
+    "0.03.956.964 I common_perf_print:        eval time =     832.82 ms /    22 runs   (   37.86 ms per token,    26.42 tokens per second)"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "probe-2",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Normalize a token for part-of-speech tagging. Preserve hyphen and digit categories and use lowercase text for other tokens, including empty tokens.\nAvailable globals: none\nOriginal Python code:\ndef normalize(word):\n    if \"-\" in word and word[0] != \"-\":\n        return \"!HYPHEN\"\n    elif word.isdigit() and len(word) == 4:\n        return \"!YEAR\"\n    elif word[0].isdigit():\n        return \"!DIGITS\"\n    else:\n        return word.lower()\nRegression test: self.assertEqual(normalize(\"\"), \"\")\nActual failure on original: IndexError: string index out of range\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef normalize(word):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    if \"-\" in word and word[0] != \"-\":\n        return \"!HYPHEN\"\n    elif word.isdigit() and len(word) == 4:\n        return \"!YEAR\"\n    elif word[0].isdigit():\n        return \"!DIGITS\"\n    else:\n        return word.lower()\n```\n\n",
+  "limit": 340,
+  "seconds": 5.338,
+  "timing": [
+    "0.05.008.512 I common_perf_print: prompt eval time =    1538.23 ms /   196 tokens (    7.85 ms per token,   127.42 tokens per second)",
+    "0.05.008.514 I common_perf_print:        eval time =    2155.08 ms /    60 runs   (   35.92 ms per token,    27.84 tokens per second)"
+  ]
+}

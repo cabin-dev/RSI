@@ -1,0 +1,13 @@
+{
+  "id": "beets7",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Parse a delimited string into a list, preserving fields and using the given delimiter. Empty input has no fields.\nAvailable globals: none\nOriginal Python code:\ndef parse(string, delimiter=','):\n    try:\n        return string.split(delimiter)\n    except:\n        return []\nRegression test: self.assertEqual(parse(''), [])\nActual failure on original: AssertionError: Lists differ: [''] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n''\n\n- ['']\n+ []\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef parse(string, delimiter=','):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    try:\n        return string.split(delimiter)\n    except:\n        return []\n```\n\n",
+  "limit": 340,
+  "seconds": 2.694,
+  "timing": [
+    "0.02.436.330 I common_perf_print: prompt eval time =     929.87 ms /   174 tokens (    5.34 ms per token,   187.12 tokens per second)",
+    "0.02.436.331 I common_perf_print:        eval time =     449.16 ms /    16 runs   (   28.07 ms per token,    35.62 tokens per second)"
+  ]
+}

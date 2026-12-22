@@ -1,0 +1,13 @@
+{
+  "id": "alg-1",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Count all decimal digits in any integer including zero, without counting the minus sign.\nAvailable globals: none\nOriginal Python code:\ndef num_digits(n: int) -> int:\n    digits = 0\n    while n > 0:\n        n = n // 10\n        digits += 1\n    return digits\nRegression test: self.assertEqual(num_digits(0), 1)\nActual failure on original: AssertionError: 0 != 1\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef num_digits(n: int) -> int:\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    digits = 0\n    while n > 0:\n        n = n // 10\n        digits += 1\n    return digits\n```\n\n",
+  "limit": 340,
+  "seconds": 5.288,
+  "timing": [
+    "0.04.829.039 I common_perf_print: prompt eval time =    1772.30 ms /   172 tokens (   10.30 ms per token,    97.05 tokens per second)",
+    "0.04.829.043 I common_perf_print:        eval time =    1468.76 ms /    32 runs   (   45.90 ms per token,    21.79 tokens per second)"
+  ]
+}

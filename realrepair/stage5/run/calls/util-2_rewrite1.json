@@ -1,0 +1,13 @@
+{
+  "id": "util-2",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Convert underscore-separated text to upper or lower CamelCase, allowing empty input in both modes.\nAvailable globals: re\nOriginal Python code:\ndef camelize(string, uppercase_first_letter=True):\n    if uppercase_first_letter:\n        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string)[1:]\nRegression test: self.assertEqual(camelize('', False), '')\nActual failure on original: IndexError: string index out of range\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef camelize(string, uppercase_first_letter=True):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    if uppercase_first_letter:\n        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string[1:], uppercase_first_letter)\n```\n\n",
+  "limit": 340,
+  "seconds": 6.549,
+  "timing": [
+    "0.06.132.399 I common_perf_print: prompt eval time =    1705.13 ms /   189 tokens (    9.02 ms per token,   110.84 tokens per second)",
+    "0.06.132.401 I common_perf_print:        eval time =    2309.95 ms /    53 runs   (   43.58 ms per token,    22.94 tokens per second)"
+  ]
+}

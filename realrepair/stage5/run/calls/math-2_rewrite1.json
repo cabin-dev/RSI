@@ -1,0 +1,13 @@
+{
+  "id": "math-2",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Filter a list of numbers by inclusive lower and upper bounds. Either bound may be omitted. Retain order and duplicates.\nAvailable globals: none\nOriginal Python code:\ndef limit(arr, min_lim=None, max_lim=None):\n    return list(filter(lambda x: (min_lim <= x <= max_lim), arr))\nRegression test: self.assertEqual(limit([1, 2, 3, 4, 5], None, 3), [1, 2, 3])\nActual failure on original: TypeError: '<=' not supported between instances of 'NoneType' and 'int'\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef limit(arr, min_lim=None, max_lim=None):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    return list(filter(lambda x: (min_lim <= x <= max_lim) if min_lim is not None else True, arr))\n```\n\n",
+  "limit": 340,
+  "seconds": 5.781,
+  "timing": [
+    "0.05.249.638 I common_perf_print: prompt eval time =    2205.10 ms /   201 tokens (   10.97 ms per token,    91.15 tokens per second)",
+    "0.05.249.644 I common_perf_print:        eval time =    1557.33 ms /    27 runs   (   57.68 ms per token,    17.34 tokens per second)"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "beets7": {
+    "original": [
+      "fail",
+      "AssertionError: Lists differ: [''] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n''\n\n- ['']\n+ []"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not string:\n    return []"
+          ],
+          "origin": "insert"
+        },
+        "code": "def parse(string, delimiter=','):\n    if not string:\n        return []\n    try:\n        return string.split(delimiter)\n    except:\n        return []",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    try:\n        return string.split(delimiter)\n    except:\n        return []",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage7"
+  },
+  "nanobot7": {
+    "original": [
+      "fail",
+      "AssertionError: Lists differ: [''] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n''\n\n- ['']\n+ []"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not content:\n    return []"
+          ],
+          "origin": "insert"
+        },
+        "code": "def _split_message(content: str, max_len: int=2000) -> list[str]:\n    if not content:\n        return []\n    'Split content into chunks within max_len, preferring line breaks.'\n    if len(content) <= max_len:\n        return [content]\n    chunks: list[str] = []\n    while content:\n        if len(content) <= max_len:\n            chunks.append(content)\n            break\n        cut = content[:max_len]\n        pos = cut.rfind('\\n')\n        if pos == -1:\n            pos = cut.rfind(' ')\n        if pos == -1:\n            pos = max_len\n        chunks.append(content[:pos])\n        content = content[pos:].lstrip()\n    return chunks",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    \"\"\"Split content into chunks within max_len, preferring line breaks.\"\"\"\n    if len(content) <= max_len:\n        return [content]\n    chunks: list[str] = []\n    while content:\n        if len(content) <= max_len:\n            chunks.append(content)\n            break\n        cut = content[:max_len]\n        pos = cut.rfind('\\n')\n        if pos == -1:\n            pos = cut.rfind(' ')\n        if pos == -1:\n            pos = max_len\n        chunks.append(content[:pos])\n        content = content[pos:].lstrip()\n    return chunks",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage7"
+  },
+  "pygments7": {
+    "original": [
+      "fail",
+      "IndexError: string index out of range"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not text:\n    return False"
+          ],
+          "origin": "insert"
+        },
+        "code": "def analyse_text(text):\n    if not text:\n        return False\n    if text[0] != '.':\n        return False\n    if text[:3] == '.\\\\\"':\n        return True\n    if text[:4] == '.TH ':\n        return True\n    if text[1:3].isalnum() and text[3].isspace():\n        return 0.9",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "whole_body",
+          "path": [],
+          "start": 0,
+          "remove": [
+            "if text[0] != '.':\n    return False",
+            "if text[:3] == '.\\\\\"':\n    return True",
+            "if text[:4] == '.TH ':\n    return True",
+            "if text[1:3].isalnum() and text[3].isspace():\n    return 0.9"
+          ],
+          "add": [
+            "if not text:\n    return False",
+            "if text[0] != '.':\n    return False",
+            "if text[:3] == '.\\\\\"':\n    return True",
+            "if text[:4] == '.TH ':\n    return True",
+            "if text[1:3].isalnum() and text[3].isspace():\n    return 0.9",
+            "return False"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def analyse_text(text):\n    if not text:\n        return False\n    if text[0] != '.':\n        return False\n    if text[:3] == '.\\\\\"':\n        return True\n    if text[:4] == '.TH ':\n        return True\n    if text[1:3].isalnum() and text[3].isspace():\n        return 0.9\n    return False",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      }
+    },
+    "cache": "stage7"
+  },
+  "boltons7": {
+    "original": [
+      "fail",
+      "AssertionError: '1024B' != '1K'\n- 1024B\n+ 1K\n"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if nbytes < 0:\n    raise ValueError('bytes must be non-negative')"
+          ],
+          "origin": "insert"
+        },
+        "code": "def bytes2human(nbytes, ndigits=0):\n    if nbytes < 0:\n        raise ValueError('bytes must be non-negative')\n    _SIZE_BOUNDS = [(1024 ** i, sym) for (i, sym) in enumerate('BKMGTPEZY')]\n    _SIZE_RANGES = list(zip(_SIZE_BOUNDS, _SIZE_BOUNDS[1:]))\n    abs_bytes = abs(nbytes)\n    for ((size, symbol), (next_size, next_symbol)) in _SIZE_RANGES:\n        if abs_bytes <= next_size:\n            break\n    hnbytes = float(nbytes) / size\n    return f'{hnbytes:.{ndigits}f}{symbol}'",
+        "verdict": [
+          "fail",
+          "AssertionError: '1024B' != '1K'\n- 1024B\n+ 1K\n"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    _SIZE_BOUNDS = [(1024 ** i, sym) for i, sym in enumerate('BKMGTPEZY')]\n    _SIZE_RANGES = list(zip(_SIZE_BOUNDS, _SIZE_BOUNDS[1:]))\n    abs_bytes = abs(nbytes)\n    for (size, symbol), (next_size, next_symbol) in _SIZE_RANGES:\n        if abs_bytes <= next_size:\n            break\n    hnbytes = float(nbytes) / size\n    return f'{hnbytes:.{ndigits}f}{symbol}'",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage7"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "boltons7",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Format byte counts using powers of 1024 and the requested number of fractional digits, including exact unit boundaries.\nAvailable globals: none\nOriginal Python code:\ndef bytes2human(nbytes, ndigits=0):\n    _SIZE_BOUNDS = [(1024 ** i, sym) for i, sym in enumerate('BKMGTPEZY')]\n    _SIZE_RANGES = list(zip(_SIZE_BOUNDS, _SIZE_BOUNDS[1:]))\n    abs_bytes = abs(nbytes)\n    for (size, symbol), (next_size, next_symbol) in _SIZE_RANGES:\n        if abs_bytes <= next_size:\n            break\n    hnbytes = float(nbytes) / size\n    return f'{hnbytes:.{ndigits}f}{symbol}'\nRegression test: self.assertEqual(bytes2human(1024), '1K')\nActual failure on original: AssertionError: '1024B' != '1K'\n- 1024B\n+ 1K\n\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if nbytes < 0:\n    raise ValueError(\"bytes must be non-negative\")\n```\n\n",
+  "limit": 340,
+  "seconds": 3.55,
+  "timing": [
+    "0.03.256.703 I common_perf_print: prompt eval time =    1643.96 ms /   305 tokens (    5.39 ms per token,   185.53 tokens per second)",
+    "0.03.256.704 I common_perf_print:        eval time =     488.15 ms /    16 runs   (   30.51 ms per token,    32.78 tokens per second)"
+  ]
+}

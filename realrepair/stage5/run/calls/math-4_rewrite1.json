@@ -1,0 +1,13 @@
+{
+  "id": "math-4",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Return a Boolean indicating whether the given astronomical year is a leap year in the Julian calendar, including nonpositive years.\nAvailable globals: none\nOriginal Python code:\ndef leap(year):\n    if year % 4 and year > 0:\n        return 0\n    return 3\nRegression test: self.assertIs(leap(-1), False)\nActual failure on original: AssertionError: 3 is not False\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef leap(year):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    if year % 4 == 0 and year > 0:\n        return 1\n    return 0\n```\n\n",
+  "limit": 340,
+  "seconds": 5.142,
+  "timing": [
+    "0.04.572.441 I common_perf_print: prompt eval time =    1874.25 ms /   156 tokens (   12.01 ms per token,    83.23 tokens per second)",
+    "0.04.572.444 I common_perf_print:        eval time =    1180.78 ms /    25 runs   (   47.23 ms per token,    21.17 tokens per second)"
+  ]
+}

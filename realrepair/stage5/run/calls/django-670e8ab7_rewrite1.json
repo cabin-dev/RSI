@@ -1,0 +1,13 @@
+{
+  "id": "django-670e8ab7",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Escape backslashes as well as single and double quotes. Leave other characters unchanged.\nAvailable globals: none\nOriginal Python code:\ndef addslashes(value):\n    return value.replace('\"', '\\\\\"').replace(\"'\", \"\\\\'\")\nRegression test: self.assertEqual(addslashes('\\\\ : backslashes, too'), '\\\\\\\\ : backslashes, too')\nActual failure on original: AssertionError: '\\\\ : backslashes, too' != '\\\\\\\\ : backslashes, too'\n- \\ : backslashes, too\n+ \\\\ : backslashes, too\n?  +\n\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef addslashes(value):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    return value.replace('\"', '\\\\\"').replace(\"'\", \"\\\\'\").replace('\\\\', '\\\\\\\\')\n```\n\n",
+  "limit": 340,
+  "seconds": 5.082,
+  "timing": [
+    "0.04.731.294 I common_perf_print: prompt eval time =    1720.79 ms /   180 tokens (    9.56 ms per token,   104.60 tokens per second)",
+    "0.04.731.296 I common_perf_print:        eval time =     804.85 ms /    20 runs   (   40.24 ms per token,    24.85 tokens per second)"
+  ]
+}

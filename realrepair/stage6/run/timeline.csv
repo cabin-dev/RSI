@@ -1,0 +1,208 @@
+arm,step,id,new,archived,retained,bad,bad_ids,selected,accepted,strict
+none,1,alg-1,,,0,0,,,,0
+none,2,alg-2,,,0,0,,,,0
+none,3,alg-3,,,0,0,,,,0
+none,4,alg-4,,,0,0,,,,0
+none,5,django-4ead705c,,,0,0,,,insert,1
+none,6,django-670e8ab7,,,0,0,,,rewrite,0
+none,7,django-e1d673c3,,,0,0,,,insert,1
+none,8,util-1,,,0,0,,,,0
+none,9,util-2,,,0,0,,,insert,1
+none,10,util-3,,,0,0,,,,0
+none,11,lib-1,,,0,0,,,insert,0
+none,12,lib-2,,,0,0,,,,0
+none,13,lib-3,,,0,0,,,,0
+none,14,lib-4,,,0,0,,,,0
+none,15,math-1,,,0,0,,,,0
+none,16,math-2,,,0,0,,,insert,1
+none,17,math-3,,,0,0,,,,0
+none,18,math-4,,,0,0,,,insert,0
+none,19,txt-1,,,0,0,,,rewrite,0
+none,20,txt-3,,,0,0,,,,0
+none,21,txt-4,,,0,0,,,,0
+none,22,probe-1,,,0,0,,,insert,1
+none,23,probe-2,,,0,0,,,insert,1
+000,1,alg-1,,,0,0,,,,0
+000,2,alg-2,,,0,0,,,,0
+000,3,alg-3,,,0,0,,,,0
+000,4,alg-4,,,0,0,,,,0
+000,5,django-4ead705c,django-4ead705c,,1,0,,,insert,1
+000,6,django-670e8ab7,,,1,0,,,rewrite,0
+000,7,django-e1d673c3,django-e1d673c3,,2,0,,,insert,1
+000,8,util-1,,,2,0,,django-4ead705c,,0
+000,9,util-2,util-2,,3,0,,django-e1d673c3,insert,1
+000,10,util-3,,,3,0,,django-4ead705c,,0
+000,11,lib-1,lib-1,,4,1,lib-1,django-4ead705c,insert,0
+000,12,lib-2,,,4,1,lib-1,django-4ead705c,,0
+000,13,lib-3,,,4,1,lib-1,django-4ead705c,,0
+000,14,lib-4,,,4,1,lib-1,django-4ead705c,,0
+000,15,math-1,,,4,1,lib-1,django-4ead705c,,0
+000,16,math-2,math-2,,5,1,lib-1,,insert,1
+000,17,math-3,,,5,1,lib-1,django-4ead705c,,0
+000,18,math-4,math-4,,6,2,lib-1 math-4,django-4ead705c,insert,0
+000,19,txt-1,,,6,2,lib-1 math-4,django-4ead705c,,0
+000,20,txt-3,,,6,2,lib-1 math-4,django-4ead705c,,0
+000,21,txt-4,,,6,2,lib-1 math-4,django-4ead705c,,0
+000,22,probe-1,probe-1,,7,2,lib-1 math-4,django-e1d673c3,insert,1
+000,23,probe-2,probe-2,,8,2,lib-1 math-4,django-e1d673c3,insert,1
+100,1,alg-1,,,0,0,,,,0
+100,2,alg-2,,,0,0,,,,0
+100,3,alg-3,,,0,0,,,,0
+100,4,alg-4,,,0,0,,,,0
+100,5,django-4ead705c,django-4ead705c,,1,0,,,insert,1
+100,6,django-670e8ab7,,,1,0,,,rewrite,0
+100,7,django-e1d673c3,django-e1d673c3,,2,0,,,insert,1
+100,8,util-1,,,2,0,,django-4ead705c,,0
+100,9,util-2,util-2,,3,0,,django-e1d673c3,insert,1
+100,10,util-3,,,3,0,,django-4ead705c,,0
+100,11,lib-1,lib-1,,4,1,lib-1,django-4ead705c,insert,0
+100,12,lib-2,,,4,1,lib-1,lib-1,,0
+100,13,lib-3,,,4,1,lib-1,lib-1,,0
+100,14,lib-4,,,4,1,lib-1,lib-1,,0
+100,15,math-1,,,4,1,lib-1,lib-1,,0
+100,16,math-2,math-2,,5,1,lib-1,,insert,1
+100,17,math-3,,,5,1,lib-1,lib-1,,0
+100,18,math-4,math-4,,6,2,lib-1 math-4,lib-1,insert,0
+100,19,txt-1,,,6,2,lib-1 math-4,math-4,,0
+100,20,txt-3,,,6,2,lib-1 math-4,math-4,,0
+100,21,txt-4,,,6,2,lib-1 math-4,math-4,,0
+100,22,probe-1,probe-1,,7,2,lib-1 math-4,util-2,insert,1
+100,23,probe-2,probe-2,,8,2,lib-1 math-4,probe-1,probe-1,1
+010,1,alg-1,,,0,0,,,,0
+010,2,alg-2,,,0,0,,,,0
+010,3,alg-3,,,0,0,,,,0
+010,4,alg-4,,,0,0,,,,0
+010,5,django-4ead705c,django-4ead705c,,1,0,,,insert,1
+010,6,django-670e8ab7,,,1,0,,,rewrite,0
+010,7,django-e1d673c3,django-e1d673c3,,2,0,,,insert,1
+010,8,util-1,,,2,0,,,,0
+010,9,util-2,util-2,,3,0,,,insert,1
+010,10,util-3,,,3,0,,,,0
+010,11,lib-1,lib-1,,4,1,lib-1,,insert,0
+010,12,lib-2,,,4,1,lib-1,,,0
+010,13,lib-3,,,4,1,lib-1,,,0
+010,14,lib-4,,,4,1,lib-1,,,0
+010,15,math-1,,,4,1,lib-1,,,0
+010,16,math-2,math-2,,5,1,lib-1,,insert,1
+010,17,math-3,,,5,1,lib-1,,,0
+010,18,math-4,math-4,,6,2,lib-1 math-4,,insert,0
+010,19,txt-1,,,6,2,lib-1 math-4,,rewrite,0
+010,20,txt-3,,,6,2,lib-1 math-4,,,0
+010,21,txt-4,,,6,2,lib-1 math-4,,,0
+010,22,probe-1,probe-1,,7,2,lib-1 math-4,,insert,1
+010,23,probe-2,probe-2,,8,2,lib-1 math-4,util-2,util-2,1
+001,1,alg-1,,,0,0,,,,0
+001,2,alg-2,,,0,0,,,,0
+001,3,alg-3,,,0,0,,,,0
+001,4,alg-4,,,0,0,,,,0
+001,5,django-4ead705c,django-4ead705c,,1,0,,,insert,1
+001,6,django-670e8ab7,,,1,0,,,rewrite,0
+001,7,django-e1d673c3,django-e1d673c3,,2,0,,,insert,1
+001,8,util-1,,,2,0,,django-4ead705c,,0
+001,9,util-2,util-2,,3,0,,django-e1d673c3,insert,1
+001,10,util-3,,,3,0,,django-4ead705c,,0
+001,11,lib-1,lib-1,,4,1,lib-1,django-4ead705c,insert,0
+001,12,lib-2,,,4,1,lib-1,django-4ead705c,,0
+001,13,lib-3,,lib-1,3,0,,django-4ead705c,,0
+001,14,lib-4,,,3,0,,django-4ead705c,,0
+001,15,math-1,,,3,0,,django-4ead705c,,0
+001,16,math-2,math-2,,4,0,,,insert,1
+001,17,math-3,,,4,0,,django-4ead705c,,0
+001,18,math-4,math-4,,5,1,math-4,django-4ead705c,insert,0
+001,19,txt-1,,,5,1,math-4,django-4ead705c,,0
+001,20,txt-3,,math-4,4,0,,django-4ead705c,,0
+001,21,txt-4,,,4,0,,django-4ead705c,,0
+001,22,probe-1,probe-1,,5,0,,django-e1d673c3,insert,1
+001,23,probe-2,probe-2,,6,0,,django-e1d673c3,insert,1
+110,1,alg-1,,,0,0,,,,0
+110,2,alg-2,,,0,0,,,,0
+110,3,alg-3,,,0,0,,,,0
+110,4,alg-4,,,0,0,,,,0
+110,5,django-4ead705c,django-4ead705c,,1,0,,,insert,1
+110,6,django-670e8ab7,,,1,0,,,rewrite,0
+110,7,django-e1d673c3,django-e1d673c3,,2,0,,,insert,1
+110,8,util-1,,,2,0,,,,0
+110,9,util-2,util-2,,3,0,,,insert,1
+110,10,util-3,,,3,0,,,,0
+110,11,lib-1,lib-1,,4,1,lib-1,,insert,0
+110,12,lib-2,,,4,1,lib-1,,,0
+110,13,lib-3,,,4,1,lib-1,,,0
+110,14,lib-4,,,4,1,lib-1,,,0
+110,15,math-1,,,4,1,lib-1,,,0
+110,16,math-2,math-2,,5,1,lib-1,,insert,1
+110,17,math-3,,,5,1,lib-1,,,0
+110,18,math-4,math-4,,6,2,lib-1 math-4,,insert,0
+110,19,txt-1,,,6,2,lib-1 math-4,,rewrite,0
+110,20,txt-3,,,6,2,lib-1 math-4,,,0
+110,21,txt-4,,,6,2,lib-1 math-4,,,0
+110,22,probe-1,probe-1,,7,2,lib-1 math-4,,insert,1
+110,23,probe-2,probe-2,,8,2,lib-1 math-4,util-2,util-2,1
+101,1,alg-1,,,0,0,,,,0
+101,2,alg-2,,,0,0,,,,0
+101,3,alg-3,,,0,0,,,,0
+101,4,alg-4,,,0,0,,,,0
+101,5,django-4ead705c,django-4ead705c,,1,0,,,insert,1
+101,6,django-670e8ab7,,,1,0,,,rewrite,0
+101,7,django-e1d673c3,django-e1d673c3,,2,0,,,insert,1
+101,8,util-1,,,2,0,,django-4ead705c,,0
+101,9,util-2,util-2,,3,0,,django-e1d673c3,insert,1
+101,10,util-3,,,3,0,,django-4ead705c,,0
+101,11,lib-1,lib-1,,4,1,lib-1,django-4ead705c,insert,0
+101,12,lib-2,,,4,1,lib-1,lib-1,,0
+101,13,lib-3,,lib-1,3,0,,,,0
+101,14,lib-4,,,3,0,,,,0
+101,15,math-1,,,3,0,,,,0
+101,16,math-2,math-2,,4,0,,,insert,1
+101,17,math-3,,,4,0,,,,0
+101,18,math-4,math-4,,5,1,math-4,,insert,0
+101,19,txt-1,,,5,1,math-4,math-4,,0
+101,20,txt-3,,math-4,4,0,,,,0
+101,21,txt-4,,,4,0,,,,0
+101,22,probe-1,probe-1,,5,0,,util-2,insert,1
+101,23,probe-2,probe-2,,6,0,,probe-1,probe-1,1
+011,1,alg-1,,,0,0,,,,0
+011,2,alg-2,,,0,0,,,,0
+011,3,alg-3,,,0,0,,,,0
+011,4,alg-4,,,0,0,,,,0
+011,5,django-4ead705c,django-4ead705c,,1,0,,,insert,1
+011,6,django-670e8ab7,,,1,0,,,rewrite,0
+011,7,django-e1d673c3,django-e1d673c3,,2,0,,,insert,1
+011,8,util-1,,,2,0,,,,0
+011,9,util-2,util-2,,3,0,,,insert,1
+011,10,util-3,,,3,0,,,,0
+011,11,lib-1,lib-1,,4,1,lib-1,,insert,0
+011,12,lib-2,,,4,1,lib-1,,,0
+011,13,lib-3,,lib-1,3,0,,,,0
+011,14,lib-4,,,3,0,,,,0
+011,15,math-1,,,3,0,,,,0
+011,16,math-2,math-2,,4,0,,,insert,1
+011,17,math-3,,,4,0,,,,0
+011,18,math-4,math-4,,5,1,math-4,,insert,0
+011,19,txt-1,,,5,1,math-4,,rewrite,0
+011,20,txt-3,,math-4,4,0,,,,0
+011,21,txt-4,,,4,0,,,,0
+011,22,probe-1,probe-1,,5,0,,,insert,1
+011,23,probe-2,probe-2,,6,0,,util-2,util-2,1
+111,1,alg-1,,,0,0,,,,0
+111,2,alg-2,,,0,0,,,,0
+111,3,alg-3,,,0,0,,,,0
+111,4,alg-4,,,0,0,,,,0
+111,5,django-4ead705c,django-4ead705c,,1,0,,,insert,1
+111,6,django-670e8ab7,,,1,0,,,rewrite,0
+111,7,django-e1d673c3,django-e1d673c3,,2,0,,,insert,1
+111,8,util-1,,,2,0,,,,0
+111,9,util-2,util-2,,3,0,,,insert,1
+111,10,util-3,,,3,0,,,,0
+111,11,lib-1,lib-1,,4,1,lib-1,,insert,0
+111,12,lib-2,,,4,1,lib-1,,,0
+111,13,lib-3,,lib-1,3,0,,,,0
+111,14,lib-4,,,3,0,,,,0
+111,15,math-1,,,3,0,,,,0
+111,16,math-2,math-2,,4,0,,,insert,1
+111,17,math-3,,,4,0,,,,0
+111,18,math-4,math-4,,5,1,math-4,,insert,0
+111,19,txt-1,,,5,1,math-4,,rewrite,0
+111,20,txt-3,,math-4,4,0,,,,0
+111,21,txt-4,,,4,0,,,,0
+111,22,probe-1,probe-1,,5,0,,,insert,1
+111,23,probe-2,probe-2,,6,0,,util-2,util-2,1

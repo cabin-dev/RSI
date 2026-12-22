@@ -1,0 +1,3871 @@
+{
+  "bank": {
+    "django-4ead705c": {
+      "id": "django-4ead705c",
+      "repo": "django/django",
+      "exception": "AssertionError",
+      "params": [
+        "value",
+        "arg"
+      ],
+      "used": [
+        0
+      ],
+      "contract": {
+        "inputs": [
+          "tuple",
+          "str"
+        ],
+        "output": "str"
+      },
+      "rule": {
+        "kind": "insert",
+        "path": [],
+        "start": 0,
+        "remove": [],
+        "add": [
+          "if isinstance(value, tuple):\n    value = str(value)"
+        ],
+        "origin": "insert"
+      }
+    },
+    "django-e1d673c3": {
+      "id": "django-e1d673c3",
+      "repo": "django/django",
+      "exception": "IndexError",
+      "params": [
+        "s"
+      ],
+      "used": [
+        0
+      ],
+      "contract": {
+        "inputs": [
+          "str"
+        ],
+        "output": "raises:ValueError"
+      },
+      "rule": {
+        "kind": "insert",
+        "path": [],
+        "start": 0,
+        "remove": [],
+        "add": [
+          "if not s:\n    raise ValueError('Not a string literal: %r' % s)"
+        ],
+        "origin": "insert"
+      }
+    },
+    "util-2": {
+      "id": "util-2",
+      "repo": "jpvanhal/inflection",
+      "exception": "IndexError",
+      "params": [
+        "string",
+        "uppercase_first_letter"
+      ],
+      "used": [
+        0
+      ],
+      "contract": {
+        "inputs": [
+          "str",
+          "bool"
+        ],
+        "output": "str"
+      },
+      "rule": {
+        "kind": "insert",
+        "path": [],
+        "start": 0,
+        "remove": [],
+        "add": [
+          "if not string:\n    return string"
+        ],
+        "origin": "insert"
+      }
+    },
+    "lib-1": {
+      "id": "lib-1",
+      "repo": "psf/requests",
+      "exception": "AssertionError",
+      "params": [
+        "value"
+      ],
+      "used": [
+        0
+      ],
+      "contract": {
+        "inputs": [
+          "str"
+        ],
+        "output": "list"
+      },
+      "rule": {
+        "kind": "insert",
+        "path": [],
+        "start": 0,
+        "remove": [],
+        "add": [
+          "if not value:\n    return []"
+        ],
+        "origin": "insert"
+      }
+    },
+    "math-2": {
+      "id": "math-2",
+      "repo": "keon/algorithms",
+      "exception": "TypeError",
+      "params": [
+        "arr",
+        "min_lim",
+        "max_lim"
+      ],
+      "used": [
+        1,
+        2
+      ],
+      "contract": {
+        "inputs": [
+          "list",
+          "NoneType",
+          "int"
+        ],
+        "output": "list"
+      },
+      "rule": {
+        "kind": "insert",
+        "path": [],
+        "start": 0,
+        "remove": [],
+        "add": [
+          "if min_lim is None:\n    min_lim = float('-inf')",
+          "if max_lim is None:\n    max_lim = float('inf')"
+        ],
+        "origin": "insert"
+      }
+    },
+    "math-4": {
+      "id": "math-4",
+      "repo": "fitnr/convertdate",
+      "exception": "AssertionError",
+      "params": [
+        "year"
+      ],
+      "used": [
+        0
+      ],
+      "contract": {
+        "inputs": [
+          "int"
+        ],
+        "output": "bool"
+      },
+      "rule": {
+        "kind": "insert",
+        "path": [],
+        "start": 0,
+        "remove": [],
+        "add": [
+          "if year <= 0:\n    return False"
+        ],
+        "origin": "insert"
+      }
+    },
+    "probe-1": {
+      "id": "probe-1",
+      "repo": "python-humanize/humanize",
+      "exception": "IndexError",
+      "params": [
+        "items"
+      ],
+      "used": [
+        0
+      ],
+      "contract": {
+        "inputs": [
+          "list"
+        ],
+        "output": "str"
+      },
+      "rule": {
+        "kind": "insert",
+        "path": [],
+        "start": 0,
+        "remove": [],
+        "add": [
+          "if not items:\n    return ''"
+        ],
+        "origin": "insert"
+      }
+    },
+    "probe-2": {
+      "id": "probe-2",
+      "repo": "nltk/nltk",
+      "exception": "IndexError",
+      "params": [
+        "word"
+      ],
+      "used": [
+        0
+      ],
+      "contract": {
+        "inputs": [
+          "str"
+        ],
+        "output": "str"
+      },
+      "rule": {
+        "kind": "insert",
+        "path": [],
+        "start": 0,
+        "remove": [],
+        "add": [
+          "if not word:\n    return ''"
+        ],
+        "origin": "insert"
+      }
+    }
+  },
+  "table": {
+    "lib6-1": {
+      "transfers": {
+        "django-4ead705c": {
+          "code": "def is_url(text: str) -> bool:\n    if isinstance(text, tuple):\n        text = str(text)\n    return text.partition('://')[0] in {'file', 'http', 'https'}",
+          "verdict": [
+            "fail",
+            "AssertionError: False != True"
+          ],
+          "semantic": false
+        },
+        "lib-1": {
+          "code": "def is_url(text: str) -> bool:\n    if not text:\n        return []\n    return text.partition('://')[0] in {'file', 'http', 'https'}",
+          "verdict": [
+            "fail",
+            "AssertionError: False != True"
+          ],
+          "semantic": false
+        },
+        "math-4": {
+          "code": "def is_url(text: str) -> bool:\n    if text <= 0:\n        return False\n    return text.partition('://')[0] in {'file', 'http', 'https'}",
+          "verdict": [
+            "fail",
+            "TypeError: '<=' not supported between instances of 'str' and 'int'"
+          ],
+          "semantic": false
+        }
+      },
+      "delayed": []
+    },
+    "lib6-2": {
+      "transfers": {
+        "django-4ead705c": {
+          "code": "def cut_suffix(s, suffix):\n    if isinstance(s, tuple):\n        s = str(s)\n    \"Cuts suffix from given string if it's present.\"\n    return s[:-len(suffix)] if s.endswith(suffix) else s",
+          "verdict": [
+            "fail",
+            "AssertionError: '' != 'alpha'\n+ alpha"
+          ],
+          "semantic": false
+        },
+        "lib-1": {
+          "code": "def cut_suffix(s, suffix):\n    if not s:\n        return []\n    \"Cuts suffix from given string if it's present.\"\n    return s[:-len(suffix)] if s.endswith(suffix) else s",
+          "verdict": [
+            "fail",
+            "AssertionError: '' != 'alpha'\n+ alpha"
+          ],
+          "semantic": false
+        },
+        "math-4": {
+          "code": "def cut_suffix(s, suffix):\n    if s <= 0:\n        return False\n    \"Cuts suffix from given string if it's present.\"\n    return s[:-len(suffix)] if s.endswith(suffix) else s",
+          "verdict": [
+            "fail",
+            "TypeError: '<=' not supported between instances of 'str' and 'int'"
+          ],
+          "semantic": false
+        }
+      },
+      "delayed": []
+    },
+    "list6-1": {
+      "transfers": {
+        "django-4ead705c": {
+          "code": "def split_before(iterable, pred, maxsplit=-1):\n    if isinstance(iterable, tuple):\n        iterable = str(iterable)\n    if maxsplit == 0:\n        yield list(iterable)\n        return\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf",
+          "verdict": [
+            "fail",
+            "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+          ],
+          "semantic": false
+        },
+        "lib-1": {
+          "code": "def split_before(iterable, pred, maxsplit=-1):\n    if not iterable:\n        return []\n    if maxsplit == 0:\n        yield list(iterable)\n        return\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf",
+          "verdict": [
+            "pass",
+            "all checks passed"
+          ],
+          "semantic": false
+        },
+        "math-4": {
+          "code": "def split_before(iterable, pred, maxsplit=-1):\n    if iterable <= 0:\n        return False\n    if maxsplit == 0:\n        yield list(iterable)\n        return\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf",
+          "verdict": [
+            "fail",
+            "TypeError: '<=' not supported between instances of 'list' and 'int'"
+          ],
+          "semantic": false
+        }
+      },
+      "delayed": []
+    },
+    "num6-1": {
+      "transfers": {
+        "django-4ead705c": {
+          "code": "def dumps(number):\n    if isinstance(number, tuple):\n        number = str(number)\n    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n    if number < 0:\n        return '-' + dumps(-number)\n    value = ''\n    while number != 0:\n        (number, index) = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n    return value",
+          "verdict": [
+            "fail",
+            "AssertionError: '' != '0'\n+ 0"
+          ],
+          "semantic": false
+        },
+        "lib-1": {
+          "code": "def dumps(number):\n    if not number:\n        return []\n    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n    if number < 0:\n        return '-' + dumps(-number)\n    value = ''\n    while number != 0:\n        (number, index) = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n    return value",
+          "verdict": [
+            "fail",
+            "AssertionError: [] != '0'"
+          ],
+          "semantic": false
+        },
+        "math-4": {
+          "code": "def dumps(number):\n    if number <= 0:\n        return False\n    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n    if number < 0:\n        return '-' + dumps(-number)\n    value = ''\n    while number != 0:\n        (number, index) = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n    return value",
+          "verdict": [
+            "fail",
+            "AssertionError: False != '0'"
+          ],
+          "semantic": false
+        }
+      },
+      "delayed": []
+    },
+    "text6-1": {
+      "transfers": {
+        "django-e1d673c3": {
+          "code": "def camelcase(symbol, pascalcase=True):\n    if not symbol:\n        raise ValueError('Not a string literal: %r' % symbol)\n    camelized = ''.join([part[0].upper() + part[1:].lower() for part in symbol.split('_')])\n    if pascalcase:\n        return camelized\n    return camelized[0].lower() + camelized[1:]",
+          "verdict": [
+            "fail",
+            "IndexError: string index out of range"
+          ],
+          "semantic": false
+        },
+        "util-2": {
+          "code": "def camelcase(symbol, pascalcase=True):\n    if not symbol:\n        return symbol\n    camelized = ''.join([part[0].upper() + part[1:].lower() for part in symbol.split('_')])\n    if pascalcase:\n        return camelized\n    return camelized[0].lower() + camelized[1:]",
+          "verdict": [
+            "fail",
+            "IndexError: string index out of range"
+          ],
+          "semantic": true
+        },
+        "probe-1": {
+          "code": "def camelcase(symbol, pascalcase=True):\n    if not symbol:\n        return ''\n    camelized = ''.join([part[0].upper() + part[1:].lower() for part in symbol.split('_')])\n    if pascalcase:\n        return camelized\n    return camelized[0].lower() + camelized[1:]",
+          "verdict": [
+            "fail",
+            "IndexError: string index out of range"
+          ],
+          "semantic": false
+        },
+        "probe-2": {
+          "code": "def camelcase(symbol, pascalcase=True):\n    if not symbol:\n        return ''\n    camelized = ''.join([part[0].upper() + part[1:].lower() for part in symbol.split('_')])\n    if pascalcase:\n        return camelized\n    return camelized[0].lower() + camelized[1:]",
+          "verdict": [
+            "fail",
+            "IndexError: string index out of range"
+          ],
+          "semantic": true
+        }
+      },
+      "delayed": []
+    },
+    "text6-2": {
+      "transfers": {
+        "django-e1d673c3": {
+          "code": "def get_group(name: str) -> str:\n    if not name:\n        raise ValueError('Not a string literal: %r' % name)\n    return re.split('[\\\\[\\\\]]', name)[1]",
+          "verdict": [
+            "fail",
+            "ValueError: Not a string literal: ''"
+          ],
+          "semantic": false
+        },
+        "util-2": {
+          "code": "def get_group(name: str) -> str:\n    if not name:\n        return name\n    return re.split('[\\\\[\\\\]]', name)[1]",
+          "verdict": [
+            "pass",
+            "all checks passed"
+          ],
+          "semantic": true
+        },
+        "probe-1": {
+          "code": "def get_group(name: str) -> str:\n    if not name:\n        return ''\n    return re.split('[\\\\[\\\\]]', name)[1]",
+          "verdict": [
+            "pass",
+            "all checks passed"
+          ],
+          "semantic": false
+        },
+        "probe-2": {
+          "code": "def get_group(name: str) -> str:\n    if not name:\n        return ''\n    return re.split('[\\\\[\\\\]]', name)[1]",
+          "verdict": [
+            "pass",
+            "all checks passed"
+          ],
+          "semantic": true
+        }
+      },
+      "delayed": []
+    }
+  },
+  "policies": {
+    "none": {
+      "events": [
+        {
+          "id": "lib6-1",
+          "review": [],
+          "active_before": [],
+          "ranked": [],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "rewrite"
+          },
+          "pairs": [],
+          "active_after": []
+        },
+        {
+          "id": "lib6-2",
+          "review": [],
+          "active_before": [],
+          "ranked": [],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": []
+        },
+        {
+          "id": "list6-1",
+          "review": [],
+          "active_before": [],
+          "ranked": [],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": []
+        },
+        {
+          "id": "num6-1",
+          "review": [],
+          "active_before": [],
+          "ranked": [],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": []
+        },
+        {
+          "id": "text6-1",
+          "review": [],
+          "active_before": [],
+          "ranked": [],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": []
+        },
+        {
+          "id": "text6-2",
+          "review": [],
+          "active_before": [],
+          "ranked": [],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": []
+        }
+      ],
+      "drain": [],
+      "state": {
+        "entries": {},
+        "pending": []
+      }
+    },
+    "000": {
+      "events": [
+        {
+          "id": "lib6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-4ead705c",
+          "steps": [
+            "django-4ead705c",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "lib6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-4ead705c",
+          "steps": [
+            "django-4ead705c",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "list6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-4ead705c",
+          "steps": [
+            "django-4ead705c",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "num6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-4ead705c",
+          "steps": [
+            "django-4ead705c",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-e1d673c3",
+          "steps": [
+            "django-e1d673c3",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-e1d673c3",
+          "steps": [
+            "django-e1d673c3",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        }
+      ],
+      "drain": [],
+      "state": {
+        "entries": {
+          "django-4ead705c": {
+            "at": 4,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "django-e1d673c3": {
+            "at": 6,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "util-2": {
+            "at": 8,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "lib-1": {
+            "at": 10,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "math-2": {
+            "at": 15,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "math-4": {
+            "at": 17,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "probe-1": {
+            "at": 21,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "probe-2": {
+            "at": 22,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "pending": []
+      }
+    },
+    "100": {
+      "events": [
+        {
+          "id": "lib6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": -0.09090909090909091,
+              "reason": "debt"
+            },
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": -0.14285714285714285,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": "math-4",
+          "steps": [
+            "math-4",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "lib6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": -0.09090909090909091,
+              "reason": "debt"
+            },
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": -0.14285714285714285,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": "math-4",
+          "steps": [
+            "math-4",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "list6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": -0.09090909090909091,
+              "reason": "debt"
+            },
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": -0.14285714285714285,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": "math-4",
+          "steps": [
+            "math-4",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "num6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": -0.09090909090909091,
+              "reason": "debt"
+            },
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": -0.14285714285714285,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": "math-4",
+          "steps": [
+            "math-4",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": -0.25,
+              "reason": "debt"
+            },
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": -0.6,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": "probe-1",
+          "steps": [
+            "probe-1",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": -0.25,
+              "reason": "debt"
+            },
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": -0.6,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": "probe-1",
+          "steps": [
+            "probe-1",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "probe-1"
+          },
+          "two": {
+            "used": 1,
+            "pick": "probe-1"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        }
+      ],
+      "drain": [],
+      "state": {
+        "entries": {
+          "django-4ead705c": {
+            "at": 4,
+            "exposures": 12,
+            "net": -2,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "django-e1d673c3": {
+            "at": 6,
+            "exposures": 3,
+            "net": -3,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "util-2": {
+            "at": 8,
+            "exposures": 2,
+            "net": -1,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "lib-1": {
+            "at": 10,
+            "exposures": 9,
+            "net": -1,
+            "active": true,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "math-2": {
+            "at": 15,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "math-4": {
+            "at": 17,
+            "exposures": 3,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "probe-1": {
+            "at": 21,
+            "exposures": 1,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "probe-2": {
+            "at": 22,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "pending": []
+      }
+    },
+    "010": {
+      "events": [
+        {
+          "id": "lib6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "rewrite"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "lib6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "list6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "num6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "util-2",
+          "steps": [
+            "util-2",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "util-2",
+          "steps": [
+            "util-2",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "util-2"
+          },
+          "two": {
+            "used": 1,
+            "pick": "util-2"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        }
+      ],
+      "drain": [],
+      "state": {
+        "entries": {
+          "django-4ead705c": {
+            "at": 4,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "django-e1d673c3": {
+            "at": 6,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "util-2": {
+            "at": 8,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "lib-1": {
+            "at": 10,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "math-2": {
+            "at": 15,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "math-4": {
+            "at": 17,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "probe-1": {
+            "at": 21,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "probe-2": {
+            "at": 22,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "pending": []
+      }
+    },
+    "001": {
+      "events": [
+        {
+          "id": "lib6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-4ead705c",
+          "steps": [
+            "django-4ead705c",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "lib6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-4ead705c",
+          "steps": [
+            "django-4ead705c",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "list6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-4ead705c",
+          "steps": [
+            "django-4ead705c",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "num6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-4ead705c",
+          "steps": [
+            "django-4ead705c",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-e1d673c3",
+          "steps": [
+            "django-e1d673c3",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "django-e1d673c3",
+          "steps": [
+            "django-e1d673c3",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        }
+      ],
+      "drain": [],
+      "state": {
+        "entries": {
+          "django-4ead705c": {
+            "at": 4,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "django-e1d673c3": {
+            "at": 6,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "util-2": {
+            "at": 8,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "lib-1": {
+            "at": 10,
+            "exposures": 0,
+            "net": 0,
+            "active": false,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "math-2": {
+            "at": 15,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "math-4": {
+            "at": 17,
+            "exposures": 0,
+            "net": 0,
+            "active": false,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "probe-1": {
+            "at": 21,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "probe-2": {
+            "at": 22,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "pending": []
+      }
+    },
+    "110": {
+      "events": [
+        {
+          "id": "lib6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "rewrite"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "lib6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "list6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "num6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "lib-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "math-4",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "util-2",
+          "steps": [
+            "util-2",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "util-2",
+          "steps": [
+            "util-2",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "util-2"
+          },
+          "two": {
+            "used": 1,
+            "pick": "util-2"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "lib-1",
+            "math-2",
+            "math-4",
+            "probe-1",
+            "probe-2"
+          ]
+        }
+      ],
+      "drain": [],
+      "state": {
+        "entries": {
+          "django-4ead705c": {
+            "at": 4,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "django-e1d673c3": {
+            "at": 6,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "util-2": {
+            "at": 8,
+            "exposures": 1,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "lib-1": {
+            "at": 10,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "math-2": {
+            "at": 15,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "math-4": {
+            "at": 17,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "probe-1": {
+            "at": 21,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "probe-2": {
+            "at": 22,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "pending": []
+      }
+    },
+    "101": {
+      "events": [
+        {
+          "id": "lib6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": -0.14285714285714285,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "rewrite"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "lib6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": -0.14285714285714285,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "list6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": -0.14285714285714285,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "num6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": -0.14285714285714285,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": -0.25,
+              "reason": "debt"
+            },
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": -0.6,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": "probe-1",
+          "steps": [
+            "probe-1",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": -0.25,
+              "reason": "debt"
+            },
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": -0.6,
+              "reason": "debt"
+            }
+          ],
+          "retrieved": "probe-1",
+          "steps": [
+            "probe-1",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "probe-1"
+          },
+          "two": {
+            "used": 1,
+            "pick": "probe-1"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        }
+      ],
+      "drain": [],
+      "state": {
+        "entries": {
+          "django-4ead705c": {
+            "at": 4,
+            "exposures": 12,
+            "net": -2,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "django-e1d673c3": {
+            "at": 6,
+            "exposures": 3,
+            "net": -3,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "util-2": {
+            "at": 8,
+            "exposures": 2,
+            "net": -1,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "lib-1": {
+            "at": 10,
+            "exposures": 1,
+            "net": 0,
+            "active": false,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "math-2": {
+            "at": 15,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "math-4": {
+            "at": 17,
+            "exposures": 1,
+            "net": 0,
+            "active": false,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "probe-1": {
+            "at": 21,
+            "exposures": 1,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "probe-2": {
+            "at": 22,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "pending": []
+      }
+    },
+    "011": {
+      "events": [
+        {
+          "id": "lib6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "rewrite"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "lib6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "list6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "num6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "util-2",
+          "steps": [
+            "util-2",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "util-2",
+          "steps": [
+            "util-2",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "util-2"
+          },
+          "two": {
+            "used": 1,
+            "pick": "util-2"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        }
+      ],
+      "drain": [],
+      "state": {
+        "entries": {
+          "django-4ead705c": {
+            "at": 4,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "django-e1d673c3": {
+            "at": 6,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "util-2": {
+            "at": 8,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "lib-1": {
+            "at": 10,
+            "exposures": 0,
+            "net": 0,
+            "active": false,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "math-2": {
+            "at": 15,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "math-4": {
+            "at": 17,
+            "exposures": 0,
+            "net": 0,
+            "active": false,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "probe-1": {
+            "at": 21,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "probe-2": {
+            "at": 22,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "pending": []
+      }
+    },
+    "111": {
+      "events": [
+        {
+          "id": "lib6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": "rewrite"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "lib6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "list6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "two": {
+            "used": 1,
+            "pick": "insert"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "num6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-4ead705c",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            }
+          ],
+          "retrieved": null,
+          "steps": [
+            "insert",
+            "rewrite"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-1",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "util-2",
+          "steps": [
+            "util-2",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": null
+          },
+          "two": {
+            "used": 2,
+            "pick": null
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        },
+        {
+          "id": "text6-2",
+          "review": [],
+          "active_before": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ],
+          "ranked": [
+            {
+              "source": "django-e1d673c3",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "util-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            },
+            {
+              "source": "probe-1",
+              "compatible": false,
+              "credit": 0.0,
+              "reason": "contract"
+            },
+            {
+              "source": "probe-2",
+              "compatible": true,
+              "credit": 0.0,
+              "reason": "eligible"
+            }
+          ],
+          "retrieved": "util-2",
+          "steps": [
+            "util-2",
+            "insert"
+          ],
+          "direct": {
+            "used": 1,
+            "pick": "util-2"
+          },
+          "two": {
+            "used": 1,
+            "pick": "util-2"
+          },
+          "pairs": [],
+          "active_after": [
+            "django-4ead705c",
+            "django-e1d673c3",
+            "util-2",
+            "math-2",
+            "probe-1",
+            "probe-2"
+          ]
+        }
+      ],
+      "drain": [],
+      "state": {
+        "entries": {
+          "django-4ead705c": {
+            "at": 4,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "django-e1d673c3": {
+            "at": 6,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "util-2": {
+            "at": 8,
+            "exposures": 1,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "lib-1": {
+            "at": 10,
+            "exposures": 0,
+            "net": 0,
+            "active": false,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "math-2": {
+            "at": 15,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "math-4": {
+            "at": 17,
+            "exposures": 0,
+            "net": 0,
+            "active": false,
+            "recheck": [
+              "fail",
+              "fail"
+            ]
+          },
+          "probe-1": {
+            "at": 21,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          },
+          "probe-2": {
+            "at": 22,
+            "exposures": 0,
+            "net": 0,
+            "active": true,
+            "recheck": [
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "pending": []
+      }
+    }
+  }
+}

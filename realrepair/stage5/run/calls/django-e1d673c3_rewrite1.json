@@ -1,0 +1,13 @@
+{
+  "id": "django-e1d673c3",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Unquote string literals and unescape backslashes and matching quotes. Reject invalid input including an empty string with ValueError.\nAvailable globals: none\nOriginal Python code:\ndef unescape_string_literal(s):\n    if s[0] not in \"\\\"'\" or s[-1] != s[0]:\n        raise ValueError(\"Not a string literal: %r\" % s)\n    quote = s[0]\n    return s[1:-1].replace(r'\\%s' % quote, quote).replace(r'\\\\', '\\\\')\nRegression test: self.assertRaises(ValueError, unescape_string_literal, '')\nActual failure on original: IndexError: string index out of range\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef unescape_string_literal(s):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    if not s or s[0] not in \"\\\"'\" or s[-1] != s[0]:\n        raise ValueError(\"Not a string literal: %r\" % s)\n    quote = s[0]\n    return s[1:-1].replace(r'\\%s' % quote, quote).replace(r'\\\\', '\\\\')\n```\n\n",
+  "limit": 340,
+  "seconds": 7.298,
+  "timing": [
+    "0.06.922.318 I common_perf_print: prompt eval time =    1757.12 ms /   209 tokens (    8.41 ms per token,   118.94 tokens per second)",
+    "0.06.922.321 I common_perf_print:        eval time =    3138.86 ms /    71 runs   (   44.21 ms per token,    22.62 tokens per second)"
+  ]
+}

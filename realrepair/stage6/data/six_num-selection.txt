@@ -1,0 +1,12 @@
+第六阶段数值类抽样记录
+
+经 GitHub 连接器检索历史提交，按可独立运行、保留原有逻辑、能够复核公开许可和两版源码的条件筛选。未依据新策略或模型输出挑题。
+先检索符号计算、数值工具库中的负数与零值修复，再检索进制转换类项目。SymPy、mpmath 早期返回项涉及较多本库内部依赖。Mathics 的 convert_base 和 convert_int_to_digit_list 依赖未由原判题器提供的对数等函数，不能原样执行。tonyseek/python-base36 的 zero 查询中首项为 dumps 的零值处理修复，符合要求并保留。zopefoundation/roman 添加 0 与 N 的互转属于功能扩展，不是既有行为的回归修复。其他数值候选存在本库依赖、外部方法或未能确认许可等问题。补充搜索遇到 GitHub 提交检索的限流，未加入其他样本。
+
+num6-1  tonyseek/python-base36
+父提交  https://github.com/tonyseek/python-base36/blob/9196cd6738132da54a3f5a86f114eff9ba177753/base36.py
+修复    https://github.com/tonyseek/python-base36/commit/58e2884886314b115d857f2f73e797f061b44259
+新版    https://github.com/tonyseek/python-base36/blob/58e2884886314b115d857f2f73e797f061b44259/base36.py
+许可    https://github.com/tonyseek/python-base36/blob/58e2884886314b115d857f2f73e797f061b44259/LICENSE
+
+通过修复提交的 ^ 父提交查询核对两版源码，提取 dumps 函数并去除文档字符串，均把 Python 3 下的 integer_types 和 alphabet 两个不变常量放入函数体，保持业务逻辑。可见测试取自上游 test_base36.py 的 test_dumps_and_loads_zero。旧版对 0 返回空串，官方修复返回字符 0。9 条附加断言均为非零输入及无效类型的回归防线，只检查行为保持，不代表额外同类故障。

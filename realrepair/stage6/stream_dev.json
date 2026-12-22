@@ -1,0 +1,324 @@
+[
+  {
+    "id": "alg-1",
+    "name": "num_digits",
+    "prompt": "Count all decimal digits in any integer including zero, without counting the minus sign.",
+    "deps": "none",
+    "buggy": "def num_digits(n: int) -> int:\n    digits = 0\n    while n > 0:\n        n = n // 10\n        digits += 1\n    return digits",
+    "visible_code": "self.assertEqual(num_digits(0), 1)",
+    "test": "def test_one(self):\n    self.assertEqual(num_digits(0), 1)",
+    "repo": "TheAlgorithms/Python",
+    "delay": [
+      "self.assertEqual(num_digits(-1), 1)",
+      "self.assertEqual(num_digits(-123456), 6)"
+    ]
+  },
+  {
+    "id": "alg-2",
+    "name": "find_min",
+    "prompt": "Return the minimum absolute difference of subset sums when partitioning a list of nonnegative integers into two groups.",
+    "deps": "none",
+    "buggy": "def find_min(arr):\n    n = len(arr)\n    s = sum(arr)\n\n    dp = [[False for x in range(s + 1)] for y in range(n + 1)]\n\n    for i in range(1, n + 1):\n        dp[i][0] = True\n\n    for i in range(1, s + 1):\n        dp[0][i] = False\n\n    for i in range(1, n + 1):\n        for j in range(1, s + 1):\n            dp[i][j] = dp[i][j - 1]\n\n            if arr[i - 1] <= j:\n                dp[i][j] = dp[i][j] or dp[i - 1][j - arr[i - 1]]\n\n    for j in range(int(s / 2), -1, -1):\n        if dp[n][j] is True:\n            diff = s - 2 * j\n            break\n\n    return diff",
+    "visible_code": "self.assertEqual(find_min([5, 5, 5, 5, 5]), 5)",
+    "test": "def test_one(self):\n    self.assertEqual(find_min([5, 5, 5, 5, 5]), 5)",
+    "repo": "TheAlgorithms/Python",
+    "delay": [
+      "self.assertEqual(find_min([1, 2, 3, 4, 5]), 1)",
+      "self.assertEqual(find_min([5, 5, 5, 5]), 0)"
+    ]
+  },
+  {
+    "id": "alg-3",
+    "name": "find_missing_number",
+    "prompt": "Return the single missing interior integer in an unordered consecutive range whose starting value is not fixed.",
+    "deps": "none",
+    "buggy": "def find_missing_number(nums: list[int]) -> int:\n    n = len(nums)\n    missing_number = n\n\n    for i in range(n):\n        missing_number ^= i ^ nums[i]\n\n    return missing_number",
+    "visible_code": "self.assertEqual(find_missing_number([1, 3, 4, 5, 6]), 2)",
+    "test": "def test_one(self):\n    self.assertEqual(find_missing_number([1, 3, 4, 5, 6]), 2)",
+    "repo": "TheAlgorithms/Python",
+    "delay": [
+      "self.assertEqual(find_missing_number([0, 1, 3, 4]), 2)",
+      "self.assertEqual(find_missing_number([6, 5, 4, 2, 1]), 3)"
+    ]
+  },
+  {
+    "id": "alg-4",
+    "name": "radix_sort",
+    "prompt": "Sort a nonempty list of nonnegative integers into ascending order, including numbers at decimal boundaries.",
+    "deps": "none",
+    "buggy": "def radix_sort(list_of_ints):\n    RADIX = 10\n    placement = 1\n    max_digit = max(list_of_ints)\n    while placement < max_digit:\n        buckets = [list() for _ in range(RADIX)]\n        for i in list_of_ints:\n            tmp = int((i / placement) % RADIX)\n            buckets[tmp].append(i)\n        a = 0\n        for b in range(RADIX):\n            for i in buckets[b]:\n                list_of_ints[a] = i\n                a += 1\n        placement *= RADIX\n    return list_of_ints",
+    "visible_code": "self.assertEqual(radix_sort([1, 100, 10, 1000]), [1, 10, 100, 1000])",
+    "test": "def test_one(self):\n    self.assertEqual(radix_sort([1, 100, 10, 1000]), [1, 10, 100, 1000])",
+    "repo": "TheAlgorithms/Python",
+    "delay": [
+      "self.assertEqual(radix_sort([10, 1, 2]), [1, 2, 10])",
+      "self.assertEqual(radix_sort([5, 1, 0, 5]), [0, 1, 5, 5])"
+    ]
+  },
+  {
+    "id": "django-4ead705c",
+    "name": "stringformat",
+    "prompt": "Format tuples as a single value when using a string conversion; keep ordinary percent formatting and invalid format handling.",
+    "deps": "none",
+    "buggy": "def stringformat(value, arg):\n    try:\n        return (\"%\" + str(arg)) % value\n    except (ValueError, TypeError):\n        return \"\"",
+    "visible_code": "self.assertEqual(stringformat((1, 2, 3), 's'), '(1, 2, 3)')",
+    "test": "def test_one(self):\n    self.assertEqual(stringformat((1, 2, 3), 's'), '(1, 2, 3)')",
+    "repo": "django/django",
+    "delay": [
+      "self.assertEqual(stringformat((1,), 's'), '(1,)')",
+      "self.assertEqual(stringformat(1, '03d'), '001')"
+    ]
+  },
+  {
+    "id": "django-670e8ab7",
+    "name": "addslashes",
+    "prompt": "Escape backslashes as well as single and double quotes. Leave other characters unchanged.",
+    "deps": "none",
+    "buggy": "def addslashes(value):\n    return value.replace('\"', '\\\\\"').replace(\"'\", \"\\\\'\")",
+    "visible_code": "self.assertEqual(addslashes('\\\\ : backslashes, too'), '\\\\\\\\ : backslashes, too')",
+    "test": "def test_one(self):\n    self.assertEqual(addslashes('\\\\ : backslashes, too'), '\\\\\\\\ : backslashes, too')",
+    "repo": "django/django",
+    "delay": [
+      "self.assertEqual(addslashes(\"abc\"), \"abc\")",
+      "self.assertEqual(addslashes(\"'\\\"\"), \"\\\\'\\\\\\\"\")"
+    ]
+  },
+  {
+    "id": "django-e1d673c3",
+    "name": "unescape_string_literal",
+    "prompt": "Unquote string literals and unescape backslashes and matching quotes. Reject invalid input including an empty string with ValueError.",
+    "deps": "none",
+    "buggy": "def unescape_string_literal(s):\n    if s[0] not in \"\\\"'\" or s[-1] != s[0]:\n        raise ValueError(\"Not a string literal: %r\" % s)\n    quote = s[0]\n    return s[1:-1].replace(r'\\%s' % quote, quote).replace(r'\\\\', '\\\\')",
+    "visible_code": "self.assertRaises(ValueError, unescape_string_literal, '')",
+    "test": "def test_one(self):\n    self.assertRaises(ValueError, unescape_string_literal, '')",
+    "repo": "django/django",
+    "delay": [
+      "self.assertRaises(ValueError, unescape_string_literal, 'abc')",
+      "self.assertRaises(ValueError, unescape_string_literal, \"'abc\\\"\")"
+    ]
+  },
+  {
+    "id": "util-1",
+    "name": "clamp",
+    "prompt": "Clamp a number to the given interval, consistently preferring the lower bound for reversed intervals and retaining the two-argument upper-limit behavior.",
+    "deps": "none",
+    "buggy": "def clamp(x, lower, upper=None):\n    if upper is None:\n        upper = lower\n        lower = x\n\n    if x < lower:\n        x = lower\n    elif x > upper:\n        x = upper\n\n    return x",
+    "visible_code": "self.assertEqual(clamp(5, 3, 1), 3)",
+    "test": "def test_one(self):\n    self.assertEqual(clamp(5, 3, 1), 3)",
+    "repo": "dgilland/pydash",
+    "delay": [
+      "self.assertEqual(clamp(3, 3, 1), 3)",
+      "self.assertEqual(clamp(2, 3, 1), 3)"
+    ]
+  },
+  {
+    "id": "util-2",
+    "name": "camelize",
+    "prompt": "Convert underscore-separated text to upper or lower CamelCase, allowing empty input in both modes.",
+    "deps": "re",
+    "buggy": "def camelize(string, uppercase_first_letter=True):\n    if uppercase_first_letter:\n        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string)[1:]",
+    "visible_code": "self.assertEqual(camelize('', False), '')",
+    "test": "def test_one(self):\n    self.assertEqual(camelize('', False), '')",
+    "repo": "jpvanhal/inflection",
+    "delay": [
+      "self.assertEqual(camelize('', True), '')",
+      "self.assertEqual(camelize('Capital', False), 'capital')"
+    ]
+  },
+  {
+    "id": "util-3",
+    "name": "isabs",
+    "prompt": "Recognize fully absolute Windows paths, including UNC paths, and distinguish them from paths that have only a root or a drive.",
+    "deps": "none",
+    "buggy": "def isabs(s):\n    if isinstance(s, bytes):\n        sep = b'\\\\'\n        altsep = b'/'\n        colon_sep = b':\\\\'\n    else:\n        sep = '\\\\'\n        altsep = '/'\n        colon_sep = ':\\\\'\n    s = s[:3].replace(altsep, sep)\n    if s.startswith(sep) or s.startswith(colon_sep, 1):\n        return True\n    return False",
+    "visible_code": "self.assertEqual(isabs('/foo/bar'), False)",
+    "test": "def test_one(self):\n    self.assertEqual(isabs('/foo/bar'), False)",
+    "repo": "python/cpython",
+    "delay": [
+      "self.assertEqual(isabs('\\\\foo\\\\bar'), False)",
+      "self.assertEqual(isabs('foo/bar'), False)"
+    ]
+  },
+  {
+    "id": "lib-1",
+    "name": "parse_header_links",
+    "prompt": "Parse a Link header into a list of dictionaries with URL and parameters. A header with no content, including one containing only spaces or quotes, describes no links.",
+    "deps": "re",
+    "buggy": "def parse_header_links(value):\n    links = []\n\n    replace_chars = ' \\'\"'\n\n    for val in re.split(', *<', value):\n        try:\n            url, params = val.split(';', 1)\n        except ValueError:\n            url, params = val, ''\n\n        link = {'url': url.strip('<> \\'\"')}\n\n        for param in params.split(';'):\n            try:\n                key, value = param.split('=')\n            except ValueError:\n                break\n\n            link[key.strip(replace_chars)] = value.strip(replace_chars)\n\n        links.append(link)\n\n    return links",
+    "visible_code": "self.assertEqual(parse_header_links(''), [])",
+    "test": "def test_one(self):\n    self.assertEqual(parse_header_links(''), [])",
+    "repo": "psf/requests",
+    "delay": [
+      "self.assertEqual(parse_header_links('     '), [])",
+      "self.assertEqual(parse_header_links(\"''\"), [])"
+    ]
+  },
+  {
+    "id": "lib-2",
+    "name": "make_default_short_help",
+    "prompt": "Summarize command help up to the first sentence end, preserving filenames and other words containing periods. Keep the existing length limit and ellipsis behavior.",
+    "deps": "none",
+    "buggy": "def make_default_short_help(help, max_length=45):\n    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n\n    for word in words:\n        if '.' in word:\n            word = word.split('.', 1)[0] + '.'\n            done = True\n        new_length = result and 1 + len(word) or len(word)\n        if total_length + new_length > max_length:\n            result.append('...')\n            done = True\n        else:\n            if result:\n                result.append(' ')\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n\n    return ''.join(result)",
+    "visible_code": "self.assertEqual(make_default_short_help('Login and store the token in ~/.netrc.'), 'Login and store the token in ~/.netrc.')",
+    "test": "def test_one(self):\n    self.assertEqual(make_default_short_help('Login and store the token in ~/.netrc.'), 'Login and store the token in ~/.netrc.')",
+    "repo": "pallets/click",
+    "delay": [
+      "self.assertEqual(make_default_short_help('Use v1.2 now. Then quit.'), 'Use v1.2 now.')",
+      "self.assertEqual(make_default_short_help('Go to example.org for help'), 'Go to example.org for help')"
+    ]
+  },
+  {
+    "id": "lib-3",
+    "name": "do_filesizeformat",
+    "prompt": "Format file sizes with the appropriate SI prefix for decimal units or IEC prefix for binary units, keeping the established precision, spelling and singular form.",
+    "deps": "none",
+    "buggy": "def do_filesizeformat(value, binary=False):\n    bytes = float(value)\n    base = binary and 1024 or 1000\n    prefixes = [\n        (binary and 'KiB' or 'kB'),\n        (binary and 'MiB' or 'MB'),\n        (binary and 'GiB' or 'GB'),\n        (binary and 'TiB' or 'TB'),\n        (binary and 'PiB' or 'PB'),\n        (binary and 'EiB' or 'EB'),\n        (binary and 'ZiB' or 'ZB'),\n        (binary and 'YiB' or 'YB')\n    ]\n    if bytes == 1:\n        return '1 Byte'\n    elif bytes < base:\n        return '%d Bytes' % bytes\n    else:\n        for i, prefix in enumerate(prefixes):\n            unit = base ** (i + 1)\n            if bytes <= unit:\n                return '%.1f %s' % ((bytes / unit), prefix)\n        return '%.1f %s' % ((bytes / unit), prefix)",
+    "visible_code": "self.assertEqual(do_filesizeformat(3000), '3.0 kB')",
+    "test": "def test_one(self):\n    self.assertEqual(do_filesizeformat(3000), '3.0 kB')",
+    "repo": "pallets/jinja",
+    "delay": [
+      "self.assertEqual(do_filesizeformat(0), '0 Bytes')",
+      "self.assertEqual(do_filesizeformat(1), '1 Byte')"
+    ]
+  },
+  {
+    "id": "lib-4",
+    "name": "escape",
+    "prompt": "Escape Rich markup tags, including event-handler tags, while retaining literal bracketed text and the established treatment of existing backslashes.",
+    "deps": "re",
+    "buggy": "def escape(markup: str, _escape = re.compile(r\"(\\\\*)(\\[[a-z#\\/].*?\\])\").sub) -> str:\n    def escape_backslashes(match) -> str:\n        backslashes, text = match.groups()\n        return f\"{backslashes}{backslashes}\\\\{text}\"\n\n    markup = _escape(escape_backslashes, markup)\n    return markup",
+    "visible_code": "self.assertEqual(escape('[@foo]'), r'\\[@foo]')",
+    "test": "def test_one(self):\n    self.assertEqual(escape('[@foo]'), r'\\[@foo]')",
+    "repo": "Textualize/rich",
+    "delay": [
+      "self.assertEqual(escape('[@]'), r'\\[@]')",
+      "self.assertEqual(escape('See [@click=go] now'), r'See \\[@click=go] now')"
+    ]
+  },
+  {
+    "id": "math-1",
+    "name": "search_range",
+    "prompt": "Find the first and last zero-based positions of the target in a sorted integer list. Return [-1, -1] if absent.",
+    "deps": "none",
+    "buggy": "def search_range(nums, target):\n    low = 0\n    high = len(nums) - 1\n    while low <= high:\n        mid = low + (high - low) // 2\n        if target < nums[mid]:\n            high = mid - 1\n        elif target > nums[mid]:\n            low = mid + 1\n        else:\n            break\n\n    for j in range(len(nums) - 1, -1, -1):\n        if nums[j] == target:\n            return [mid, j]\n\n    return [-1, -1]",
+    "visible_code": "self.assertEqual(search_range([5, 7, 7, 7, 7, 8, 8, 8, 8, 10], 8), [5, 8])",
+    "test": "def test_one(self):\n    self.assertEqual(search_range([5, 7, 7, 7, 7, 8, 8, 8, 8, 10], 8), [5, 8])",
+    "repo": "keon/algorithms",
+    "delay": [
+      "self.assertEqual(search_range([], 1), [-1, -1])",
+      "self.assertEqual(search_range([2], 2), [0, 0])"
+    ]
+  },
+  {
+    "id": "math-2",
+    "name": "limit",
+    "prompt": "Filter a list of numbers by inclusive lower and upper bounds. Either bound may be omitted. Retain order and duplicates.",
+    "deps": "none",
+    "buggy": "def limit(arr, min_lim=None, max_lim=None):\n    return list(filter(lambda x: (min_lim <= x <= max_lim), arr))",
+    "visible_code": "self.assertEqual(limit([1, 2, 3, 4, 5], None, 3), [1, 2, 3])",
+    "test": "def test_one(self):\n    self.assertEqual(limit([1, 2, 3, 4, 5], None, 3), [1, 2, 3])",
+    "repo": "keon/algorithms",
+    "delay": [
+      "self.assertEqual(limit([]), [])",
+      "self.assertEqual(limit([5, 3, 1, 3], 3), [5, 3, 3])"
+    ]
+  },
+  {
+    "id": "math-3",
+    "name": "base_repr",
+    "prompt": "Represent a signed integer in any base from 2 through 36 using uppercase digits. Padding specifies extra leading zeros on the magnitude. Keep invalid-base errors.",
+    "deps": "none",
+    "buggy": "def base_repr(number, base=2, padding=0):\n    digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'\n    if base > len(digits):\n        raise ValueError(\"Bases greater than 36 not handled in base_repr.\")\n    elif base < 2:\n        raise ValueError(\"Bases less than 2 not handled in base_repr.\")\n\n    num = abs(int(number))\n    res = []\n    while num:\n        res.append(digits[num % base])\n        num //= base\n    if padding:\n        res.append('0' * padding)\n    if number < 0:\n        res.append('-')\n    return ''.join(reversed(res or '0'))",
+    "visible_code": "self.assertEqual(base_repr(0, 10, 4), '00000')",
+    "test": "def test_one(self):\n    self.assertEqual(base_repr(0, 10, 4), '00000')",
+    "repo": "numpy/numpy",
+    "delay": [
+      "self.assertEqual(base_repr(0, 2, 1), '00')",
+      "self.assertEqual(base_repr(0, 16, 0), '0')"
+    ]
+  },
+  {
+    "id": "math-4",
+    "name": "leap",
+    "prompt": "Return a Boolean indicating whether the given astronomical year is a leap year in the Julian calendar, including nonpositive years.",
+    "deps": "none",
+    "buggy": "def leap(year):\n    if year % 4 and year > 0:\n        return 0\n    return 3",
+    "visible_code": "self.assertIs(leap(-1), False)",
+    "test": "def test_one(self):\n    self.assertIs(leap(-1), False)",
+    "repo": "fitnr/convertdate",
+    "delay": [
+      "self.assertIs(leap(0), True)",
+      "self.assertIs(leap(-4), True)"
+    ]
+  },
+  {
+    "id": "txt-1",
+    "name": "alphanumcase",
+    "prompt": "Return a Python 3 string of the alphanumeric characters in the string representation of the input, preserving their order and case.",
+    "deps": "none",
+    "buggy": "def alphanumcase(string):\n    return filter(str.isalnum, str(string))",
+    "visible_code": "self.assertEqual(type(alphanumcase(\"X-1\")), str)",
+    "test": "def test_one(self):\n    self.assertEqual(type(alphanumcase(\"X-1\")), str)",
+    "repo": "okunishinishi/python-stringcase",
+    "delay": [
+      "self.assertTrue(alphanumcase(\"A#1-b\") == \"A1b\")",
+      "self.assertTrue(alphanumcase(\"\") == \"\")"
+    ]
+  },
+  {
+    "id": "txt-3",
+    "name": "to_snake",
+    "prompt": "Convert camelCase and PascalCase names to lowercase snake_case. Respect word boundaries between an acronym and a following capitalized word. Keep existing underscores and separate a numeric suffix after a lowercase word.",
+    "deps": "re",
+    "buggy": "def to_snake(camel: str) -> str:\n    snake = re.sub(r'([a-zA-Z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    snake = re.sub(r'([a-z0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()",
+    "visible_code": "self.assertEqual(to_snake(\"CAMELToSnake\"), \"camel_to_snake\")",
+    "test": "def test_one(self):\n    self.assertEqual(to_snake(\"CAMELToSnake\"), \"camel_to_snake\")",
+    "repo": "pydantic/pydantic",
+    "delay": [
+      "self.assertEqual(to_snake(\"HTTPServerError\"), \"http_server_error\")",
+      "self.assertEqual(to_snake(\"parseXMLFile\"), \"parse_xml_file\")"
+    ]
+  },
+  {
+    "id": "txt-4",
+    "name": "remove_quotes",
+    "prompt": "For a nonempty SQL token or None, remove one matching pair of surrounding quotes, including identifier quotes. Leave unquoted or mismatched text and None unchanged.",
+    "deps": "none",
+    "buggy": "def remove_quotes(val):\n    if val is None:\n        return\n    if val[0] in ('\"', \"'\") and val[0] == val[-1]:\n        val = val[1:-1]\n    return val",
+    "visible_code": "self.assertEqual(remove_quotes(\"`foo`\"), \"foo\")",
+    "test": "def test_one(self):\n    self.assertEqual(remove_quotes(\"`foo`\"), \"foo\")",
+    "repo": "andialbrecht/sqlparse",
+    "delay": [
+      "self.assertEqual(remove_quotes(\"`my table`\"), \"my table\")",
+      "self.assertEqual(remove_quotes(\"``\"), \"\")"
+    ]
+  },
+  {
+    "id": "probe-1",
+    "name": "natural_list",
+    "prompt": "Render any list as a natural English list with commas and a final conjunction, using empty text for no items.",
+    "deps": "none",
+    "buggy": "def natural_list(items):\n    if len(items) == 1:\n        return str(items[0])\n    elif len(items) == 2:\n        return f\"{str(items[0])} and {str(items[1])}\"\n    else:\n        return \", \".join([str(item) for item in items[:-1]]) + f\" and {str(items[-1])}\"",
+    "visible_code": "self.assertEqual(natural_list([]), \"\")",
+    "test": "def test_one(self):\n    self.assertEqual(natural_list([]), \"\")",
+    "repo": "python-humanize/humanize",
+    "delay": [
+      "self.assertEqual(natural_list([\"one\"]), \"one\")",
+      "self.assertEqual(natural_list([\"one\", \"two\"]), \"one and two\")"
+    ]
+  },
+  {
+    "id": "probe-2",
+    "name": "normalize",
+    "prompt": "Normalize a token for part-of-speech tagging. Preserve hyphen and digit categories and use lowercase text for other tokens, including empty tokens.",
+    "deps": "none",
+    "buggy": "def normalize(word):\n    if \"-\" in word and word[0] != \"-\":\n        return \"!HYPHEN\"\n    elif word.isdigit() and len(word) == 4:\n        return \"!YEAR\"\n    elif word[0].isdigit():\n        return \"!DIGITS\"\n    else:\n        return word.lower()",
+    "visible_code": "self.assertEqual(normalize(\"\"), \"\")",
+    "test": "def test_one(self):\n    self.assertEqual(normalize(\"\"), \"\")",
+    "repo": "nltk/nltk",
+    "delay": [
+      "self.assertEqual(normalize(\"BOOK\"), \"book\")",
+      "self.assertEqual(normalize(\"YeAr\"), \"year\")"
+    ]
+  }
+]

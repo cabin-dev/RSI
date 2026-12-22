@@ -1,0 +1,13 @@
+{
+  "id": "txt-4",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: For a nonempty SQL token or None, remove one matching pair of surrounding quotes, including identifier quotes. Leave unquoted or mismatched text and None unchanged.\nAvailable globals: none\nOriginal Python code:\ndef remove_quotes(val):\n    if val is None:\n        return\n    if val[0] in ('\"', \"'\") and val[0] == val[-1]:\n        val = val[1:-1]\n    return val\nRegression test: self.assertEqual(remove_quotes(\"`foo`\"), \"foo\")\nActual failure on original: AssertionError: '`foo`' != 'foo'\n- `foo`\n? -   -\n+ foo\n\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef remove_quotes(val):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    if val is None:\n        return\n    if val[0] in ('\"', \"'\") and val[0] == val[-1]:\n        val = val[1:-1]\n    return val\n```\n\n",
+  "limit": 340,
+  "seconds": 4.089,
+  "timing": [
+    "0.03.707.105 I common_perf_print: prompt eval time =    1298.49 ms /   203 tokens (    6.40 ms per token,   156.34 tokens per second)",
+    "0.03.707.107 I common_perf_print:        eval time =    1232.63 ms /    43 runs   (   28.67 ms per token,    34.88 tokens per second)"
+  ]
+}

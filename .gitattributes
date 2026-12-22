@@ -1,0 +1,4 @@
+vendor/** -text
+runs/** -text
+*.pt binary
+realrepair/** -text

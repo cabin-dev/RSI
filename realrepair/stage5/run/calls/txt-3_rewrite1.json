@@ -1,0 +1,13 @@
+{
+  "id": "txt-3",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Convert camelCase and PascalCase names to lowercase snake_case. Respect word boundaries between an acronym and a following capitalized word. Keep existing underscores and separate a numeric suffix after a lowercase word.\nAvailable globals: re\nOriginal Python code:\ndef to_snake(camel: str) -> str:\n    snake = re.sub(r'([a-zA-Z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    snake = re.sub(r'([a-z0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()\nRegression test: self.assertEqual(to_snake(\"CAMELToSnake\"), \"camel_to_snake\")\nActual failure on original: AssertionError: 'camelto_snake' != 'camel_to_snake'\n- camelto_snake\n+ camel_to_snake\n?      +\n\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef to_snake(camel: str) -> str:\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    snake = re.sub(r'([a-zA-Z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    snake = re.sub(r'([a-z0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()\n```\n\n",
+  "limit": 340,
+  "seconds": 5.43,
+  "timing": [
+    "0.05.078.805 I common_perf_print: prompt eval time =    1665.18 ms /   275 tokens (    6.06 ms per token,   165.15 tokens per second)",
+    "0.05.078.808 I common_perf_print:        eval time =    2410.14 ms /    80 runs   (   30.13 ms per token,    33.19 tokens per second)"
+  ]
+}

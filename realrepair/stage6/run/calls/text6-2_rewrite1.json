@@ -1,0 +1,13 @@
+{
+  "id": "text6-2",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Extract the first group label in square brackets from a title. A title without a group label, including an empty title, yields empty text.\nAvailable globals: re\nOriginal Python code:\ndef get_group(name: str) -> str:\n    return re.split(r\"[\\[\\]]\", name)[1]\nRegression test: self.assertEqual(get_group(''), '')\nActual failure on original: IndexError: list index out of range\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef get_group(name: str) -> str:\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    return re.split(r\"[\\[\\]]\", name)[1] if len(re.split(r\"[\\[\\]]\", name)) > 1 else ''\n```\n\n",
+  "limit": 340,
+  "seconds": 3.376,
+  "timing": [
+    "0.03.138.536 I common_perf_print: prompt eval time =    1057.51 ms /   163 tokens (    6.49 ms per token,   154.14 tokens per second)",
+    "0.03.138.537 I common_perf_print:        eval time =    1022.84 ms /    31 runs   (   32.99 ms per token,    30.31 tokens per second)"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "files": {
+    "data/algo4-license.txt": "f967322090d0ecee8d0c405ff408fb12266425fe514952ce34e449c38346599a",
+    "data/algo4.json": "933ab4740c33cce4d2c10cf5ef08c227f8eb08eeb46ec4bb96625c19d8f4c0f1",
+    "data/dj4-license.txt": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669",
+    "data/dj4.json": "c51e97f63e527bb4d7c626131e5f0cdc5a74d7cf8b926daa49d833a340760d46",
+    "data/util4-license-cpython.txt": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+    "data/util4-license-inflection.txt": "9e9f9b4b2e7543ad1486f1328bf9ec50e5a5e2bb9caceb59652496dd61e64133",
+    "data/util4-license-pydash.txt": "1bba57c33cce44a00d2edf0794e14bd0c6dc1569a4e78d834c8f4103b8e9623f",
+    "data/util4.json": "24eafd962b32490008d0d9ac544f95af033912d3d0a9effd1754a681e0e05596",
+    "protocol.md": "3820ba07e2c3d64d23d89ce7f7252e16687863b8fed1377543c1099ce7a76d7a",
+    "frozen.txt": "eac29704c12f7930ad7ac34bcd50d17e234c054642f0313ade9045b88aeac565"
+  },
+  "fixtures": [
+    {
+      "id": "alg-1",
+      "old_visible": [
+        "fail",
+        "AssertionError: 0 != 1"
+      ],
+      "reference_all": [
+        "pass",
+        "all checks passed"
+      ],
+      "hidden": 8
+    },
+    {
+      "id": "alg-2",
+      "old_visible": [
+        "fail",
+        "AssertionError: 1 != 5"
+      ],
+      "reference_all": [
+        "pass",
+        "all checks passed"
+      ],
+      "hidden": 8
+    },
+    {
+      "id": "alg-3",
+      "old_visible": [
+        "fail",
+        "AssertionError: 4 != 2"
+      ],
+      "reference_all": [
+        "pass",
+        "all checks passed"
+      ],
+      "hidden": 8
+    },
+    {
+      "id": "alg-4",
+      "old_visible": [
+        "fail",
+        "AssertionError: Lists differ: [1000, 1, 10, 100] != [1, 10, 100, 1000]\n\nFirst differing element 0:\n1000\n1\n\n- [1000, 1, 10, 100]\n+ [1, 10, 100, 1000]"
+      ],
+      "reference_all": [
+        "pass",
+        "all checks passed"
+      ],
+      "hidden": 8
+    },
+    {
+      "id": "django-4ead705c",
+      "old_visible": [
+        "fail",
+        "AssertionError: '' != '(1, 2, 3)'\n+ (1, 2, 3)"
+      ],
+      "reference_all": [
+        "pass",
+        "all checks passed"
+      ],
+      "hidden": 6
+    },
+    {
+      "id": "django-670e8ab7",
+      "old_visible": [
+        "fail",
+        "AssertionError: '\\\\ : backslashes, too' != '\\\\\\\\ : backslashes, too'\n- \\ : backslashes, too\n+ \\\\ : backslashes, too\n?  +\n"
+      ],
+      "reference_all": [
+        "pass",
+        "all checks passed"
+      ],
+      "hidden": 6
+    },
+    {
+      "id": "django-e1d673c3",
+      "old_visible": [
+        "fail",
+        "IndexError: string index out of range"
+      ],
+      "reference_all": [
+        "pass",
+        "all checks passed"
+      ],
+      "hidden": 6
+    },
+    {
+      "id": "util-1",
+      "old_visible": [
+        "fail",
+        "AssertionError: 1 != 3"
+      ],
+      "reference_all": [
+        "pass",
+        "all checks passed"
+      ],
+      "hidden": 8
+    },
+    {
+      "id": "util-2",
+      "old_visible": [
+        "fail",
+        "IndexError: string index out of range"
+      ],
+      "reference_all": [
+        "pass",
+        "all checks passed"
+      ],
+      "hidden": 6
+    },
+    {
+      "id": "util-3",
+      "old_visible": [
+        "fail",
+        "AssertionError: True != False"
+      ],
+      "reference_all": [
+        "pass",
+        "all checks passed"
+      ],
+      "hidden": 8
+    }
+  ]
+}

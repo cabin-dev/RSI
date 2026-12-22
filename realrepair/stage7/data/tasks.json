@@ -1,0 +1,98 @@
+[
+  {
+    "id": "beets7",
+    "repo": "beetbox/beets",
+    "path": "beets/dbcore/types.py",
+    "name": "parse",
+    "fixed_commit": "7cfc39ea27c0c9c1bc357bf32a446920957bc402",
+    "buggy_commit": "af65c6d70715e5b828f8a380bd8f52c416a9b087",
+    "buggy": "def parse(string, delimiter=','):\n    try:\n        return string.split(delimiter)\n    except:\n        return []",
+    "fixed": "def parse(string, delimiter=','):\n    if not string:\n        return []\n    return string.split(delimiter)",
+    "license_path": "LICENSE",
+    "prompt": "Parse a delimited string into a list, preserving fields and using the given delimiter. Empty input has no fields.",
+    "deps": "none",
+    "visible_code": "self.assertEqual(parse(''), [])",
+    "hidden_code": [
+      "self.assertEqual(parse('one'), ['one'])",
+      "self.assertEqual(parse('a,b'), ['a','b'])",
+      "self.assertEqual(parse('a,,b,'), ['a','','b',''])",
+      "self.assertEqual(parse('a; b', '; '), ['a','b'])",
+      "self.assertEqual(parse(' '), [' '])",
+      "self.assertEqual(parse('', ':'), [])",
+      "self.assertEqual(parse(','), ['',''])",
+      "self.assertEqual(parse('红|蓝', '|'), ['红','蓝'])"
+    ]
+  },
+  {
+    "id": "nanobot7",
+    "repo": "HKUDS/nanobot",
+    "path": "nanobot/channels/discord.py",
+    "name": "_split_message",
+    "fixed_commit": "4cbd8572504320f9ef54948db9d5fbbca7130e68",
+    "buggy_commit": "4c75e1673fb546a9da3e3730a91fb6fe0165e70b",
+    "buggy": "def _split_message(content: str, max_len: int = 2000) -> list[str]:\n    \"\"\"Split content into chunks within max_len, preferring line breaks.\"\"\"\n    if len(content) <= max_len:\n        return [content]\n    chunks: list[str] = []\n    while content:\n        if len(content) <= max_len:\n            chunks.append(content)\n            break\n        cut = content[:max_len]\n        pos = cut.rfind('\\n')\n        if pos == -1:\n            pos = cut.rfind(' ')\n        if pos == -1:\n            pos = max_len\n        chunks.append(content[:pos])\n        content = content[pos:].lstrip()\n    return chunks",
+    "fixed": "def _split_message(content: str, max_len: int = 2000) -> list[str]:\n    \"\"\"Split content into chunks within max_len, preferring line breaks.\"\"\"\n    if not content:\n        return []\n    if len(content) <= max_len:\n        return [content]\n    chunks: list[str] = []\n    while content:\n        if len(content) <= max_len:\n            chunks.append(content)\n            break\n        cut = content[:max_len]\n        pos = cut.rfind('\\n')\n        if pos <= 0:\n            pos = cut.rfind(' ')\n        if pos <= 0:\n            pos = max_len\n        chunks.append(content[:pos])\n        content = content[pos:].lstrip()\n    return chunks",
+    "license_path": "LICENSE",
+    "prompt": "Split a message into chunks, respecting the limit and preferring line breaks then spaces. Do not emit empty chunks.",
+    "deps": "none",
+    "visible_code": "self.assertEqual(_split_message(''), [])",
+    "hidden_code": [
+      "self.assertEqual(_split_message('abc'), ['abc'])",
+      "self.assertEqual(_split_message('ab cd',3), ['ab','cd'])",
+      "self.assertEqual(_split_message(' abcd',3), [' ab','cd'])",
+      "self.assertEqual(_split_message('\\nABC',2), ['\\nA','BC'])",
+      "self.assertEqual(_split_message('abcdef',2), ['ab','cd','ef'])",
+      "self.assertEqual(_split_message('a\\nb cd',4), ['a','b cd'])",
+      "self.assertEqual(_split_message('ab',2), ['ab'])",
+      "self.assertEqual(_split_message('',5), [])"
+    ]
+  },
+  {
+    "id": "pygments7",
+    "repo": "pygments/pygments",
+    "path": "pygments/lexers/text.py",
+    "name": "analyse_text",
+    "fixed_commit": "8d4e38a8a803872a1ab7f60465814305b826178f",
+    "buggy_commit": "5ee4d094e7588183542b8d2fe99ffe3688eb5757",
+    "buggy": "def analyse_text(text):\n    if text[0] != '.':\n        return False\n    if text[:3] == '.\\\\\"':\n        return True\n    if text[:4] == '.TH ':\n        return True\n    if text[1:3].isalnum() and text[3].isspace():\n        return 0.9",
+    "fixed": "def analyse_text(text):\n    if text[:1] != '.':\n        return False\n    if text[:3] == '.\\\\\"':\n        return True\n    if text[:4] == '.TH ':\n        return True\n    if text[1:3].isalnum() and text[3].isspace():\n        return 0.9",
+    "license_path": "LICENSE",
+    "prompt": "Recognize groff input. Reject text not starting with a dot, preserving existing confidence scores for macros.",
+    "deps": "none",
+    "visible_code": "self.assertEqual(analyse_text(''), False)",
+    "hidden_code": [
+      "self.assertEqual(analyse_text('text'), False)",
+      "self.assertEqual(analyse_text('.TH name'), True)",
+      "self.assertEqual(analyse_text('.ab x'), 0.9)",
+      "self.assertEqual(analyse_text('.12 x'), 0.9)",
+      "self.assertEqual(analyse_text('.abx'), None)",
+      "self.assertEqual(analyse_text('.'), None)",
+      "self.assertEqual(analyse_text('  .TH'), False)",
+      "self.assertEqual(analyse_text('.!w x'), None)"
+    ]
+  },
+  {
+    "id": "boltons7",
+    "repo": "mahmoud/boltons",
+    "path": "boltons/strutils.py",
+    "name": "bytes2human",
+    "fixed_commit": "766b5547392fe8d54c1e000098499dc556bb5cb7",
+    "buggy_commit": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+    "buggy": "def bytes2human(nbytes, ndigits=0):\n    _SIZE_BOUNDS = [(1024 ** i, sym) for i, sym in enumerate('BKMGTPEZY')]\n    _SIZE_RANGES = list(zip(_SIZE_BOUNDS, _SIZE_BOUNDS[1:]))\n    abs_bytes = abs(nbytes)\n    for (size, symbol), (next_size, next_symbol) in _SIZE_RANGES:\n        if abs_bytes <= next_size:\n            break\n    hnbytes = float(nbytes) / size\n    return f'{hnbytes:.{ndigits}f}{symbol}'",
+    "fixed": "def bytes2human(nbytes, ndigits=0):\n    _SIZE_BOUNDS = [(1024 ** i, sym) for i, sym in enumerate('BKMGTPEZY')]\n    _SIZE_RANGES = list(zip(_SIZE_BOUNDS, _SIZE_BOUNDS[1:]))\n    abs_bytes = abs(nbytes)\n    for (size, symbol), (next_size, next_symbol) in _SIZE_RANGES:\n        if abs_bytes < next_size:\n            break\n    hnbytes = float(nbytes) / size\n    return f'{hnbytes:.{ndigits}f}{symbol}'",
+    "license_path": "LICENSE",
+    "prompt": "Format byte counts using powers of 1024 and the requested number of fractional digits, including exact unit boundaries.",
+    "deps": "none",
+    "visible_code": "self.assertEqual(bytes2human(1024), '1K')",
+    "hidden_code": [
+      "self.assertEqual(bytes2human(0), '0B')",
+      "self.assertEqual(bytes2human(128), '128B')",
+      "self.assertEqual(bytes2human(1023), '1023B')",
+      "self.assertEqual(bytes2human(1025), '1K')",
+      "self.assertEqual(bytes2human(1048576), '1M')",
+      "self.assertEqual(bytes2human(1073741824), '1G')",
+      "self.assertEqual(bytes2human(-1024), '-1K')",
+      "self.assertEqual(bytes2human(1024,2), '1.00K')"
+    ]
+  }
+]

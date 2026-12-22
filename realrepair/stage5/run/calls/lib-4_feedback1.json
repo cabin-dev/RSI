@@ -1,0 +1,13 @@
+{
+  "id": "lib-4",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Escape Rich markup tags, including event-handler tags, while retaining literal bracketed text and the established treatment of existing backslashes.\nAvailable globals: re\nOriginal Python code:\ndef escape(markup: str, _escape = re.compile(r\"(\\\\*)(\\[[a-z#\\/].*?\\])\").sub) -> str:\n    def escape_backslashes(match) -> str:\n        backslashes, text = match.groups()\n        return f\"{backslashes}{backslashes}\\\\{text}\"\n\n    markup = _escape(escape_backslashes, markup)\n    return markup\nRegression test: self.assertEqual(escape('[@foo]'), r'\\[@foo]')\nActual failure on original: AssertionError: '[@foo]' != '\\\\[@foo]'\n- [@foo]\n+ \\[@foo]\n? +\n\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not markup:\n    return markup\n```\n\n",
+  "limit": 340,
+  "seconds": 3.912,
+  "timing": [
+    "0.03.580.267 I common_perf_print: prompt eval time =    1997.03 ms /   256 tokens (    7.80 ms per token,   128.19 tokens per second)",
+    "0.03.580.270 I common_perf_print:        eval time =     285.99 ms /     8 runs   (   35.75 ms per token,    27.97 tokens per second)"
+  ]
+}

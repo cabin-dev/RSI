@@ -1,0 +1,13 @@
+{
+  "id": "list6-1",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Split the iterable into nonempty groups before elements satisfying pred. Respect maxsplit and return no groups for an empty iterable.\nAvailable globals: none\nOriginal Python code:\ndef split_before(iterable, pred, maxsplit=-1):\n    if maxsplit == 0:\n        yield list(iterable)\n        return\n\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf\nRegression test: self.assertEqual(list(split_before([], bool, 0)), [])\nActual failure on original: AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef split_before(iterable, pred, maxsplit=-1):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    if maxsplit == 0:\n        yield list(iterable)\n        return\n\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf\n```\n\n",
+  "limit": 340,
+  "seconds": 5.915,
+  "timing": [
+    "0.05.646.317 I common_perf_print: prompt eval time =    1630.27 ms /   267 tokens (    6.11 ms per token,   163.78 tokens per second)",
+    "0.05.646.320 I common_perf_print:        eval time =    2868.93 ms /    89 runs   (   32.24 ms per token,    31.02 tokens per second)"
+  ]
+}

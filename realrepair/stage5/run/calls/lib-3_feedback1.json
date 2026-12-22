@@ -1,0 +1,13 @@
+{
+  "id": "lib-3",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Format file sizes with the appropriate SI prefix for decimal units or IEC prefix for binary units, keeping the established precision, spelling and singular form.\nAvailable globals: none\nOriginal Python code:\ndef do_filesizeformat(value, binary=False):\n    bytes = float(value)\n    base = binary and 1024 or 1000\n    prefixes = [\n        (binary and 'KiB' or 'kB'),\n        (binary and 'MiB' or 'MB'),\n        (binary and 'GiB' or 'GB'),\n        (binary and 'TiB' or 'TB'),\n        (binary and 'PiB' or 'PB'),\n        (binary and 'EiB' or 'EB'),\n        (binary and 'ZiB' or 'ZB'),\n        (binary and 'YiB' or 'YB')\n    ]\n    if bytes == 1:\n        return '1 Byte'\n    elif bytes < base:\n        return '%d Bytes' % bytes\n    else:\n        for i, prefix in enumerate(prefixes):\n            unit = base ** (i + 1)\n            if bytes <= unit:\n                return '%.1f %s' % ((bytes / unit), prefix)\n        return '%.1f %s' % ((bytes / unit), prefix)\nRegression test: self.assertEqual(do_filesizeformat(3000), '3.0 kB')\nActual failure on original: AssertionError: '0.0 MB' != '3.0 kB'\n- 0.0 MB\n+ 3.0 kB\n\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if value == 0:\n    return '0 Bytes'\n```\n\n",
+  "limit": 340,
+  "seconds": 4.821,
+  "timing": [
+    "0.04.534.442 I common_perf_print: prompt eval time =    2956.74 ms /   423 tokens (    6.99 ms per token,   143.06 tokens per second)",
+    "0.04.534.444 I common_perf_print:        eval time =     387.64 ms /    12 runs   (   32.30 ms per token,    30.96 tokens per second)"
+  ]
+}

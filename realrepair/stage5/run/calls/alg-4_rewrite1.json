@@ -1,0 +1,13 @@
+{
+  "id": "alg-4",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Sort a nonempty list of nonnegative integers into ascending order, including numbers at decimal boundaries.\nAvailable globals: none\nOriginal Python code:\ndef radix_sort(list_of_ints):\n    RADIX = 10\n    placement = 1\n    max_digit = max(list_of_ints)\n    while placement < max_digit:\n        buckets = [list() for _ in range(RADIX)]\n        for i in list_of_ints:\n            tmp = int((i / placement) % RADIX)\n            buckets[tmp].append(i)\n        a = 0\n        for b in range(RADIX):\n            for i in buckets[b]:\n                list_of_ints[a] = i\n                a += 1\n        placement *= RADIX\n    return list_of_ints\nRegression test: self.assertEqual(radix_sort([1, 100, 10, 1000]), [1, 10, 100, 1000])\nActual failure on original: AssertionError: Lists differ: [1000, 1, 10, 100] != [1, 10, 100, 1000]\n\nFirst differing element 0:\n1000\n1\n\n- [1000, 1, 10, 100]\n+ [1, 10, 100, 1000]\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef radix_sort(list_of_ints):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    RADIX = 10\n    placement = 1\n    max_digit = max(list_of_ints)\n    while placement < max_digit:\n        buckets = [list() for _ in range(RADIX)]\n        for i in list_of_ints:\n            tmp = int((i / placement) % RADIX)\n            buckets[tmp].append(i)\n        list_of_ints = [item for sublist in buckets for item in sublist]\n        placement *= RADIX\n    return list_of_ints\n```\n\n",
+  "limit": 340,
+  "seconds": 8.717,
+  "timing": [
+    "0.08.402.374 I common_perf_print: prompt eval time =    3040.12 ms /   380 tokens (    8.00 ms per token,   125.00 tokens per second)",
+    "0.08.402.377 I common_perf_print:        eval time =    3575.68 ms /   104 runs   (   34.38 ms per token,    29.09 tokens per second)"
+  ]
+}

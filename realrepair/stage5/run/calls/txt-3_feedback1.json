@@ -1,0 +1,13 @@
+{
+  "id": "txt-3",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Convert camelCase and PascalCase names to lowercase snake_case. Respect word boundaries between an acronym and a following capitalized word. Keep existing underscores and separate a numeric suffix after a lowercase word.\nAvailable globals: re\nOriginal Python code:\ndef to_snake(camel: str) -> str:\n    snake = re.sub(r'([a-zA-Z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    snake = re.sub(r'([a-z0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()\nRegression test: self.assertEqual(to_snake(\"CAMELToSnake\"), \"camel_to_snake\")\nActual failure on original: AssertionError: 'camelto_snake' != 'camel_to_snake'\n- camelto_snake\n+ camel_to_snake\n?      +\n\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not camel:\n    return camel\n```\n\n",
+  "limit": 340,
+  "seconds": 4.442,
+  "timing": [
+    "0.04.147.839 I common_perf_print: prompt eval time =    2503.69 ms /   292 tokens (    8.57 ms per token,   116.63 tokens per second)",
+    "0.04.147.841 I common_perf_print:        eval time =     278.82 ms /     8 runs   (   34.85 ms per token,    28.69 tokens per second)"
+  ]
+}

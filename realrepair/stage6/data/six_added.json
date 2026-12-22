@@ -1,0 +1,60 @@
+[
+  {
+    "repo": "Suor/funcy",
+    "path": "funcy/strings.py",
+    "name": "cut_suffix",
+    "fixed_commit": "e61bbc38c3fce0187546ea7b0e8199ee0213a3c0",
+    "buggy_commit": "d2b98600021ef2d6760ca7db84b266decb4f2e3b",
+    "buggy": "def cut_suffix(s, suffix):\n    \"\"\"Cuts suffix from given string if it's present.\"\"\"\n    return s[:-len(suffix)] if s.endswith(suffix) else s",
+    "fixed": "def cut_suffix(s, suffix):\n    \"\"\"Cuts suffix from given string if it's present.\"\"\"\n    return s[:-len(suffix)] if suffix and s.endswith(suffix) else s",
+    "license_path": "LICENSE",
+    "id": "lib6-2",
+    "prompt": "Remove a matching suffix from the end of a string. Leave the input intact when no characters are to be removed.",
+    "visible_code": "self.assertEqual(cut_suffix('alpha', ''), 'alpha')",
+    "hidden_code": [
+      "self.assertEqual(cut_suffix('abc', 'bc'), 'a')",
+      "self.assertEqual(cut_suffix('hello', 'x'), 'hello')",
+      "self.assertEqual(cut_suffix('a', ''), 'a')",
+      "self.assertEqual(cut_suffix('  ', ''), '  ')",
+      "self.assertEqual(cut_suffix('xyxy','xy'), 'xy')",
+      "self.assertEqual(cut_suffix('', ''), '')",
+      "self.assertEqual(cut_suffix('same', 'same'), '')",
+      "self.assertEqual(cut_suffix('abc','abcde'), 'abc')",
+      "self.assertEqual(cut_suffix('你好',''), '你好')"
+    ],
+    "deps": "none",
+    "license_file": "six_added-lib6-2.txt",
+    "extraction": "Extracted verbatim including docstring.",
+    "test_source": "Study-designed direct assertions based on the reported empty suffix case in funcy #168, including ordinary suffix matches and non-matches.",
+    "source_url": "https://github.com/Suor/funcy/commit/e61bbc38c3fce0187546ea7b0e8199ee0213a3c0"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "path": "more_itertools/more.py",
+    "name": "split_before",
+    "fixed_commit": "ce676d24136e6efa932df8a4f3bf4801b89e1dd0",
+    "buggy_commit": "d92f081a089714e0aa92434c797fdd1a06da1290",
+    "buggy": "def split_before(iterable, pred, maxsplit=-1):\n    if maxsplit == 0:\n        yield list(iterable)\n        return\n\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf",
+    "fixed": "def split_before(iterable, pred, maxsplit=-1):\n    if maxsplit == 0:\n        buf = list(iterable)\n        if buf:\n            yield buf\n        return\n\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf",
+    "license_path": "LICENSE",
+    "id": "list6-1",
+    "prompt": "Split the iterable into nonempty groups before elements satisfying pred. Respect maxsplit and return no groups for an empty iterable.",
+    "visible_code": "self.assertEqual(list(split_before([], bool, 0)), [])",
+    "hidden_code": [
+      "self.assertEqual(list(split_before([1, 0, 1], bool, 0)), [[1, 0, 1]])",
+      "self.assertEqual(list(split_before([1, 0, 1], bool)), [[1, 0], [1]])",
+      "self.assertEqual(list(split_before('', bool, 0)), [])",
+      "self.assertEqual(list(split_before((), bool, 0)), [])",
+      "self.assertEqual(list(split_before([], bool)), [])",
+      "self.assertEqual(list(split_before([1], bool, 0)), [[1]])",
+      "self.assertEqual(list(split_before([0, 1, 0, 1], bool, 1)), [[0], [1, 0, 1]])",
+      "self.assertEqual(list(split_before('abc', bool, 0)), [['a', 'b', 'c']])",
+      "self.assertEqual(list(split_before([0, 1, 2], bool)), [[0], [1], [2]])"
+    ],
+    "deps": "none",
+    "license_file": "six_added-list6-1.txt",
+    "extraction": "Both docstrings omitted. Unchanged generator behavior. The literal contract extractor sees an unknown first argument for the list wrapper and conservatively skips semantic retrieval.",
+    "test_source": "Visible regression from the maxsplit case in tests/test_more.py adapted to integer inputs. Additional controls and variants materialize the generator with list. Only one of the related functions at this commit is included.",
+    "source_url": "https://github.com/more-itertools/more-itertools/commit/ce676d24136e6efa932df8a4f3bf4801b89e1dd0"
+  }
+]

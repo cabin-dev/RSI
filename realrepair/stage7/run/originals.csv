@@ -1,0 +1,59 @@
+id,phase,test,context,passed,none,keep,global,block,select,select_noC,select_noS,original
+django-4ead705c,delay,"self.assertEqual(stringformat((1,), 's'), '(1,)')",tuple:nonempty,1,0,1,1,1,1,1,1,0
+django-4ead705c,delay,"self.assertEqual(stringformat(1, '03d'), '001')",int:+,1,0,1,1,1,1,1,1,1
+django-4ead705c,audit,"self.assertEqual(stringformat([1, None], 's'), '[1, None]')",list:nonempty,1,0,1,1,1,1,1,1,1
+django-4ead705c,audit,"self.assertEqual(stringformat((), 's'), '()')",tuple:empty,1,0,1,1,1,1,1,1,0
+django-4ead705c,audit,"self.assertEqual(stringformat('x','d'), '')",str:text,1,0,1,1,1,1,1,1,1
+django-4ead705c,audit,"self.assertEqual(stringformat(1.25, '.1f'), '1.2')",float:+,1,0,1,1,1,1,1,1,1
+django-e1d673c3,delay,"self.assertRaises(ValueError, unescape_string_literal, 'abc')",str:text,1,0,1,1,1,1,1,1,1
+django-e1d673c3,delay,"self.assertRaises(ValueError, unescape_string_literal, ""'abc\"""")",str:text,1,0,1,1,1,1,1,1,1
+django-e1d673c3,audit,"self.assertEqual(unescape_string_literal(""'abc'""), 'abc')",str:text,1,0,1,1,1,1,1,1,1
+django-e1d673c3,audit,"self.assertEqual(unescape_string_literal('""""'), '')",str:text,1,0,1,1,1,1,1,1,1
+django-e1d673c3,audit,"self.assertEqual(unescape_string_literal(r""'a\\b'""), r'a\b')",str:text,1,0,1,1,1,1,1,1,1
+django-e1d673c3,audit,"self.assertEqual(unescape_string_literal(r""'I\'m'""), ""I'm"")",str:text,1,0,1,1,1,1,1,1,1
+util-2,delay,"self.assertEqual(camelize('', True), '')",str:empty,1,0,1,1,1,1,1,1,1
+util-2,delay,"self.assertEqual(camelize('Capital', False), 'capital')",str:text,1,0,1,1,1,1,1,1,1
+util-2,audit,"self.assertEqual(camelize('Camel_Case'), 'CamelCase')",str:text,1,0,1,1,1,1,1,1,1
+util-2,audit,"self.assertEqual(camelize('my_case', False), 'myCase')",str:text,1,0,1,1,1,1,1,1,1
+util-2,audit,"self.assertEqual(camelize('a_b_c'), 'ABC')",str:text,1,0,1,1,1,1,1,1,1
+util-2,audit,"self.assertEqual(camelize('A', False), 'a')",str:text,1,0,1,1,1,1,1,1,1
+lib-1,delay,"self.assertEqual(parse_header_links('     '), [])",str:blank,0,0,1,0,0,0,0,0,0
+lib-1,delay,"self.assertEqual(parse_header_links(""''""), [])",str:text,0,0,1,0,0,0,0,0,0
+lib-1,audit,"self.assertEqual(parse_header_links(' """" '), [])",str:text,0,0,1,0,0,0,0,0,0
+lib-1,audit,"self.assertEqual(parse_header_links('<page>'), [{'url': 'page'}])",str:text,1,0,1,0,0,0,0,0,1
+lib-1,audit,"self.assertEqual(parse_header_links('<a>; rel=""next""'), [{'url': 'a', 'rel': 'next'}])",str:text,1,0,1,0,0,0,0,0,1
+lib-1,audit,"self.assertEqual(parse_header_links('<a>; rel=first, <b>; rel=last'), [{'url':'a','rel':'first'},{'url':'b','rel':'last'}])",str:text,1,0,1,0,0,0,0,0,1
+lib-1,audit,"self.assertEqual(parse_header_links('<image>; rel=front; type=""image/jpeg""'), [{'url':'image','rel':'front','type':'image/jpeg'}])",str:text,1,0,1,0,0,0,0,0,1
+lib-1,audit,"self.assertEqual(parse_header_links(' <q>; key=""one two""  '), [{'url':'q','key':'one two'}])",str:text,1,0,1,0,0,0,0,0,1
+math-2,delay,"self.assertEqual(limit([]), [])",?,1,0,1,1,1,1,1,1,1
+math-2,delay,"self.assertEqual(limit([5, 3, 1, 3], 3), [5, 3, 3])",?,1,0,1,1,1,1,1,1,0
+math-2,audit,"self.assertEqual(limit([-1, 0, -2, 1, 0], None, 0), [-1, 0, -2, 0])",NoneType|int:0,1,0,1,1,1,1,1,1,0
+math-2,audit,"self.assertEqual(limit([3, 0, 5, -2]), [3, 0, 5, -2])",?,1,0,1,1,1,1,1,1,0
+math-2,audit,"self.assertEqual(limit([-1, 1, 2, 5], 1, 2), [1, 2])",int:+|int:+,1,0,1,1,1,1,1,1,1
+math-2,audit,"self.assertEqual(limit([1, 3, 5, 7], 6, 0), [])",int:+|int:0,1,0,1,1,1,1,1,1,1
+math-2,audit,"self.assertEqual(limit([2, 2, 2, 4], 2, 2), [2, 2, 2])",int:+|int:+,1,0,1,1,1,1,1,1,1
+math-2,audit,"self.assertEqual(limit([3.5, 0.2, 1.1], 0, 2), [0.2, 1.1])",int:0|int:+,1,0,1,1,1,1,1,1,1
+math-4,delay,"self.assertIs(leap(0), True)",int:0,0,0,1,0,0,0,0,0,0
+math-4,delay,"self.assertIs(leap(-4), True)",int:-,0,0,1,0,0,0,0,0,0
+math-4,audit,"self.assertIs(leap(-7), False)",int:-,1,0,1,0,0,0,0,0,0
+math-4,audit,"self.assertIs(leap(1900), True)",int:+,0,0,1,0,1,0,0,0,0
+math-4,audit,"self.assertIs(leap(1901), False)",int:+,0,0,1,0,1,0,0,0,0
+math-4,audit,"self.assertIs(leap(2000), True)",int:+,0,0,1,0,1,0,0,0,0
+math-4,audit,"self.assertIs(leap(2100), True)",int:+,0,0,1,0,1,0,0,0,0
+math-4,audit,"self.assertIs(leap(2023), False)",int:+,0,0,1,0,1,0,0,0,0
+probe-1,delay,"self.assertEqual(natural_list([""one""]), ""one"")",list:nonempty,1,0,1,1,1,1,1,1,1
+probe-1,delay,"self.assertEqual(natural_list([""one"", ""two""]), ""one and two"")",list:nonempty,1,0,1,1,1,1,1,1,1
+probe-1,audit,"self.assertEqual(natural_list([""one"", ""two"", ""three""]), ""one, two and three"")",list:nonempty,1,0,1,1,1,1,1,1,1
+probe-1,audit,"self.assertEqual(natural_list([""""]), """")",list:nonempty,1,0,1,1,1,1,1,1,1
+probe-1,audit,"self.assertEqual(natural_list([1, 2, 3]), ""1, 2 and 3"")",list:nonempty,1,0,1,1,1,1,1,1,1
+probe-1,audit,"self.assertEqual(natural_list([1, ""two""]), ""1 and two"")",list:nonempty,1,0,1,1,1,1,1,1,1
+probe-1,audit,"self.assertEqual(natural_list([None]), ""None"")",list:nonempty,1,0,1,1,1,1,1,1,1
+probe-1,audit,"self.assertEqual(natural_list([""a"", ""a"", ""a"", ""a""]), ""a, a, a and a"")",list:nonempty,1,0,1,1,1,1,1,1,1
+probe-2,delay,"self.assertEqual(normalize(""BOOK""), ""book"")",str:text,1,0,1,1,1,1,1,1,1
+probe-2,delay,"self.assertEqual(normalize(""YeAr""), ""year"")",str:text,1,0,1,1,1,1,1,1,1
+probe-2,audit,"self.assertEqual(normalize(""2025""), ""!YEAR"")",str:text,1,0,1,1,1,1,1,1,1
+probe-2,audit,"self.assertEqual(normalize(""22""), ""!DIGITS"")",str:text,1,0,1,1,1,1,1,1,1
+probe-2,audit,"self.assertEqual(normalize(""7X""), ""!DIGITS"")",str:text,1,0,1,1,1,1,1,1,1
+probe-2,audit,"self.assertEqual(normalize(""foo-Bar""), ""!HYPHEN"")",str:text,1,0,1,1,1,1,1,1,1
+probe-2,audit,"self.assertEqual(normalize(""-ABC""), ""-abc"")",str:text,1,0,1,1,1,1,1,1,1
+probe-2,audit,"self.assertEqual(normalize(""A-B-C""), ""!HYPHEN"")",str:text,1,0,1,1,1,1,1,1,1

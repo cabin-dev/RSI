@@ -1,0 +1,46 @@
+[
+  {
+    "id": "beets7",
+    "name": "parse",
+    "prompt": "Parse a delimited string into a list, preserving fields and using the given delimiter. Empty input has no fields.",
+    "deps": "none",
+    "buggy": "def parse(string, delimiter=','):\n    try:\n        return string.split(delimiter)\n    except:\n        return []",
+    "visible_code": "self.assertEqual(parse(''), [])",
+    "test": "def test_one(self):\n    self.assertEqual(parse(''), [])",
+    "repo": "beetbox/beets",
+    "delay": []
+  },
+  {
+    "id": "nanobot7",
+    "name": "_split_message",
+    "prompt": "Split a message into chunks, respecting the limit and preferring line breaks then spaces. Do not emit empty chunks.",
+    "deps": "none",
+    "buggy": "def _split_message(content: str, max_len: int = 2000) -> list[str]:\n    \"\"\"Split content into chunks within max_len, preferring line breaks.\"\"\"\n    if len(content) <= max_len:\n        return [content]\n    chunks: list[str] = []\n    while content:\n        if len(content) <= max_len:\n            chunks.append(content)\n            break\n        cut = content[:max_len]\n        pos = cut.rfind('\\n')\n        if pos == -1:\n            pos = cut.rfind(' ')\n        if pos == -1:\n            pos = max_len\n        chunks.append(content[:pos])\n        content = content[pos:].lstrip()\n    return chunks",
+    "visible_code": "self.assertEqual(_split_message(''), [])",
+    "test": "def test_one(self):\n    self.assertEqual(_split_message(''), [])",
+    "repo": "HKUDS/nanobot",
+    "delay": []
+  },
+  {
+    "id": "pygments7",
+    "name": "analyse_text",
+    "prompt": "Recognize groff input. Reject text not starting with a dot, preserving existing confidence scores for macros.",
+    "deps": "none",
+    "buggy": "def analyse_text(text):\n    if text[0] != '.':\n        return False\n    if text[:3] == '.\\\\\"':\n        return True\n    if text[:4] == '.TH ':\n        return True\n    if text[1:3].isalnum() and text[3].isspace():\n        return 0.9",
+    "visible_code": "self.assertEqual(analyse_text(''), False)",
+    "test": "def test_one(self):\n    self.assertEqual(analyse_text(''), False)",
+    "repo": "pygments/pygments",
+    "delay": []
+  },
+  {
+    "id": "boltons7",
+    "name": "bytes2human",
+    "prompt": "Format byte counts using powers of 1024 and the requested number of fractional digits, including exact unit boundaries.",
+    "deps": "none",
+    "buggy": "def bytes2human(nbytes, ndigits=0):\n    _SIZE_BOUNDS = [(1024 ** i, sym) for i, sym in enumerate('BKMGTPEZY')]\n    _SIZE_RANGES = list(zip(_SIZE_BOUNDS, _SIZE_BOUNDS[1:]))\n    abs_bytes = abs(nbytes)\n    for (size, symbol), (next_size, next_symbol) in _SIZE_RANGES:\n        if abs_bytes <= next_size:\n            break\n    hnbytes = float(nbytes) / size\n    return f'{hnbytes:.{ndigits}f}{symbol}'",
+    "visible_code": "self.assertEqual(bytes2human(1024), '1K')",
+    "test": "def test_one(self):\n    self.assertEqual(bytes2human(1024), '1K')",
+    "repo": "mahmoud/boltons",
+    "delay": []
+  }
+]

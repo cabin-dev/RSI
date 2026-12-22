@@ -1,0 +1,228 @@
+{
+  "lib6-1": {
+    "original": [
+      "fail",
+      "AssertionError: False != True"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not text.startswith(('http://', 'https://', 'file://')):\n    return False"
+          ],
+          "origin": "insert"
+        },
+        "code": "def is_url(text: str) -> bool:\n    if not text.startswith(('http://', 'https://', 'file://')):\n        return False\n    return text.partition('://')[0] in {'file', 'http', 'https'}",
+        "verdict": [
+          "fail",
+          "AssertionError: False != True"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "whole_body",
+          "path": [],
+          "start": 0,
+          "remove": [
+            "return text.partition('://')[0] in {'file', 'http', 'https'}"
+          ],
+          "add": [
+            "return text.lower().partition('://')[0] in {'file', 'http', 'https'}"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def is_url(text: str) -> bool:\n    return text.lower().partition('://')[0] in {'file', 'http', 'https'}",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      }
+    },
+    "cache": "stage6"
+  },
+  "lib6-2": {
+    "original": [
+      "fail",
+      "AssertionError: '' != 'alpha'\n+ alpha"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not suffix:\n    return s"
+          ],
+          "origin": "insert"
+        },
+        "code": "def cut_suffix(s, suffix):\n    if not suffix:\n        return s\n    \"Cuts suffix from given string if it's present.\"\n    return s[:-len(suffix)] if s.endswith(suffix) else s",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    \"\"\"Cuts suffix from given string if it's present.\"\"\"\n    return s[:-len(suffix)] if s.endswith(suffix) else s",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage6"
+  },
+  "list6-1": {
+    "original": [
+      "fail",
+      "AssertionError: Lists differ: [[]] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n[]\n\n- [[]]\n+ []"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not iterable:\n    return []"
+          ],
+          "origin": "insert"
+        },
+        "code": "def split_before(iterable, pred, maxsplit=-1):\n    if not iterable:\n        return []\n    if maxsplit == 0:\n        yield list(iterable)\n        return\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    if maxsplit == 0:\n        yield list(iterable)\n        return\n\n    buf = []\n    it = iter(iterable)\n    for item in it:\n        if pred(item) and buf:\n            yield buf\n            if maxsplit == 1:\n                yield [item, *it]\n                return\n            buf = []\n            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage6"
+  },
+  "num6-1": {
+    "original": [
+      "fail",
+      "AssertionError: '' != '0'\n+ 0"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not isinstance(number, int):\n    raise TypeError('number must be an integer')"
+          ],
+          "origin": "insert"
+        },
+        "code": "def dumps(number):\n    if not isinstance(number, int):\n        raise TypeError('number must be an integer')\n    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n    if number < 0:\n        return '-' + dumps(-number)\n    value = ''\n    while number != 0:\n        (number, index) = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n    return value",
+        "verdict": [
+          "fail",
+          "AssertionError: '' != '0'\n+ 0"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n\n    if number < 0:\n        return '-' + dumps(-number)\n\n    value = ''\n\n    while number != 0:\n        number, index = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n\n    return value",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage6"
+  },
+  "text6-1": {
+    "original": [
+      "fail",
+      "IndexError: string index out of range"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not symbol:\n    return ''"
+          ],
+          "origin": "insert"
+        },
+        "code": "def camelcase(symbol, pascalcase=True):\n    if not symbol:\n        return ''\n    camelized = ''.join([part[0].upper() + part[1:].lower() for part in symbol.split('_')])\n    if pascalcase:\n        return camelized\n    return camelized[0].lower() + camelized[1:]",
+        "verdict": [
+          "fail",
+          "IndexError: string index out of range"
+        ]
+      },
+      "rewrite": {
+        "rule": null,
+        "code": "    camelized = \"\".join(\n        [part[0].upper() + part[1:].lower() for part in symbol.split(\"_\")]\n    )\n    if pascalcase:\n        return camelized\n\n    return camelized[0].lower() + camelized[1:]",
+        "verdict": [
+          "rejected",
+          "identical AST"
+        ]
+      }
+    },
+    "cache": "stage6"
+  },
+  "text6-2": {
+    "original": [
+      "fail",
+      "IndexError: list index out of range"
+    ],
+    "arena": {
+      "insert": {
+        "rule": {
+          "kind": "insert",
+          "path": [],
+          "start": 0,
+          "remove": [],
+          "add": [
+            "if not name:\n    return ''"
+          ],
+          "origin": "insert"
+        },
+        "code": "def get_group(name: str) -> str:\n    if not name:\n        return ''\n    return re.split('[\\\\[\\\\]]', name)[1]",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      },
+      "rewrite": {
+        "rule": {
+          "kind": "whole_body",
+          "path": [],
+          "start": 0,
+          "remove": [
+            "return re.split('[\\\\[\\\\]]', name)[1]"
+          ],
+          "add": [
+            "return re.split('[\\\\[\\\\]]', name)[1] if len(re.split('[\\\\[\\\\]]', name)) > 1 else ''"
+          ],
+          "origin": "rewrite"
+        },
+        "code": "def get_group(name: str) -> str:\n    return re.split('[\\\\[\\\\]]', name)[1] if len(re.split('[\\\\[\\\\]]', name)) > 1 else ''",
+        "verdict": [
+          "pass",
+          "all checks passed"
+        ]
+      }
+    },
+    "cache": "stage6"
+  }
+}

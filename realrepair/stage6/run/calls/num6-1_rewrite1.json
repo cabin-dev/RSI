@@ -1,0 +1,13 @@
+{
+  "id": "num6-1",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Convert a signed integer into a lower-case base-36 string, using a minus sign for negatives. Reject non-integers with TypeError.\nAvailable globals: none\nOriginal Python code:\ndef dumps(number):\n    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n\n    if number < 0:\n        return '-' + dumps(-number)\n\n    value = ''\n\n    while number != 0:\n        number, index = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n\n    return value\nRegression test: self.assertEqual(dumps(0), '0')\nActual failure on original: AssertionError: '' != '0'\n+ 0\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef dumps(number):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    integer_types = (int,)\n    alphabet = '0123456789abcdefghijklmnopqrstuvwxyz'\n    if not isinstance(number, integer_types):\n        raise TypeError('number must be an integer')\n\n    if number < 0:\n        return '-' + dumps(-number)\n\n    value = ''\n\n    while number != 0:\n        number, index = divmod(number, len(alphabet))\n        value = alphabet[index] + value\n\n    return value\n```\n\n",
+  "limit": 340,
+  "seconds": 5.811,
+  "timing": [
+    "0.05.568.330 I common_perf_print: prompt eval time =    1433.92 ms /   237 tokens (    6.05 ms per token,   165.28 tokens per second)",
+    "0.05.568.332 I common_perf_print:        eval time =    2932.24 ms /    94 runs   (   31.19 ms per token,    32.06 tokens per second)"
+  ]
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "lib6-1",
+    "repo": "scrapy/w3lib",
+    "path": "w3lib/url.py",
+    "name": "is_url",
+    "fixed_commit": "26263b068816dccb62ba215761f75ca7dc60e153",
+    "buggy_commit": "b9d6f65c83f49358269d089a700c4e24cf578a36",
+    "buggy": "def is_url(text: str) -> bool:\n    return text.partition(\"://\")[0] in {\"file\", \"http\", \"https\"}",
+    "fixed": "def is_url(text: str) -> bool:\n    prefixes = (\"file://\", \"http://\", \"https://\")\n    # Only lowercase the first 8 characters (len(\"https://\")) when needed.\n    return text.startswith(prefixes) or text[:8].lower().startswith(prefixes)",
+    "deps": "none",
+    "license_file": "six_lib-w3lib.txt",
+    "prompt": "Determine whether text starts with an HTTP, HTTPS or file URL scheme and its delimiter. Treat scheme names case-insensitively.",
+    "test_source": "Direct checks adapted from tests/test_url.py, including new test_is_url_scheme_case_insensitive and test_is_url_requires_delimiter. Additional controls for invalid schemes and empty input.",
+    "visible_code": "self.assertEqual(is_url('HTTP://www.example.org'), True)",
+    "hidden_code": [
+      "self.assertEqual(is_url('http://example.org'), True)",
+      "self.assertEqual(is_url('foo://bar'), False)",
+      "self.assertEqual(is_url('Https://www.example.org'), True)",
+      "self.assertEqual(is_url('FILE:///some/path'), True)",
+      "self.assertEqual(is_url('http'), False)",
+      "self.assertEqual(is_url('https'), False)",
+      "self.assertEqual(is_url('file'), False)",
+      "self.assertEqual(is_url(''), False)",
+      "self.assertEqual(is_url('http:/'), False)",
+      "self.assertEqual(is_url('FOO://bar'), False)"
+    ],
+    "extraction": "Extracted complete top-level function without changes to code.",
+    "source_url": "https://github.com/scrapy/w3lib/blob/26263b068816dccb62ba215761f75ca7dc60e153/w3lib/url.py"
+  }
+]

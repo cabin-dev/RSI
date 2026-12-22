@@ -1,0 +1,13 @@
+{
+  "id": "lib-1",
+  "tag": "feedback1",
+  "prompt": "<|im_start|>system\nYou write Python patches. Output only the NEW lines to insert at the very start of the function body. No markdown explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Parse a Link header into a list of dictionaries with URL and parameters. A header with no content, including one containing only spaces or quotes, describes no links.\nAvailable globals: re\nOriginal Python code:\ndef parse_header_links(value):\n    links = []\n\n    replace_chars = ' \\'\"'\n\n    for val in re.split(', *<', value):\n        try:\n            url, params = val.split(';', 1)\n        except ValueError:\n            url, params = val, ''\n\n        link = {'url': url.strip('<> \\'\"')}\n\n        for param in params.split(';'):\n            try:\n                key, value = param.split('=')\n            except ValueError:\n                break\n\n            link[key.strip(replace_chars)] = value.strip(replace_chars)\n\n        links.append(link)\n\n    return links\nRegression test: self.assertEqual(parse_header_links(''), [])\nActual failure on original: AssertionError: Lists differ: [{'url': ''}] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n{'url': ''}\n\n- [{'url': ''}]\n+ []\nGenerate an early guard, argument normalization or special case to fix the failure for all similar inputs. All original statements will follow your insertion unchanged. Write only the inserted statements. Do not repeat the function definition or the rest of the body. No imports or hardcoded test answers.<|im_end|>\n<|im_start|>assistant\n```python\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "if not value:\n    return []\n```\n\n",
+  "limit": 340,
+  "seconds": 4.346,
+  "timing": [
+    "0.03.712.490 I common_perf_print: prompt eval time =    2030.80 ms /   316 tokens (    6.43 ms per token,   155.60 tokens per second)",
+    "0.03.712.493 I common_perf_print:        eval time =     262.81 ms /     7 runs   (   37.54 ms per token,    26.64 tokens per second)"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "lib-2",
+  "tag": "rewrite1",
+  "prompt": "<|im_start|>system\nYou repair Python functions. Return the corrected implementation only. No imports, tests or explanation.<|im_end|>\n<|im_start|>user\nRequired behavior: Summarize command help up to the first sentence end, preserving filenames and other words containing periods. Keep the existing length limit and ellipsis behavior.\nAvailable globals: none\nOriginal Python code:\ndef make_default_short_help(help, max_length=45):\n    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n\n    for word in words:\n        if '.' in word:\n            word = word.split('.', 1)[0] + '.'\n            done = True\n        new_length = result and 1 + len(word) or len(word)\n        if total_length + new_length > max_length:\n            result.append('...')\n            done = True\n        else:\n            if result:\n                result.append(' ')\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n\n    return ''.join(result)\nRegression test: self.assertEqual(make_default_short_help('Login and store the token in ~/.netrc.'), 'Login and store the token in ~/.netrc.')\nActual failure on original: AssertionError: 'Login and store the token in ~/.' != 'Login and store the token in ~/.netrc.'\n- Login and store the token in ~/.\n+ Login and store the toke\nFix the underlying bug for all inputs. Preserve working behavior and the exact signature. Change the faulty logic without hardcoding the test. Return the complete fixed function.<|im_end|>\n<|im_start|>assistant\n```python\ndef make_default_short_help(help, max_length=45):\n",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "raw": "    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n\n    for word in words:\n        if '.' in word:\n            word = word.split('.', 1)[0] + '.'\n            done = True\n        new_length = result and 1 + len(word) or len(word)\n        if total_length + new_length > max_length:\n            result.append('...')\n            done = True\n        else:\n            if result:\n                result.append(' ')\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n\n    return ''.join(result)\n```\n\n",
+  "limit": 340,
+  "seconds": 7.78,
+  "timing": [
+    "0.07.521.776 I common_perf_print: prompt eval time =    2126.27 ms /   338 tokens (    6.29 ms per token,   158.96 tokens per second)",
+    "0.07.521.778 I common_perf_print:        eval time =    4140.56 ms /   127 runs   (   32.60 ms per token,    30.67 tokens per second)"
+  ]
+}

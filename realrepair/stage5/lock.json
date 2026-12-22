@@ -1,0 +1,21 @@
+{
+  "data/hold5lib-click-license.txt": "8bc8ada4350c8e5ec8161d0038d2c3d0a66413f75029ae5a99e6c6ed8dc0d845",
+  "data/hold5lib-jinja-license.txt": "20f86bdfcc8f187bfde89333e9bbc05666e5da45d4e4f5b80322dcbab87e4187",
+  "data/hold5lib-requests-license.txt": "3a85b9ea0a96cc8c4a6138100f422166d622c85db495236703ef9a2b7ca79934",
+  "data/hold5lib-rich-license.txt": "848fa0c6244cc235ab583e4b738d22673207b11927cf2b29bab0d85a2dee043f",
+  "data/hold5lib.json": "02acc3489352248738a99e3197070173f3ca96cf624694211e3d12de65798857",
+  "data/hold5math-license-convertdate.txt": "f9d6b5633cad5e82031a81d51d6ba016248987074439e3607a0c1228d3a66c7d",
+  "data/hold5math-license-keon.txt": "f676cbf8e504df7f12c9628ab17dddf686671d785f2a9f403098f29fadde4a96",
+  "data/hold5math-license-numpy.txt": "a71740d1db015fd7e9d03304554231e47d5bd4712d7e9d43c14164219828db20",
+  "data/hold5math.json": "9d8c8b42dd729c5fe53639a572bfc8efe45eac21d5fe3994e9feed18dfcbfa1c",
+  "data/hold5text-pydantic.txt": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+  "data/hold5text-rich.txt": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+  "data/hold5text-sqlparse.txt": "c1938235b80d39e93138eae89edc3af67e18ecbc40d266529fa57b2dce426310",
+  "data/hold5text-stringcase.txt": "09758379a2fd3f6c39bf7703f208e022723c4b598bff9e60ff5a6d058c09f8af",
+  "data/hold5text.json": "350dea26465f50873386fa547c14cfe90a8296aad773db098c5f171e3b26b82c",
+  "excluded/rich.json": "8fc3ec56e78343eb520c2df5c56bc9f18bb551fa4d8200c5be4220f1da811bc5",
+  "frozen.txt": "aa0d30d01313f5811deccb2ad045f6686f4b41ca8eb6c735a96251f4138241fd",
+  "preflight_dev.json": "513c239b8b42d4d366f372a5a16beaf930e182ca2baa93e87b557244db61f007",
+  "preflight_test.json": "f5319715f911bb65f1ff94f7587e2c3d6f6fb255f6e705df62065b658d211656",
+  "public_test.json": "e0a9eeb1eefb0f26011a17d1df0685bde930abe60667e807edef990dcf48288f"
+}

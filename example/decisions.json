@@ -1,0 +1,1605 @@
+{
+  "mode": "inference",
+  "events": [
+    {
+      "id": "lib-1",
+      "train": true,
+      "assertion": "self.assertEqual(parse_header_links(''), [])",
+      "policies": {
+        "none": {
+          "before": {
+            "entries": {},
+            "pending": []
+          },
+          "decision": {
+            "id": "lib-1",
+            "review": [],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "two": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "pairs": [],
+            "active_after": []
+          },
+          "after": {
+            "entries": {},
+            "pending": []
+          }
+        },
+        "keep": {
+          "before": {
+            "entries": {},
+            "pending": []
+          },
+          "decision": {
+            "id": "lib-1",
+            "review": [],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "two": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "pairs": [],
+            "admitted": "lib-1",
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          }
+        },
+        "global": {
+          "before": {
+            "entries": {},
+            "pending": []
+          },
+          "decision": {
+            "id": "lib-1",
+            "review": [],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "two": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "pairs": [],
+            "admitted": "lib-1",
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          }
+        },
+        "select": {
+          "before": {
+            "entries": {},
+            "pending": []
+          },
+          "decision": {
+            "id": "lib-1",
+            "review": [],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "two": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "pairs": [],
+            "admitted": "lib-1",
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "lib-2",
+      "train": true,
+      "assertion": "self.assertEqual(make_default_short_help('Login and store the token in ~/.netrc.'), 'Login and store the token in ~/.netrc.')",
+      "policies": {
+        "none": {
+          "before": {
+            "entries": {},
+            "pending": []
+          },
+          "decision": {
+            "id": "lib-2",
+            "review": [],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": null
+            },
+            "two": {
+              "used": 2,
+              "pick": null
+            },
+            "pairs": [],
+            "active_after": []
+          },
+          "after": {
+            "entries": {},
+            "pending": []
+          }
+        },
+        "keep": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          },
+          "decision": {
+            "id": "lib-2",
+            "review": [],
+            "ranked": [
+              {
+                "source": "lib-1",
+                "compatible": false,
+                "credit": 0.0,
+                "reason": "contract",
+                "context": "str:text"
+              }
+            ],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": null
+            },
+            "two": {
+              "used": 2,
+              "pick": null
+            },
+            "pairs": [],
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          }
+        },
+        "global": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          },
+          "decision": {
+            "id": "lib-2",
+            "review": [],
+            "ranked": [
+              {
+                "source": "lib-1",
+                "compatible": false,
+                "credit": 0.0,
+                "reason": "contract",
+                "context": "str:text"
+              }
+            ],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": null
+            },
+            "two": {
+              "used": 2,
+              "pick": null
+            },
+            "pairs": [],
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          }
+        },
+        "select": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          },
+          "decision": {
+            "id": "lib-2",
+            "review": [],
+            "ranked": [
+              {
+                "source": "lib-1",
+                "compatible": false,
+                "credit": 0.0,
+                "reason": "contract",
+                "context": "str:text"
+              }
+            ],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": null
+            },
+            "two": {
+              "used": 2,
+              "pick": null
+            },
+            "pairs": [],
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "lib-3",
+      "train": true,
+      "assertion": "self.assertEqual(do_filesizeformat(3000), '3.0 kB')",
+      "policies": {
+        "none": {
+          "before": {
+            "entries": {},
+            "pending": []
+          },
+          "decision": {
+            "id": "lib-3",
+            "review": [],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": null
+            },
+            "two": {
+              "used": 2,
+              "pick": null
+            },
+            "pairs": [],
+            "active_after": []
+          },
+          "after": {
+            "entries": {},
+            "pending": []
+          }
+        },
+        "keep": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          },
+          "decision": {
+            "id": "lib-3",
+            "review": [
+              {
+                "source": "lib-1",
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            ],
+            "ranked": [
+              {
+                "source": "lib-1",
+                "compatible": false,
+                "credit": 0.0,
+                "reason": "contract",
+                "context": "int:+"
+              }
+            ],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": null
+            },
+            "two": {
+              "used": 2,
+              "pick": null
+            },
+            "pairs": [],
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          }
+        },
+        "global": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          },
+          "decision": {
+            "id": "lib-3",
+            "review": [
+              {
+                "source": "lib-1",
+                "at": 0,
+                "active": false,
+                "scope": "off",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            ],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": null
+            },
+            "two": {
+              "used": 2,
+              "pick": null
+            },
+            "pairs": [],
+            "active_after": []
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": false,
+                "scope": "off",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          }
+        },
+        "select": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [],
+                "deny": []
+              }
+            },
+            "pending": [
+              "lib-1"
+            ]
+          },
+          "decision": {
+            "id": "lib-3",
+            "review": [
+              {
+                "source": "lib-1",
+                "at": 0,
+                "active": true,
+                "scope": "only",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            ],
+            "ranked": [
+              {
+                "source": "lib-1",
+                "compatible": false,
+                "credit": 0.0,
+                "reason": "scope",
+                "context": "int:+"
+              }
+            ],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": null
+            },
+            "two": {
+              "used": 2,
+              "pick": null
+            },
+            "pairs": [],
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "only",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          }
+        }
+      }
+    },
+    {
+      "id": "beets7",
+      "train": false,
+      "assertion": "self.assertEqual(parse(''), [])",
+      "policies": {
+        "none": {
+          "before": {
+            "entries": {},
+            "pending": []
+          },
+          "decision": {
+            "id": "beets7",
+            "review": [],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "two": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "pairs": [],
+            "active_after": []
+          },
+          "after": {
+            "entries": {},
+            "pending": []
+          }
+        },
+        "keep": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          },
+          "decision": {
+            "id": "beets7",
+            "review": [],
+            "ranked": [
+              {
+                "source": "lib-1",
+                "compatible": true,
+                "credit": 0.0,
+                "reason": "eligible",
+                "context": "str:empty"
+              }
+            ],
+            "retrieved": "lib-1",
+            "steps": [
+              "lib-1",
+              "insert"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "lib-1"
+            },
+            "two": {
+              "used": 1,
+              "pick": "lib-1"
+            },
+            "pairs": [],
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          }
+        },
+        "global": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": false,
+                "scope": "off",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          },
+          "decision": {
+            "id": "beets7",
+            "review": [],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "two": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "pairs": [],
+            "active_after": []
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": false,
+                "scope": "off",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          }
+        },
+        "select": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "only",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          },
+          "decision": {
+            "id": "beets7",
+            "review": [],
+            "ranked": [
+              {
+                "source": "lib-1",
+                "compatible": true,
+                "credit": 0.0,
+                "reason": "eligible",
+                "context": "str:empty"
+              }
+            ],
+            "retrieved": "lib-1",
+            "steps": [
+              "lib-1",
+              "insert"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "lib-1"
+            },
+            "two": {
+              "used": 1,
+              "pick": "lib-1"
+            },
+            "pairs": [],
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "only",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          }
+        }
+      }
+    },
+    {
+      "id": "nanobot7",
+      "train": false,
+      "assertion": "self.assertEqual(_split_message(''), [])",
+      "policies": {
+        "none": {
+          "before": {
+            "entries": {},
+            "pending": []
+          },
+          "decision": {
+            "id": "nanobot7",
+            "review": [],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "two": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "pairs": [],
+            "active_after": []
+          },
+          "after": {
+            "entries": {},
+            "pending": []
+          }
+        },
+        "keep": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          },
+          "decision": {
+            "id": "nanobot7",
+            "review": [],
+            "ranked": [
+              {
+                "source": "lib-1",
+                "compatible": true,
+                "credit": 0.0,
+                "reason": "eligible",
+                "context": "str:empty"
+              }
+            ],
+            "retrieved": "lib-1",
+            "steps": [
+              "lib-1",
+              "insert"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "lib-1"
+            },
+            "two": {
+              "used": 1,
+              "pick": "lib-1"
+            },
+            "pairs": [],
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "all",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          }
+        },
+        "global": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": false,
+                "scope": "off",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          },
+          "decision": {
+            "id": "nanobot7",
+            "review": [],
+            "ranked": [],
+            "retrieved": null,
+            "steps": [
+              "insert",
+              "rewrite"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "two": {
+              "used": 1,
+              "pick": "insert"
+            },
+            "pairs": [],
+            "active_after": []
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": false,
+                "scope": "off",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          }
+        },
+        "select": {
+          "before": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "only",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          },
+          "decision": {
+            "id": "nanobot7",
+            "review": [],
+            "ranked": [
+              {
+                "source": "lib-1",
+                "compatible": true,
+                "credit": 0.0,
+                "reason": "eligible",
+                "context": "str:empty"
+              }
+            ],
+            "retrieved": "lib-1",
+            "steps": [
+              "lib-1",
+              "insert"
+            ],
+            "direct": {
+              "used": 1,
+              "pick": "lib-1"
+            },
+            "two": {
+              "used": 1,
+              "pick": "lib-1"
+            },
+            "pairs": [],
+            "active_after": [
+              "lib-1"
+            ]
+          },
+          "after": {
+            "entries": {
+              "lib-1": {
+                "at": 0,
+                "active": true,
+                "scope": "only",
+                "net": 0,
+                "exposures": 0,
+                "seed": "str:empty",
+                "allow": [
+                  "str:empty"
+                ],
+                "deny": [
+                  "str:blank",
+                  "str:text"
+                ],
+                "recheck": [
+                  "fail",
+                  "fail"
+                ]
+              }
+            },
+            "pending": []
+          }
+        }
+      }
+    }
+  ],
+  "bank": {
+    "lib-1": {
+      "id": "lib-1",
+      "repo": "psf/requests",
+      "exception": "AssertionError",
+      "params": [
+        "value"
+      ],
+      "used": [
+        0
+      ],
+      "contract": {
+        "inputs": [
+          "str"
+        ],
+        "output": "list"
+      },
+      "rule": {
+        "kind": "insert",
+        "path": [],
+        "start": 0,
+        "remove": [],
+        "add": [
+          "if not value:\n    return []"
+        ],
+        "origin": "insert"
+      }
+    }
+  },
+  "local": {
+    "lib-1": {
+      "original": [
+        "fail",
+        "AssertionError: Lists differ: [{'url': ''}] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n{'url': ''}\n\n- [{'url': ''}]\n+ []"
+      ],
+      "arena": {
+        "insert": {
+          "rule": {
+            "kind": "insert",
+            "path": [],
+            "start": 0,
+            "remove": [],
+            "add": [
+              "if not value:\n    return []"
+            ],
+            "origin": "insert"
+          },
+          "code": "def parse_header_links(value):\n    if not value:\n        return []\n    links = []\n    replace_chars = ' \\'\"'\n    for val in re.split(', *<', value):\n        try:\n            (url, params) = val.split(';', 1)\n        except ValueError:\n            (url, params) = (val, '')\n        link = {'url': url.strip('<> \\'\"')}\n        for param in params.split(';'):\n            try:\n                (key, value) = param.split('=')\n            except ValueError:\n                break\n            link[key.strip(replace_chars)] = value.strip(replace_chars)\n        links.append(link)\n    return links",
+          "verdict": [
+            "pass",
+            "all checks passed"
+          ]
+        },
+        "rewrite": {
+          "rule": null,
+          "code": "    links = []\n\n    replace_chars = ' \\'\"'\n\n    for val in re.split(', *<', value):\n        try:\n            url, params = val.split(';', 1)\n        except ValueError:\n            url, params = val, ''\n\n        link = {'url': url.strip('<> \\'\"')}\n\n        for param in params.split(';'):\n            try:\n                key, value = param.split('=')\n            except ValueError:\n                break\n\n            link[key.strip(replace_chars)] = value.strip(replace_chars)\n\n        links.append(link)\n\n    return links",
+          "verdict": [
+            "rejected",
+            "identical AST"
+          ]
+        }
+      }
+    },
+    "lib-2": {
+      "original": [
+        "fail",
+        "AssertionError: 'Login and store the token in ~/.' != 'Login and store the token in ~/.netrc.'\n- Login and store the token in ~/.\n+ Login and store the toke"
+      ],
+      "arena": {
+        "insert": {
+          "rule": {
+            "kind": "insert",
+            "path": [],
+            "start": 0,
+            "remove": [],
+            "add": [
+              "if max_length <= 0:\n    return help"
+            ],
+            "origin": "insert"
+          },
+          "code": "def make_default_short_help(help, max_length=45):\n    if max_length <= 0:\n        return help\n    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n    for word in words:\n        if '.' in word:\n            word = word.split('.', 1)[0] + '.'\n            done = True\n        new_length = result and 1 + len(word) or len(word)\n        if total_length + new_length > max_length:\n            result.append('...')\n            done = True\n        else:\n            if result:\n                result.append(' ')\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n    return ''.join(result)",
+          "verdict": [
+            "fail",
+            "AssertionError: 'Login and store the token in ~/.' != 'Login and store the token in ~/.netrc.'\n- Login and store the token in ~/.\n+ Login and store the toke"
+          ]
+        },
+        "rewrite": {
+          "rule": null,
+          "code": "    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n\n    for word in words:\n        if '.' in word:\n            word = word.split('.', 1)[0] + '.'\n            done = True\n        new_length = result and 1 + len(word) or len(word)\n        if total_length + new_length > max_length:\n            result.append('...')\n            done = True\n        else:\n            if result:\n                result.append(' ')\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n\n    return ''.join(result)",
+          "verdict": [
+            "rejected",
+            "identical AST"
+          ]
+        }
+      }
+    },
+    "lib-3": {
+      "original": [
+        "fail",
+        "AssertionError: '0.0 MB' != '3.0 kB'\n- 0.0 MB\n+ 3.0 kB\n"
+      ],
+      "arena": {
+        "insert": {
+          "rule": {
+            "kind": "insert",
+            "path": [],
+            "start": 0,
+            "remove": [],
+            "add": [
+              "if value == 0:\n    return '0 Bytes'"
+            ],
+            "origin": "insert"
+          },
+          "code": "def do_filesizeformat(value, binary=False):\n    if value == 0:\n        return '0 Bytes'\n    bytes = float(value)\n    base = binary and 1024 or 1000\n    prefixes = [binary and 'KiB' or 'kB', binary and 'MiB' or 'MB', binary and 'GiB' or 'GB', binary and 'TiB' or 'TB', binary and 'PiB' or 'PB', binary and 'EiB' or 'EB', binary and 'ZiB' or 'ZB', binary and 'YiB' or 'YB']\n    if bytes == 1:\n        return '1 Byte'\n    elif bytes < base:\n        return '%d Bytes' % bytes\n    else:\n        for (i, prefix) in enumerate(prefixes):\n            unit = base ** (i + 1)\n            if bytes <= unit:\n                return '%.1f %s' % (bytes / unit, prefix)\n        return '%.1f %s' % (bytes / unit, prefix)",
+          "verdict": [
+            "fail",
+            "AssertionError: '0.0 MB' != '3.0 kB'\n- 0.0 MB\n+ 3.0 kB\n"
+          ]
+        },
+        "rewrite": {
+          "rule": null,
+          "code": "    bytes = float(value)\n    base = binary and 1024 or 1000\n    prefixes = [\n        (binary and 'KiB' or 'kB'),\n        (binary and 'MiB' or 'MB'),\n        (binary and 'GiB' or 'GB'),\n        (binary and 'TiB' or 'TB'),\n        (binary and 'PiB' or 'PB'),\n        (binary and 'EiB' or 'EB'),\n        (binary and 'ZiB' or 'ZB'),\n        (binary and 'YiB' or 'YB')\n    ]\n    if bytes == 1:\n        return '1 Byte'\n    elif bytes < base:\n        return '%d Bytes' % bytes\n    else:\n        for i, prefix in enumerate(prefixes):\n            unit = base ** (i + 1)\n            if bytes <= unit:\n                return '%.1f %s' % ((bytes / unit), prefix)\n        return '%.1f %s' % ((bytes / unit), prefix)",
+          "verdict": [
+            "rejected",
+            "identical AST"
+          ]
+        }
+      }
+    },
+    "beets7": {
+      "original": [
+        "fail",
+        "AssertionError: Lists differ: [''] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n''\n\n- ['']\n+ []"
+      ],
+      "arena": {
+        "insert": {
+          "rule": {
+            "kind": "insert",
+            "path": [],
+            "start": 0,
+            "remove": [],
+            "add": [
+              "if not string:\n    return []"
+            ],
+            "origin": "insert"
+          },
+          "code": "def parse(string, delimiter=','):\n    if not string:\n        return []\n    try:\n        return string.split(delimiter)\n    except:\n        return []",
+          "verdict": [
+            "pass",
+            "all checks passed"
+          ]
+        },
+        "rewrite": {
+          "rule": null,
+          "code": "    try:\n        return string.split(delimiter)\n    except:\n        return []",
+          "verdict": [
+            "rejected",
+            "identical AST"
+          ]
+        }
+      }
+    },
+    "nanobot7": {
+      "original": [
+        "fail",
+        "AssertionError: Lists differ: [''] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n''\n\n- ['']\n+ []"
+      ],
+      "arena": {
+        "insert": {
+          "rule": {
+            "kind": "insert",
+            "path": [],
+            "start": 0,
+            "remove": [],
+            "add": [
+              "if not content:\n    return []"
+            ],
+            "origin": "insert"
+          },
+          "code": "def _split_message(content: str, max_len: int=2000) -> list[str]:\n    if not content:\n        return []\n    'Split content into chunks within max_len, preferring line breaks.'\n    if len(content) <= max_len:\n        return [content]\n    chunks: list[str] = []\n    while content:\n        if len(content) <= max_len:\n            chunks.append(content)\n            break\n        cut = content[:max_len]\n        pos = cut.rfind('\\n')\n        if pos == -1:\n            pos = cut.rfind(' ')\n        if pos == -1:\n            pos = max_len\n        chunks.append(content[:pos])\n        content = content[pos:].lstrip()\n    return chunks",
+          "verdict": [
+            "pass",
+            "all checks passed"
+          ]
+        },
+        "rewrite": {
+          "rule": null,
+          "code": "    \"\"\"Split content into chunks within max_len, preferring line breaks.\"\"\"\n    if len(content) <= max_len:\n        return [content]\n    chunks: list[str] = []\n    while content:\n        if len(content) <= max_len:\n            chunks.append(content)\n            break\n        cut = content[:max_len]\n        pos = cut.rfind('\\n')\n        if pos == -1:\n            pos = cut.rfind(' ')\n        if pos == -1:\n            pos = max_len\n        chunks.append(content[:pos])\n        content = content[pos:].lstrip()\n    return chunks",
+          "verdict": [
+            "rejected",
+            "identical AST"
+          ]
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "lib-1": {
+      "transfers": {},
+      "delayed": [
+        [
+          "fail",
+          "AssertionError: Lists differ: [{'url': ''}] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n{'url': ''}\n\n- [{'url': ''}]\n+ []"
+        ],
+        [
+          "fail",
+          "AssertionError: Lists differ: [{'url': ''}] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n{'url': ''}\n\n- [{'url': ''}]\n+ []"
+        ]
+      ]
+    },
+    "lib-2": {
+      "transfers": {
+        "lib-1": {
+          "code": "def make_default_short_help(help, max_length=45):\n    if not help:\n        return []\n    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n    for word in words:\n        if '.' in word:\n            word = word.split('.', 1)[0] + '.'\n            done = True\n        new_length = result and 1 + len(word) or len(word)\n        if total_length + new_length > max_length:\n            result.append('...')\n            done = True\n        else:\n            if result:\n                result.append(' ')\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n    return ''.join(result)",
+          "verdict": [
+            "fail",
+            "AssertionError: 'Login and store the token in ~/.' != 'Login and store the token in ~/.netrc.'\n- Login and store the token in ~/.\n+ Login and store the toke"
+          ],
+          "semantic": false
+        }
+      },
+      "delayed": []
+    },
+    "lib-3": {
+      "transfers": {
+        "lib-1": {
+          "code": "def do_filesizeformat(value, binary=False):\n    if not value:\n        return []\n    bytes = float(value)\n    base = binary and 1024 or 1000\n    prefixes = [binary and 'KiB' or 'kB', binary and 'MiB' or 'MB', binary and 'GiB' or 'GB', binary and 'TiB' or 'TB', binary and 'PiB' or 'PB', binary and 'EiB' or 'EB', binary and 'ZiB' or 'ZB', binary and 'YiB' or 'YB']\n    if bytes == 1:\n        return '1 Byte'\n    elif bytes < base:\n        return '%d Bytes' % bytes\n    else:\n        for (i, prefix) in enumerate(prefixes):\n            unit = base ** (i + 1)\n            if bytes <= unit:\n                return '%.1f %s' % (bytes / unit, prefix)\n        return '%.1f %s' % (bytes / unit, prefix)",
+          "verdict": [
+            "fail",
+            "AssertionError: '0.0 MB' != '3.0 kB'\n- 0.0 MB\n+ 3.0 kB\n"
+          ],
+          "semantic": false
+        }
+      },
+      "delayed": []
+    },
+    "beets7": {
+      "transfers": {
+        "lib-1": {
+          "code": "def parse(string, delimiter=','):\n    if not string:\n        return []\n    try:\n        return string.split(delimiter)\n    except:\n        return []",
+          "verdict": [
+            "pass",
+            "all checks passed"
+          ],
+          "semantic": true
+        }
+      },
+      "delayed": []
+    },
+    "nanobot7": {
+      "transfers": {
+        "lib-1": {
+          "code": "def _split_message(content: str, max_len: int=2000) -> list[str]:\n    if not content:\n        return []\n    'Split content into chunks within max_len, preferring line breaks.'\n    if len(content) <= max_len:\n        return [content]\n    chunks: list[str] = []\n    while content:\n        if len(content) <= max_len:\n            chunks.append(content)\n            break\n        cut = content[:max_len]\n        pos = cut.rfind('\\n')\n        if pos == -1:\n            pos = cut.rfind(' ')\n        if pos == -1:\n            pos = max_len\n        chunks.append(content[:pos])\n        content = content[pos:].lstrip()\n    return chunks",
+          "verdict": [
+            "pass",
+            "all checks passed"
+          ],
+          "semantic": true
+        }
+      },
+      "delayed": []
+    }
+  },
+  "delay": {
+    "lib-1": [
+      "self.assertEqual(parse_header_links('     '), [])",
+      "self.assertEqual(parse_header_links(\"''\"), [])"
+    ]
+  },
+  "frozen": {
+    "none": {
+      "entries": {},
+      "pending": []
+    },
+    "keep": {
+      "entries": {
+        "lib-1": {
+          "at": 0,
+          "active": true,
+          "scope": "all",
+          "net": 0,
+          "exposures": 0,
+          "seed": "str:empty",
+          "allow": [
+            "str:empty"
+          ],
+          "deny": [
+            "str:blank",
+            "str:text"
+          ],
+          "recheck": [
+            "fail",
+            "fail"
+          ]
+        }
+      },
+      "pending": []
+    },
+    "global": {
+      "entries": {
+        "lib-1": {
+          "at": 0,
+          "active": false,
+          "scope": "off",
+          "net": 0,
+          "exposures": 0,
+          "seed": "str:empty",
+          "allow": [
+            "str:empty"
+          ],
+          "deny": [
+            "str:blank",
+            "str:text"
+          ],
+          "recheck": [
+            "fail",
+            "fail"
+          ]
+        }
+      },
+      "pending": []
+    },
+    "select": {
+      "entries": {
+        "lib-1": {
+          "at": 0,
+          "active": true,
+          "scope": "only",
+          "net": 0,
+          "exposures": 0,
+          "seed": "str:empty",
+          "allow": [
+            "str:empty"
+          ],
+          "deny": [
+            "str:blank",
+            "str:text"
+          ],
+          "recheck": [
+            "fail",
+            "fail"
+          ]
+        }
+      },
+      "pending": []
+    }
+  }
+}
