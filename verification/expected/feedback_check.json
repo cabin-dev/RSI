@@ -1,0 +1,533 @@
+{
+  "original_decision_counts": {
+    "online": 23,
+    "folds": 23,
+    "previous": 6,
+    "new": 4
+  },
+  "differences_vs_select": {
+    "keep": 0,
+    "none": 7,
+    "global_retire": 2,
+    "block": 0
+  },
+  "decisions": [
+    {
+      "group": "online",
+      "id": "alg-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "alg-2",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "alg-3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "alg-4",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "django-4ead705c",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "django-670e8ab7",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "django-e1d673c3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "util-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "util-2",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "util-3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "lib-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "lib-2",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "lib-3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "lib-4",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "math-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "math-2",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "math-3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "math-4",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "txt-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "txt-3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "txt-4",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "probe-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "online",
+      "id": "probe-2",
+      "keep": 0,
+      "none": 1,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "txt-4",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "util-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "django-4ead705c",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "django-670e8ab7",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "django-e1d673c3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "math-4",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "util-2",
+      "keep": 0,
+      "none": 1,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "math-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "math-2",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "probe-2",
+      "keep": 0,
+      "none": 1,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "math-3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "txt-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "lib-2",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "lib-3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "lib-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "txt-3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "probe-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "util-3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "lib-4",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "alg-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "alg-2",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "alg-3",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "folds",
+      "id": "alg-4",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "previous",
+      "id": "lib6-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "previous",
+      "id": "lib6-2",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "previous",
+      "id": "list6-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "previous",
+      "id": "num6-1",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "previous",
+      "id": "text6-1",
+      "keep": 0,
+      "none": 1,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "previous",
+      "id": "text6-2",
+      "keep": 0,
+      "none": 1,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "new",
+      "id": "beets7",
+      "keep": 0,
+      "none": 1,
+      "global_retire": 1,
+      "block": 0
+    },
+    {
+      "group": "new",
+      "id": "nanobot7",
+      "keep": 0,
+      "none": 1,
+      "global_retire": 1,
+      "block": 0
+    },
+    {
+      "group": "new",
+      "id": "pygments7",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    },
+    {
+      "group": "new",
+      "id": "boltons7",
+      "keep": 0,
+      "none": 0,
+      "global_retire": 0,
+      "block": 0
+    }
+  ],
+  "probes": [
+    {
+      "id": "beets7",
+      "assertion": "self.assertEqual(parse(''), [])",
+      "old": "fail",
+      "transfer": "pass",
+      "observed": "lib-1",
+      "forced_pass": "lib-1",
+      "keep": "lib-1",
+      "retire": null
+    },
+    {
+      "id": "nanobot7",
+      "assertion": "self.assertEqual(_split_message(''), [])",
+      "old": "fail",
+      "transfer": "pass",
+      "observed": "lib-1",
+      "forced_pass": "lib-1",
+      "keep": "lib-1",
+      "retire": null
+    },
+    {
+      "id": "nanobot7",
+      "assertion": "self.assertEqual(_split_message(' xyzuv', 4), [' xyz', 'uv'])",
+      "old": "fail",
+      "transfer": "fail",
+      "observed": null,
+      "forced_pass": "lib-1",
+      "keep": "lib-1",
+      "retire": null
+    }
+  ],
+  "observed_entry": {
+    "at": 0,
+    "active": true,
+    "scope": "only",
+    "net": 0,
+    "exposures": 0,
+    "seed": "str:empty",
+    "allow": [
+      "str:empty"
+    ],
+    "deny": [
+      "str:blank",
+      "str:text"
+    ],
+    "recheck": [
+      "fail",
+      "fail"
+    ]
+  },
+  "control_entry": {
+    "at": 0,
+    "active": true,
+    "scope": "all",
+    "net": 0,
+    "exposures": 0,
+    "seed": "str:empty",
+    "allow": [
+      "str:blank",
+      "str:empty",
+      "str:text"
+    ],
+    "deny": [],
+    "recheck": [
+      "pass",
+      "pass"
+    ]
+  }
+}

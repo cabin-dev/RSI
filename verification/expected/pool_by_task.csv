@@ -1,0 +1,34 @@
+﻿group,id,picked,actual,local_success_exists,transfer_success_exists,strict_options
+folds,txt-4,,0,0,0,
+folds,util-1,,0,0,0,
+folds,django-4ead705c,insert,1,1,0,insert rewrite
+folds,django-670e8ab7,rewrite,0,0,0,
+folds,django-e1d673c3,insert,1,1,0,insert rewrite
+folds,math-4,insert,0,0,0,
+folds,util-2,probe-2,1,1,1,insert probe-1 probe-2
+folds,math-1,,0,0,0,
+folds,math-2,insert,1,1,0,insert
+folds,probe-2,util-2,1,1,1,insert probe-1 util-2
+folds,math-3,,0,0,0,
+folds,txt-1,rewrite,0,0,0,
+folds,lib-2,,0,0,0,
+folds,lib-3,,0,0,0,
+folds,lib-1,insert,0,0,0,
+folds,txt-3,,0,0,0,
+folds,probe-1,insert,1,1,1,insert probe-2
+folds,util-3,,0,0,0,
+folds,lib-4,,0,0,0,
+folds,alg-1,,0,0,0,
+folds,alg-2,,0,0,0,
+folds,alg-3,,0,0,0,
+folds,alg-4,,0,0,0,
+previous,lib6-1,rewrite,0,0,0,
+previous,lib6-2,insert,1,1,0,insert
+previous,list6-1,insert,0,0,0,
+previous,num6-1,,0,0,0,
+previous,text6-1,,0,0,0,
+previous,text6-2,util-2,0,1,0,rewrite
+new,beets7,lib-1,1,1,1,insert lib-1
+new,nanobot7,lib-1,0,0,0,
+new,pygments7,insert,1,1,0,insert
+new,boltons7,,0,0,0,

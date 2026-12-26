@@ -1,0 +1,92 @@
+stage6 verify6.py --replay
+dev 23 functions 17 projects 46 delayed 132 reserved
+alg-1 ['fail', 'rejected']
+alg-2 ['fail', 'fail']
+alg-3 ['fail', 'fail']
+alg-4 ['fail', 'fail']
+django-4ead705c ['pass', 'pass']
+django-670e8ab7 ['fail', 'pass']
+django-e1d673c3 ['pass', 'pass']
+util-1 ['fail', 'rejected']
+util-2 ['pass', 'fail']
+util-3 ['fail', 'rejected']
+lib-1 ['pass', 'rejected']
+lib-2 ['fail', 'rejected']
+lib-3 ['fail', 'rejected']
+lib-4 ['fail', 'rejected']
+math-1 ['fail', 'fail']
+math-2 ['pass', 'fail']
+math-3 ['fail', 'rejected']
+math-4 ['pass', 'fail']
+txt-1 ['fail', 'pass']
+txt-3 ['fail', 'rejected']
+txt-4 ['fail', 'rejected']
+probe-1 ['pass', 'pass']
+probe-2 ['pass', 'rejected']
+Sources failing independent audit: ['lib-1', 'math-4']
+dev arm first public strict retrieved reused
+none 6 10 6 0 0
+000 3 9 6 15 0
+100 4 9 6 15 1
+010 6 10 6 1 1
+001 3 9 6 15 0
+110 6 10 6 1 1
+101 4 9 6 8 1
+011 6 10 6 1 1
+111 6 10 6 1 1
+Expected retirements with random pairs 1.6428571428571428
+Probability of catching all if drawn independently 0.6428571428571429
+Verified dev 23 tasks 207 decisions
+test 6 functions 6 projects 0 delayed 53 reserved
+lib6-1 ['fail', 'pass']
+lib6-2 ['pass', 'rejected']
+list6-1 ['pass', 'rejected']
+num6-1 ['fail', 'rejected']
+text6-1 ['fail', 'rejected']
+text6-2 ['pass', 'pass']
+test arm first public strict retrieved reused
+none 2 4 2 0 0
+000 0 3 2 6 0
+100 0 3 2 6 0
+010 2 4 2 2 0
+001 0 3 2 6 0
+110 2 4 2 2 0
+101 2 4 2 2 0
+011 2 4 2 2 0
+111 2 4 2 2 0
+Verified test 6 tasks 54 decisions
+Verified order analysis: 30 orders x 9 conditions.
+stage6 stress6.py --verify
+none 1
+000 1
+100 1
+010 1
+001 1
+110 1
+101 1
+011 1
+111 1
+stage7 -m unittest test_policy7 -v
+test_budget (test_policy7.ScopeTests) ... ok
+test_context (test_policy7.ScopeTests) ... ok
+test_delayed (test_policy7.ScopeTests) ... ok
+test_feedback_and_veto (test_policy7.ScopeTests) ... ok
+test_public_only (test_policy7.ScopeTests) ... ok
+test_reuse_and_failure (test_policy7.ScopeTests) ... ok
+test_separation (test_policy7.ScopeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.043s
+
+OK
+stage7 infer7.py --replay
+beets7 ['pass', 'rejected']
+nanobot7 ['pass', 'rejected']
+pygments7 ['pass', 'pass']
+boltons7 ['fail', 'rejected']
+stage7 policy7.py --verify
+17 project folds. Decisions SHA256 064981900e8f937edc07013ad7cb573dbc7f847aeb4057773f42f0f4b3387bfd
+stage7 evaluate7.py --verify
+Verified 392 decisions, 42 held-out source checks
+stage7 diagnose7.py --verify
+Checked 58 original outcomes and 925 feedback pair/arm combinations

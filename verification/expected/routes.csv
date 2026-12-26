@@ -1,0 +1,232 @@
+﻿group,arm,id,first,second,used,picked,strict,within,any_valid,valid,status
+folds,none,txt-4,insert,rewrite,2,,0,0,0,,no_public
+folds,none,util-1,insert,rewrite,2,,0,0,0,,no_public
+folds,none,django-4ead705c,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,none,django-670e8ab7,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,none,django-e1d673c3,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,none,math-4,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,none,util-2,insert,rewrite,1,insert,1,1,1,insert probe-1 probe-2,solved
+folds,none,math-1,insert,rewrite,2,,0,0,0,,no_public
+folds,none,math-2,insert,rewrite,1,insert,1,1,1,insert,solved
+folds,none,probe-2,insert,rewrite,1,insert,1,1,1,insert probe-1 util-2,solved
+folds,none,math-3,insert,rewrite,2,,0,0,0,,no_public
+folds,none,txt-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,none,lib-2,insert,rewrite,2,,0,0,0,,no_public
+folds,none,lib-3,insert,rewrite,2,,0,0,0,,no_public
+folds,none,lib-1,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,none,txt-3,insert,rewrite,2,,0,0,0,,no_public
+folds,none,probe-1,insert,rewrite,1,insert,1,1,1,insert probe-2,solved
+folds,none,util-3,insert,rewrite,2,,0,0,0,,no_public
+folds,none,lib-4,insert,rewrite,2,,0,0,0,,no_public
+folds,none,alg-1,insert,rewrite,2,,0,0,0,,no_public
+folds,none,alg-2,insert,rewrite,2,,0,0,0,,no_public
+folds,none,alg-3,insert,rewrite,2,,0,0,0,,no_public
+folds,none,alg-4,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,txt-4,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,util-1,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,django-4ead705c,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,keep,django-670e8ab7,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,keep,django-e1d673c3,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,keep,math-4,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,keep,util-2,probe-2,insert,1,probe-2,1,1,1,insert probe-1 probe-2,solved
+folds,keep,math-1,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,math-2,insert,rewrite,1,insert,1,1,1,insert,solved
+folds,keep,probe-2,util-2,insert,1,util-2,1,1,1,insert probe-1 util-2,solved
+folds,keep,math-3,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,txt-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,keep,lib-2,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,lib-3,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,lib-1,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,keep,txt-3,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,probe-1,insert,rewrite,1,insert,1,1,1,insert probe-2,solved
+folds,keep,util-3,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,lib-4,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,alg-1,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,alg-2,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,alg-3,insert,rewrite,2,,0,0,0,,no_public
+folds,keep,alg-4,insert,rewrite,2,,0,0,0,,no_public
+folds,global,txt-4,insert,rewrite,2,,0,0,0,,no_public
+folds,global,util-1,insert,rewrite,2,,0,0,0,,no_public
+folds,global,django-4ead705c,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,global,django-670e8ab7,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,global,django-e1d673c3,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,global,math-4,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,global,util-2,probe-2,insert,1,probe-2,1,1,1,insert probe-1 probe-2,solved
+folds,global,math-1,insert,rewrite,2,,0,0,0,,no_public
+folds,global,math-2,insert,rewrite,1,insert,1,1,1,insert,solved
+folds,global,probe-2,util-2,insert,1,util-2,1,1,1,insert probe-1 util-2,solved
+folds,global,math-3,insert,rewrite,2,,0,0,0,,no_public
+folds,global,txt-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,global,lib-2,insert,rewrite,2,,0,0,0,,no_public
+folds,global,lib-3,insert,rewrite,2,,0,0,0,,no_public
+folds,global,lib-1,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,global,txt-3,insert,rewrite,2,,0,0,0,,no_public
+folds,global,probe-1,insert,rewrite,1,insert,1,1,1,insert probe-2,solved
+folds,global,util-3,insert,rewrite,2,,0,0,0,,no_public
+folds,global,lib-4,insert,rewrite,2,,0,0,0,,no_public
+folds,global,alg-1,insert,rewrite,2,,0,0,0,,no_public
+folds,global,alg-2,insert,rewrite,2,,0,0,0,,no_public
+folds,global,alg-3,insert,rewrite,2,,0,0,0,,no_public
+folds,global,alg-4,insert,rewrite,2,,0,0,0,,no_public
+folds,block,txt-4,insert,rewrite,2,,0,0,0,,no_public
+folds,block,util-1,insert,rewrite,2,,0,0,0,,no_public
+folds,block,django-4ead705c,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,block,django-670e8ab7,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,block,django-e1d673c3,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,block,math-4,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,block,util-2,probe-2,insert,1,probe-2,1,1,1,insert probe-1 probe-2,solved
+folds,block,math-1,insert,rewrite,2,,0,0,0,,no_public
+folds,block,math-2,insert,rewrite,1,insert,1,1,1,insert,solved
+folds,block,probe-2,util-2,insert,1,util-2,1,1,1,insert probe-1 util-2,solved
+folds,block,math-3,insert,rewrite,2,,0,0,0,,no_public
+folds,block,txt-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,block,lib-2,insert,rewrite,2,,0,0,0,,no_public
+folds,block,lib-3,insert,rewrite,2,,0,0,0,,no_public
+folds,block,lib-1,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,block,txt-3,insert,rewrite,2,,0,0,0,,no_public
+folds,block,probe-1,insert,rewrite,1,insert,1,1,1,insert probe-2,solved
+folds,block,util-3,insert,rewrite,2,,0,0,0,,no_public
+folds,block,lib-4,insert,rewrite,2,,0,0,0,,no_public
+folds,block,alg-1,insert,rewrite,2,,0,0,0,,no_public
+folds,block,alg-2,insert,rewrite,2,,0,0,0,,no_public
+folds,block,alg-3,insert,rewrite,2,,0,0,0,,no_public
+folds,block,alg-4,insert,rewrite,2,,0,0,0,,no_public
+folds,select,txt-4,insert,rewrite,2,,0,0,0,,no_public
+folds,select,util-1,insert,rewrite,2,,0,0,0,,no_public
+folds,select,django-4ead705c,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,select,django-670e8ab7,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,select,django-e1d673c3,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,select,math-4,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,select,util-2,probe-2,insert,1,probe-2,1,1,1,insert probe-1 probe-2,solved
+folds,select,math-1,insert,rewrite,2,,0,0,0,,no_public
+folds,select,math-2,insert,rewrite,1,insert,1,1,1,insert,solved
+folds,select,probe-2,util-2,insert,1,util-2,1,1,1,insert probe-1 util-2,solved
+folds,select,math-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select,txt-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,select,lib-2,insert,rewrite,2,,0,0,0,,no_public
+folds,select,lib-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select,lib-1,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,select,txt-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select,probe-1,insert,rewrite,1,insert,1,1,1,insert probe-2,solved
+folds,select,util-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select,lib-4,insert,rewrite,2,,0,0,0,,no_public
+folds,select,alg-1,insert,rewrite,2,,0,0,0,,no_public
+folds,select,alg-2,insert,rewrite,2,,0,0,0,,no_public
+folds,select,alg-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select,alg-4,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,txt-4,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,util-1,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,django-4ead705c,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,select_noC,django-670e8ab7,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,select_noC,django-e1d673c3,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,select_noC,math-4,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,select_noC,util-2,probe-2,insert,1,probe-2,1,1,1,insert probe-1 probe-2,solved
+folds,select_noC,math-1,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,math-2,insert,rewrite,1,insert,1,1,1,insert,solved
+folds,select_noC,probe-2,util-2,insert,1,util-2,1,1,1,insert probe-1 util-2,solved
+folds,select_noC,math-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,txt-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,select_noC,lib-2,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,lib-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,lib-1,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,select_noC,txt-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,probe-1,insert,rewrite,1,insert,1,1,1,insert probe-2,solved
+folds,select_noC,util-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,lib-4,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,alg-1,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,alg-2,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,alg-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noC,alg-4,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,txt-4,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,util-1,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,django-4ead705c,insert,rewrite,1,insert,1,1,1,insert rewrite,solved
+folds,select_noS,django-670e8ab7,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,select_noS,django-e1d673c3,probe-1,insert,2,insert,1,1,1,insert rewrite,solved
+folds,select_noS,math-4,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,select_noS,util-2,probe-1,insert,1,probe-1,1,1,1,insert probe-1 probe-2,solved
+folds,select_noS,math-1,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,math-2,insert,rewrite,1,insert,1,1,1,insert,solved
+folds,select_noS,probe-2,probe-1,insert,1,probe-1,1,1,1,insert probe-1 util-2,solved
+folds,select_noS,math-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,txt-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+folds,select_noS,lib-2,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,lib-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,lib-1,insert,rewrite,1,insert,0,0,0,,no_strict
+folds,select_noS,txt-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,probe-1,util-2,insert,2,insert,1,1,1,insert probe-2,solved
+folds,select_noS,util-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,lib-4,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,alg-1,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,alg-2,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,alg-3,insert,rewrite,2,,0,0,0,,no_public
+folds,select_noS,alg-4,insert,rewrite,2,,0,0,0,,no_public
+previous,none,lib6-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+previous,none,lib6-2,insert,rewrite,1,insert,1,1,1,insert,solved
+previous,none,list6-1,insert,rewrite,1,insert,0,0,0,,no_strict
+previous,none,num6-1,insert,rewrite,2,,0,0,0,,no_public
+previous,none,text6-1,insert,rewrite,2,,0,0,0,,no_public
+previous,none,text6-2,insert,rewrite,1,insert,0,1,1,rewrite,early_stop
+previous,keep,lib6-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+previous,keep,lib6-2,insert,rewrite,1,insert,1,1,1,insert,solved
+previous,keep,list6-1,insert,rewrite,1,insert,0,0,0,,no_strict
+previous,keep,num6-1,insert,rewrite,2,,0,0,0,,no_public
+previous,keep,text6-1,util-2,insert,2,,0,0,0,,no_public
+previous,keep,text6-2,util-2,insert,1,util-2,0,0,1,rewrite,outside_route
+previous,global,lib6-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+previous,global,lib6-2,insert,rewrite,1,insert,1,1,1,insert,solved
+previous,global,list6-1,insert,rewrite,1,insert,0,0,0,,no_strict
+previous,global,num6-1,insert,rewrite,2,,0,0,0,,no_public
+previous,global,text6-1,util-2,insert,2,,0,0,0,,no_public
+previous,global,text6-2,util-2,insert,1,util-2,0,0,1,rewrite,outside_route
+previous,block,lib6-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+previous,block,lib6-2,insert,rewrite,1,insert,1,1,1,insert,solved
+previous,block,list6-1,insert,rewrite,1,insert,0,0,0,,no_strict
+previous,block,num6-1,insert,rewrite,2,,0,0,0,,no_public
+previous,block,text6-1,util-2,insert,2,,0,0,0,,no_public
+previous,block,text6-2,util-2,insert,1,util-2,0,0,1,rewrite,outside_route
+previous,select,lib6-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+previous,select,lib6-2,insert,rewrite,1,insert,1,1,1,insert,solved
+previous,select,list6-1,insert,rewrite,1,insert,0,0,0,,no_strict
+previous,select,num6-1,insert,rewrite,2,,0,0,0,,no_public
+previous,select,text6-1,util-2,insert,2,,0,0,0,,no_public
+previous,select,text6-2,util-2,insert,1,util-2,0,0,1,rewrite,outside_route
+previous,select_noC,lib6-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+previous,select_noC,lib6-2,insert,rewrite,1,insert,1,1,1,insert,solved
+previous,select_noC,list6-1,insert,rewrite,1,insert,0,0,0,,no_strict
+previous,select_noC,num6-1,insert,rewrite,2,,0,0,0,,no_public
+previous,select_noC,text6-1,util-2,insert,2,,0,0,0,,no_public
+previous,select_noC,text6-2,util-2,insert,1,util-2,0,0,1,rewrite,outside_route
+previous,select_noS,lib6-1,insert,rewrite,2,rewrite,0,0,0,,no_strict
+previous,select_noS,lib6-2,insert,rewrite,1,insert,1,1,1,insert,solved
+previous,select_noS,list6-1,insert,rewrite,1,insert,0,0,0,,no_strict
+previous,select_noS,num6-1,insert,rewrite,2,,0,0,0,,no_public
+previous,select_noS,text6-1,probe-1,insert,2,,0,0,0,,no_public
+previous,select_noS,text6-2,probe-1,insert,1,probe-1,0,0,1,rewrite,outside_route
+new,none,beets7,insert,rewrite,1,insert,1,1,1,insert lib-1,solved
+new,none,nanobot7,insert,rewrite,1,insert,0,0,0,,no_strict
+new,none,pygments7,insert,rewrite,1,insert,1,1,1,insert,solved
+new,none,boltons7,insert,rewrite,2,,0,0,0,,no_public
+new,keep,beets7,lib-1,insert,1,lib-1,1,1,1,insert lib-1,solved
+new,keep,nanobot7,lib-1,insert,1,lib-1,0,0,0,,no_strict
+new,keep,pygments7,insert,rewrite,1,insert,1,1,1,insert,solved
+new,keep,boltons7,insert,rewrite,2,,0,0,0,,no_public
+new,global,beets7,insert,rewrite,1,insert,1,1,1,insert lib-1,solved
+new,global,nanobot7,insert,rewrite,1,insert,0,0,0,,no_strict
+new,global,pygments7,insert,rewrite,1,insert,1,1,1,insert,solved
+new,global,boltons7,insert,rewrite,2,,0,0,0,,no_public
+new,block,beets7,lib-1,insert,1,lib-1,1,1,1,insert lib-1,solved
+new,block,nanobot7,lib-1,insert,1,lib-1,0,0,0,,no_strict
+new,block,pygments7,insert,rewrite,1,insert,1,1,1,insert,solved
+new,block,boltons7,insert,rewrite,2,,0,0,0,,no_public
+new,select,beets7,lib-1,insert,1,lib-1,1,1,1,insert lib-1,solved
+new,select,nanobot7,lib-1,insert,1,lib-1,0,0,0,,no_strict
+new,select,pygments7,insert,rewrite,1,insert,1,1,1,insert,solved
+new,select,boltons7,insert,rewrite,2,,0,0,0,,no_public
+new,select_noC,beets7,lib-1,insert,1,lib-1,1,1,1,insert lib-1,solved
+new,select_noC,nanobot7,lib-1,insert,1,lib-1,0,0,0,,no_strict
+new,select_noC,pygments7,insert,rewrite,1,insert,1,1,1,insert,solved
+new,select_noC,boltons7,insert,rewrite,2,,0,0,0,,no_public
+new,select_noS,beets7,lib-1,insert,1,lib-1,1,1,1,insert lib-1,solved
+new,select_noS,nanobot7,lib-1,insert,1,lib-1,0,0,0,,no_strict
+new,select_noS,pygments7,probe-1,insert,2,insert,1,1,1,insert,solved
+new,select_noS,boltons7,insert,rewrite,2,,0,0,0,,no_public

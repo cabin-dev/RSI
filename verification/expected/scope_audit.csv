@@ -1,0 +1,5 @@
+﻿arm,allowed,wrong,blocked_pass,lost,blocked_regressions,lost_checks
+keep,42,6,0,0,0,
+global,30,0,6,1,0,"self.assertIs(leap(-7), False)"
+block,35,5,6,1,0,"self.assertIs(leap(-7), False)"
+select,30,0,6,1,0,"self.assertIs(leap(-7), False)"
